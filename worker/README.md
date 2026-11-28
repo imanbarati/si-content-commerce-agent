@@ -38,6 +38,16 @@ Set `PORT` and `DATA_FILE` to change the port/state path.
 | `MERCHANT_MODE` | `off`, `from`, `to`, `both` |
 | `MERCHANT_TO_URL`, `MERCHANT_TOKEN` | Outbound webhook and shared token |
 | `UNDERCUT`, `MARGIN` | Pricing guardrails |
+| `OWNED_DOMAINS` | Comma-separated domains allowed for the legal audit |
+| `AUTONOMY` | `on` enables bounded read-only cycles; default `off` |
+| `COMPUTER_ORIGINS` | Allowed origins for `npm run computer` |
+| `CHROME_DEBUG_PORT` | Chrome DevTools port used by computer use (default 9222) |
+| `PORT`, `DATA_FILE` | Local server port and JSON state path |
+| `AI_ENDPOINT`, `AI_KEY` | Optional OpenAI-compatible enrichment endpoint |
+| `X_HANDLES` | Comma-separated X handles for feed import |
+
+From the repository root you can start the worker with `npm run dev` and run
+computer use with `npm run computer`; both forward to this edition.
 
 No secret is written to source or returned by `/api/config`.
 

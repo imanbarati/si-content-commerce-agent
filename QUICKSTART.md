@@ -3,6 +3,21 @@
 Three editions, one config model. Nothing here creates accounts, posts to ad
 platforms, generates traffic or changes bids.
 
+## Fastest path (from the repo root)
+
+```bash
+npm install
+npm run doctor        # tells you exactly what is missing
+npm run dev           # Worker at http://127.0.0.1:8786/api/health
+npm run check         # worker + extension tests, then parity check
+```
+
+`npm run doctor` is safe to run repeatedly. PHP is only needed for the WordPress
+edition; its absence is reported as a note, not an error. `npm run test:all`
+also runs the PHP helper tests, so use it when PHP is installed.
+
+All commands below are run from the root unless a `cd` is shown.
+
 ## 1. Worker / local server (recommended first)
 
 ```bash

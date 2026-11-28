@@ -129,10 +129,22 @@ fake traffic and no ad manipulation. Worker endpoint:
 
 ## Ease of use
 
-`QUICKSTART.md` gives copy-paste setup for all three editions. The extension has
-settings export/import and tab auditing; the Worker has `npm run computer` and
+From the repository root:
+
+```bash
+npm install
+npm run doctor   # checks Node, dependencies and optional PHP
+npm run dev      # starts the Worker edition
+npm run check    # worker + extension tests, then parity check
+```
+
+`QUICKSTART.md` gives copy-paste setup for all three editions. For browser
+computer use, run `npm run computer` from the root. The extension has settings
+export/import and tab auditing; the Worker has `npm run computer` and
 `AUTONOMY=on` for bounded read-only cycles; WordPress has one-click checklist
 and audit buttons.
+
+`npm run test:all` additionally runs the PHP helper tests and needs PHP on PATH.
 
 Ad campaign analysis is offline: paste a Google Ads CSV export and get CTR,
 CPC, CPA and conversion-rate recommendations. No account connection is needed
