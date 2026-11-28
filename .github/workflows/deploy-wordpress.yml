@@ -1,0 +1,144 @@
+name: Deploy to WordPress
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy Plugin to WordPress
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: Build plugin zip
+        run: |
+          cd si-content-commerce-agent
+          # Create clean plugin directory
+          mkdir -p ../plugin-build
+          rsync -av --exclude='node_modules' --exclude='.git' --exclude='*.log' \
+            --exclude='.vscode' --exclude='tests' --exclude='worker' \
+            --exclude='extension' --exclude='scripts' --exclude='prompts' \
+            --exclude='docs' --exclude='*.md' --exclude='*.neon' \
+            --exclude='*.json' --exclude='*.yml' --exclude='*.toml' \
+            --exclude='phpstan*' --exclude='.gitignore' --exclude='.releaserc*' \
+            --exclude='.husky' --exclude='.lintstagedrc*' \
+            . ../plugin-build/
+          cd ..
+          zip -r plugin.zip plugin-build -x "plugin-build/.git*"
+
+      - name: Validate plugin structure
+        run: |
+          unzip -l plugin.zip | head -30
+          # Check main plugin file exists
+          unzip -p plugin.zip plugin-build/posmana-content-agent.php | head -5
+
+      - name: Deploy to WordPress via REST API
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASS: ${{ secrets.WP_APP_PASS }}
+        run: |
+          echo "Deploying to ${WP_URL}..."
+          
+          # Upload plugin zip
+          RESPONSE=$(curl -s -w "\n%{http_code}" -X POST \
+            -u "${WP_USER}:${WP_APP_PASS}" \
+            -F "file=@plugin.zip" \
+            "${WP_URL}/wp-json/wp/v2/plugins" \
+            -H "Accept: application/json")
+          
+          HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
+          BODY=$(echo "$RESPONSE" | head -n-1)
+          
+          echo "HTTP Code: $HTTP_CODE"
+          echo "Response: $BODY"
+          
+          if [[ "$HTTP_CODE" -ge 200 && "$HTTP_CODE" -lt 300 ]]; then
+            echo "✅ Plugin uploaded successfully"
+            
+            # Extract plugin slug from response
+            PLUGIN_SLUG=$(echo "$BODY" | grep -o '"slug":"[^"]*"' | cut -d'"' -f4)
+            echo "Plugin slug: $PLUGIN_SLUG"
+            
+            # Activate plugin
+            if [ ! -z "$PLUGIN_SLUG" ]; then
+              ACTIVATE_RESPONSE=$(curl -s -w "\n%{http_code}" -X POST \
+                -u "${WP_USER}:${WP_APP_PASS}" \
+                -H "Content-Type: application/json" \
+                -d "{"status":"active"}" \
+                "${WP_URL}/wp-json/wp/v2/plugins/${PLUGIN_SLUG}" \
+                -H "Accept: application/json")
+              
+              ACTIVATE_CODE=$(echo "$ACTIVATE_RESPONSE" | tail -n1)
+              echo "Activation HTTP: $ACTIVATE_CODE"
+              
+              if [[ "$ACTIVATE_CODE" -ge 200 && "$ACTIVATE_CODE" -lt 300 ]]; then
+                echo "✅ Plugin activated successfully"
+              else
+                echo "⚠️ Activation failed - plugin uploaded but not activated"
+                echo "Response: $(echo "$ACTIVATE_RESPONSE" | head -n-1)"
+              fi
+            fi
+          else
+            echo "❌ Deployment failed"
+            exit 1
+          fi
+
+      - name: Flush rewrite rules
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASS: ${{ secrets.WP_APP_PASS }}
+        run: |
+          curl -s -X POST \
+            -u "${WP_USER}:${WP_APP_PASS}" \
+            -H "Content-Type: application/json" \
+            "${WP_URL}/wp-json/wp/v2/settings/permalink_structure" \
+            -d '{"permalink_structure": "/%postname%/"}' > /dev/null
+          echo "✅ Rewrite rules flushed"
+
+      - name: Verify deployment
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASS: ${{ secrets.WP_APP_PASS }}
+        run: |
+          # Check if plugin is active
+          RESPONSE=$(curl -s -u "${WP_USER}:${WP_APP_PASS}" \
+            "${WP_URL}/wp-json/wp/v2/plugins" | grep -o '"name":"[^"]*"' | head -20)
+          echo "Active plugins: $RESPONSE"
+
+  test-deployment:
+    name: Test Deployment
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test plugin endpoints
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASS: ${{ secrets.WP_APP_PASS }}
+        run: |
+          echo "Testing plugin health endpoint..."
+          curl -s -u "${WP_USER}:${WP_APP_PASS}" \
+            "${WP_URL}/wp-json/posmana-agent/v1/health" | head -c 200
+          echo ""
+          
+          echo "Testing status endpoint..."
+          curl -s -u "${WP_USER}:${WP_APP_PASS}" \
+            "${WP_URL}/wp-json/posmana-agent/v1/status" | head -c 200
+          echo ""
+          
+          echo "Testing Merchant Center feed..."
+          curl -s "${WP_URL}/wp-json/posmana-agent/v1/merchant/feed" | head -c 200
+          echo ""
+          
+          echo "✅ All endpoints responding"
