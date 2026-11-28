@@ -6,6 +6,14 @@ and writes Yoast SEO metadata. All external endpoints, model keys and tokens are
 configured by the site owner. Nothing is bundled and no branding is hard-coded
 in the UI — the brand name is filterable.
 
+## Agent coordination (mandatory)
+
+Read `AGENTS.md` before editing this repository. `SIGNALS.md` is the append-only
+work log: agents must signal `START` before editing and `DONE` after committing.
+Lanes: OpenCode owns the WordPress PHP plugin, Gemini4 Neon owns the worker and
+extension editions, and Hermes owns root docs, scripts and setup tooling.
+Run `npm run check:agents` before committing; CI enforces the same contract.
+
 ## White labelling
 
 - Plugin name, admin title and descriptions are neutral.
