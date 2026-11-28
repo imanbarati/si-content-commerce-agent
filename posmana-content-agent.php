@@ -42,6 +42,7 @@ require_once PCA_DIR . 'includes/calendar.php';
 require_once PCA_DIR . 'includes/ab-testing.php';
 require_once PCA_DIR . 'includes/white-label.php';
 require_once PCA_DIR . 'includes/i18n.php';
+require_once PCA_DIR . 'includes/email-marketing.php';
 require_once PCA_DIR . 'includes/bootstrap.php';
 
 if ( is_admin() ) {
