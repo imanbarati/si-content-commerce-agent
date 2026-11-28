@@ -14,3 +14,5 @@ Never edit or delete another agent's lines.
 | 2026-11-28T15:36:03.421Z | Hermes | START | AGENTS.md,SIGNALS.md,scripts/check-agents.mjs,scripts/signal.mjs,package.json,README.md,.github/workflows/agents-guard.yml |
 | 2026-11-28T15:36:28.759Z | Hermes | DONE | AGENTS.md,SIGNALS.md,scripts/check-agents.mjs,scripts/signal.mjs,package.json,README.md,scripts/doctor.mjs,.github/workflows/agents-guard.yml |
 | 2026-11-28T15:36:28Z | Hermes | DONE | coordination files | b861ac0 |
+
+| 2026-11-28T15:39:41.518Z | OpenCode | START | includes/advanced-seo.php,posmana-content-agent.php |
