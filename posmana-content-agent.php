@@ -39,6 +39,7 @@ require_once PCA_DIR . 'includes/api-v2.php';
 require_once PCA_DIR . 'includes/ai-content.php';
 require_once PCA_DIR . 'includes/analytics.php';
 require_once PCA_DIR . 'includes/calendar.php';
+require_once PCA_DIR . 'includes/ab-testing.php';
 require_once PCA_DIR . 'includes/bootstrap.php';
 
 if ( is_admin() ) {
