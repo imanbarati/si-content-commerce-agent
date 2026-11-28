@@ -46,6 +46,7 @@ require_once PCA_DIR . 'includes/email-marketing.php';
 require_once PCA_DIR . 'includes/social-publish.php';
 require_once PCA_DIR . 'includes/advanced-seo.php';
 require_once PCA_DIR . 'includes/customer-segmentation.php';
+require_once PCA_DIR . 'includes/security-compliance.php';
 require_once PCA_DIR . 'includes/bootstrap.php';
 
 if ( is_admin() ) {
