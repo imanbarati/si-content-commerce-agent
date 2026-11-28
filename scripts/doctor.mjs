@@ -28,6 +28,12 @@ const workerEntry = resolve(root, 'worker', 'src', 'node-server.mjs')
 console.log(`Worker entry: ${existsSync(workerEntry) ? 'present' : 'missing'}`)
 if (!existsSync(workerEntry)) problems.push('worker/src/node-server.mjs is missing')
 
+for (const file of ['AGENTS.md', 'SIGNALS.md']) {
+  const present = existsSync(resolve(root, file))
+  console.log(`${file}: ${present ? 'present' : 'MISSING (mandatory)'}`)
+  if (!present) problems.push(`${file} is mandatory`)
+}
+
 const php = run('php', ['-v'])
 console.log(`PHP: ${php.status === 0 ? 'available' : 'not installed (WordPress tests only)'}`)
 

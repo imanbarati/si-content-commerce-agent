@@ -1,0 +1,11 @@
+# Agent signals
+
+Append-only log. Each agent appends a START before editing and a DONE after
+committing. Use `npm run signal -- --agent NAME --state STATE --files "a,b"`.
+Never edit or delete another agent's lines.
+
+| Time (UTC) | Agent | State | Files |
+|---|---|---|---|
+| 2026-11-28T15:20:00Z | Hermes | DONE | AGENTS.md,SIGNALS.md,scripts/check-agents.mjs,scripts/signal.mjs,package.json,README.md,.github/workflows/agents-guard.yml |
+
+| 2026-11-28T15:35:19.261Z | OpenCode | START | includes/social-publish.php,posmana-content-agent.php |

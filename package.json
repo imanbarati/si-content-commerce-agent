@@ -8,6 +8,8 @@
     "dev": "npm run dev --prefix worker",
     "computer": "npm run computer --prefix worker",
     "doctor": "node scripts/doctor.mjs",
+    "signal": "node scripts/signal.mjs",
+    "check:agents": "node scripts/check-agents.mjs",
     "check": "npm run test:worker && npm run test:extension && npm run parity",
     "release": "semantic-release",
     "test:all": "npm run test:worker && npm run test:extension && npm run test:php",
