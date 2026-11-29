@@ -61,6 +61,7 @@ require_once PCA_DIR . 'includes/advanced-search.php';
 require_once PCA_DIR . 'includes/mobile-pwa.php';
 require_once PCA_DIR . 'includes/advanced-reporting.php';
 require_once PCA_DIR . 'includes/realtime-collaboration.php';
+require_once PCA_DIR . 'includes/page-builder.php';
 require_once PCA_DIR . 'includes/inventory-warehouse.php';
 require_once PCA_DIR . 'includes/advanced-search.php';
 require_once PCA_DIR . 'includes/marketplace-multivendor.php';
