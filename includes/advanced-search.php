@@ -9,20 +9,17 @@
  * - Search analytics & click tracking
  * - Synonyms & typo tolerance
  * - Filterable attributes (price, category, brand, attributes)
- * * - Sorting (relevance, price, date, popularity, rating)
- * - Search analytics dashboard
- * - Synonyms & stop words management
- * - Ranking rules customization
- * - Indexing queue with batch processing
+ * - Sorting (relevance, price, date, popularity, rating)
+ * - Search API for headless/frontend
  * - Real-time indexing on product updates
  * - Multi-language support
- * - Search API for headless/frontend
+ * - Search analytics dashboard
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /**
- * Meilisearch client
+ * Meilisearch Client
  */
 class PCA_Search_Meilisearch {
 	private $client;
@@ -62,17 +59,14 @@ class PCA_Search_Meilisearch {
 			
 			$args = array(
 				'method' => $method,
-				'headers' => array(
-					'Content-Type' => 'application/json',
-					'Authorization' => 'Bearer ' . $this->api_key,
-				),
+				'headers' => $headers,
 				'timeout' => 30,
 			);
 			if ( $body !== null ) {
 				$args['body'] = wp_json_encode( $body );
 			}
 			
-			$response = wp_remote_request( $this->host . $endpoint, $args );
+			$response = wp_remote_request( $url, $args );
 			if ( is_wp_error( $response ) ) {
 				return new WP_Error( 'meilisearch_error', $response->get_error_message() );
 			}
@@ -84,7 +78,7 @@ class PCA_Search_Meilisearch {
 				return new WP_Error( 'meilisearch_error', $body['message'] ?? 'Meilisearch error' );
 			}
 			return $body;
-	}
+		}
 		
 		// Use Meilisearch PHP SDK
 		try {
@@ -100,7 +94,7 @@ class PCA_Search_Meilisearch {
 					}
 					return $index->addDocuments( $body );
 				case 'put':
-					return $index->updateDocuments( $body );
+					return $ index->updateDocuments( $body );
 				case 'delete':
 					if ( strpos( $endpoint, '/documents/' ) !== false ) {
 						$doc_id = basename( $endpoint );
@@ -197,7 +191,7 @@ class PCA_Search_Meilisearch {
 	public function getSynonyms() {
 		return $this->request( 'get', '/' . $this->index_name . '/synonyms' );
 	}
-	
+
 	public function updateSynonyms( $synonyms ) {
 		return $this->request( 'put', '/' . $this->index_name . '/synonyms', $synonyms );
 	}
@@ -206,7 +200,7 @@ class PCA_Search_Meilisearch {
 	public function getStopWords() {
 		return $this->request( 'get', '/' . $this->index_name . '/stop-words' );
 	}
-	
+
 	public function updateStopWords( $stop_words ) {
 		return $this->request( 'put', '/' . $this->index_name . '/stop-words', $stop_words );
 	}
@@ -307,7 +301,7 @@ function pca_search_prepare_product_document( $product ) {
 		$term = get_term( $tag_id, 'product_tag' );
 		if ( $term && ! is_wp_error( $term ) ) {
 			$tags[] = array( 'id' => $term->term_id, 'name' => $term->name, 'slug' => $term->slug );
-	}
+		}
 	}
 	
 	$attributes = array();
@@ -529,7 +523,7 @@ function pca_search_frontend( $query, $options = array() ) {
 		$options['sort'] = $sort;
 	}
 	
-	return ( new PCA_Search_Meilisearch( pca_search_get_settings() ) )->search( $query, $options );
+	return $client->search( $query, $options );
 }
 
 /**
@@ -573,12 +567,12 @@ function pca_search_track( $query, $results_count, $clicked_result_id = null, $u
 		'ip' => $_SERVER['REMOTE_ADDR'] ?? '',
 		'user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? '',
 	);
-	
+
 	// Keep last 10000 searches
 	if ( count( $analytics ) > 10000 ) {
 		$analytics = array_slice( $analytics, -10000 );
 	}
-	
+
 	update_option( 'pca_search_analytics', $analytics );
 }
 
@@ -586,29 +580,17 @@ function pca_search_track( $query, $results_count, $clicked_result_id = null, $u
  * Admin: Search Settings
  */
 add_action( 'admin_menu', function () {
-	add_menu_page(
+	add_submenu_page(
+		'tools.php',
 		'Advanced Search',
 		'Advanced Search',
 		'manage_options',
 		'pca-search',
-		'pca_search_page',
-		'dashicons-search',
-		19
+		'pca_search_page'
 	);
-
-	add_submenu_page( 'pca-search', 'Index Management', 'Index Management', 'manage_options', 'pca-search-index', 'pca_search_index_page' );
-	add_submenu_page( 'pca-search', 'Synonyms', 'Synonyms', 'manage_options', 'pca-search-synonyms', 'pca_search_synonyms_page' );
-	add_submenu_page( 'pca-search', 'Stop Words', 'Stop Words', 'manage_options', 'pca-search-stopwords', 'pca_search_stopwords_page' );
-	add_submenu_page( 'pca-search', 'Ranking Rules', 'Ranking Rules', 'manage_options', 'pca-search-ranking', 'pca_search_ranking_page' );
-	add_submenu_page( 'pca-search', 'Analytics', 'Analytics', 'manage_options', 'pca-search-analytics', 'pca_search_analytics_page' );
-	add_submenu_page( 'pca-search', 'Settings', 'Settings', 'manage_options', 'pca-search-settings', 'pca_search_settings_page' );
 } );
 
 function pca_search_page() {
-	pca_search_settings_page();
-}
-
-function pca_search_settings_page() {
 	if ( ! current_user_can( 'manage_options' ) ) { return; }
 	
 	$settings = pca_search_get_settings();
@@ -633,15 +615,16 @@ function pca_search_settings_page() {
 				'two_typos' => absint( $_POST['typo_two'] ),
 			),
 			'pagination' => array(
-				'max_total_hits' => absint( $_POST['max_hits'] ),
+			'max_total_hits' => absint( $_POST['max_hits'] ),
 			),
 		);
-		
+
 		pca_search_save_settings( $new );
 		echo '<div class="notice notice-success"><p>Search settings saved.</p></div>';
 		$settings = pca_search_get_settings();
 	}
 	
+	// Test connection
 	if ( isset( $_POST['pca_search_test'] ) ) {
 		check_admin_referer( 'pca_search_settings' );
 		$client = new PCA_Search_Meilisearch( $settings );
@@ -653,6 +636,7 @@ function pca_search_settings_page() {
 		}
 	}
 	
+	// Full reindex
 	if ( isset( $_POST['pca_search_reindex'] ) ) {
 		check_admin_referer( 'pca_search_settings' );
 		$result = pca_search_index_all_products();
@@ -671,7 +655,7 @@ function pca_search_settings_page() {
 		if ( is_wp_error( $results ) ) {
 			echo '<div class="notice notice-error"><p>' . $results->get_error_message() . '</p></div>';
 		} else {
-			echo '<div class="notice notice-success"><p>Found ' . ( $results['estimatedTotalHits'] ?? count( $results['hits'] ?? array() ) ) . ' results for "' . esc_html( $query ) . '".</p></div>';
+			echo '<div class="notice notice-success"><p>Found ' . ( $results['estimatedTotalHits'] ?? count( $results['hits'] ?? array() ) ) . ' results for "' . esc_html( $_POST['test_query'] ) . '".</p></div>';
 		}
 	}
 	?>
@@ -684,7 +668,7 @@ function pca_search_settings_page() {
 			<h2>Meilisearch Connection</h2>
 			<table class="form-table">
 				<tr><th><label for="host">Host</label></th><td><input type="url" name="host" id="host" class="regular-text" value="<?php echo esc_attr( $settings['host'] ); " placeholder="http://localhost:7700"></td></tr>
-				<tr><th><label for="api_key">API Key (optional)</label></th><td><input type="password" name="api_key" class="regular-text" value="<?php echo esc_attr( $settings['api_key'] ); " autocomplete="off"></td></tr>
+				<tr><th><label for="api_key">API Key (optional)</label></th><td><input type="password" name="api_key" class="regular-text" value="<?php echo esc_attr( $settings['api_key'] ); " autocomplete="off" placeholder="Enter if Meilisearch is secured"></td></tr>
 				<tr><th><label for="index_name">Index Name</label></th><td><input type="text" name="index_name" id="index_name" class="regular-text" value="<?php echo esc_attr( $settings['index_name'] ); " placeholder="products"></td></tr>
 			</table>
 		
@@ -735,20 +719,20 @@ attribute
 sort
 exactness
 custom.desc(total_sales)
-custom.desc(rating)"><?php echo esc_textarea( implode( "\n", $settings['ranking_rules'] ?? array( 'words', 'typo', 'proximity', 'attribute', 'sort', 'exactness' ) ) ); ?></textarea>
+custom.desc(rating)"><?php echo esc_textarea( implode( "\n", $settings['ranking_rules'] ?? array( 'words', 'typo', 'proximity', 'attribute', 'sort', 'exactness', 'custom.desc(total_sales)', 'custom.desc(rating)' ) ) ); ?></textarea>
 			<p class="description">Order defines ranking priority. Custom rules: custom.asc/desc(attribute).</p>
 		
 			<h2>Typo Tolerance</h2>
 			<table class="form-table">
-				<tr><th scope="row"><label for="typo_enabled">Enable Typo Tolerance</label></th><td><input type="checkbox" name="typo_enabled" id="typo_enabled" value="1" <?php checked( $settings['typo_tolerance']['enabled'] ?? true ); ?>></td></tr>
-				<tr><th><label for="typo_min_size">Min Word Size for Typos</label></th><td><input type="number" name="typo_min_size" id="typo_min_size" value="<?php echo absint( $settings['typo_tolerance']['min_word_size_for_typos'] ?? 5 ); " min="1"></td></tr>
-				<tr><th><label for="typo_one">One Typo (word length)</label></th><td><input type="number" name="typo_one" id="typo_one" value="<?php echo absint( $settings['typo_tolerance']['one_typo'] ?? 8 ); " min="1"></td></tr>
-				<tr><th><label for="typo_two">Two Typos (word length)</label></th><td><input type="number" name="typo_two" id="typo_two" value="<?php echo absint( $settings['typo_tolerance']['two_typos'] ?? 10 ); " min="1"></td></tr>
+			<tr><th scope="row"><label for="typo_enabled">Enable Typo Tolerance</label></th><td><input type="checkbox" name="typo_enabled" id="typo_enabled" value="1" <?php checked( $settings['typo_tolerance']['enabled'] ?? true ); ?>></td></tr>
+			<tr><th><label for="typo_min_size">Min Word Size for Typos</label></th><td><input type="number" name="typo_min_size" id="typo_min_size" value="<?php echo absint( $settings['typo_tolerance']['min_word_size_for_typos'] ?? 5 ); " min="1"></td></tr>
+			<tr><th><label for="typo_one">One Typo (word length)</label></th><td><input type="number" name="typo_one" id="typo_one" value="<?php echo absint( $settings['typo_tolerance']['one_typo'] ?? 8 ); " min="1"></td></tr>
+			<tr><th><label for="typo_two">Two Typos (word length)</label></th><td><input type="number" name="typo_two" id="typo_two" value="<?php echo absint( $settings['typo_tolerance']['two_typos'] ?? 10 ); " min="1"></td></tr>
 			</table>
 		
 			<h2>Pagination</h2>
 			<table class="form-table">
-				<tr><th><label for="max_hits">Max Total Hits</label></th><td><input type="number" name="max_hits" id="max_hits" value="<?php echo absint( $settings['pagination']['max_total_hits'] ?? 1000 ); " min="100"></td></tr>
+			<tr><th><label for="max_hits">Max Total Hits</label></th><td><input type="number" name="max_hits" id="max_hits" value="<?php echo absint( $settings['pagination']['max_total_hits'] ?? 1000 ); " min="100"></td></tr>
 			</table>
 		
 			<?php submit_button( 'Save Settings' ); ?>
@@ -768,7 +752,7 @@ custom.desc(rating)"><?php echo esc_textarea( implode( "\n", $settings['ranking_
 		<?php if ( isset( $_POST['pca_search_test_query'] ) && ! is_wp_error( $results ) ) : ?>
 		<div style="margin-top:20px;">
 			<h3>Results for "<?php echo esc_html( $_POST['test_query'] ); ?>"</h3>
-			<pre style="background:#f6f7f7;padding:16px;max-height:400px;overflow:auto;"><?php echo esc_html( wp_json_encode( $results, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ); ?></pre>
+			<pre style="background:#f6f7f7;padding:16px;border-radius:4px;overflow:auto;"><?php echo esc_html( wp_json_encode( $results, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ); ?></pre>
 		</div>
 		<?php endif; ?>
 	</div>
@@ -807,7 +791,7 @@ add_action( 'rest_api_init', function () {
 			
 			$options = array(
 				'limit' => absint( $req->get_param( 'limit' ) ?? 20 ),
-				'offset' => absint( $req->get_param( 'offset' ) ?? 0 ),
+			'offset' => absint( $req->get_param( 'offset' ) ?? 0 ),
 				'sort' => $req->get_param( 'sort' ) ? json_decode( $req->get_param( 'sort' ), true ) : array(),
 			);
 			
@@ -825,7 +809,7 @@ add_action( 'rest_api_init', function () {
 		},
 		'permission_callback' => function( $req ) { return pca_api_key_auth( $req ) && pca_validate_api_key( $req->get_param( 'pca_api_key' ), 'search' ); },
 	));
-	
+
 	rest_register_route( 'posmana-agent/v2', '/search/autocomplete', array(
 		'methods'  => 'GET',
 		'callback' => function( $req ) {
