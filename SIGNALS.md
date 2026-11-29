@@ -106,3 +106,4 @@ Never edit or delete another agent's lines.
 | 2026-11-29T10:50:33.444Z | OpenCode | DONE | includes/page-builder.php,posmana-content-agent.php | b2b2c4e |
 | 2026-11-29T11:25:51.969Z | Hermes | START | docs/EXTENSION-DUAL-MODE.md,SIGNALS.md |
 | 2026-11-29T11:27:11.706Z | Hermes | REQUEST | extension/options.html,extension/options.js,extension/background.js,extension/popup.html,extension/popup.js,extension/core.js,extension/tests/core.test.mjs |
+| 2026-11-29T11:27:41.793Z | Hermes | DONE | docs/EXTENSION-DUAL-MODE.md,SIGNALS.md | c54eb99 |
