@@ -6,10 +6,22 @@
   <title>Agent settings</title>
   <link rel="stylesheet" href="popup.css">
   <script type="module" src="options.js"></script>
-<link rel="stylesheet" href="popup.css"></head>
+</head>
 <body class="wide">
   <h1>Agent settings</h1>
   <p>Values are stored in this browser's local extension storage. Nothing is bundled or sent anywhere except the endpoints you configure.</p>
+  <label>Connection mode<select id="mode">
+    <option value="standalone">Standalone — local browser storage only</option>
+    <option value="wordpress">WordPress-connected — use the plugin REST API</option>
+  </select></label>
+  <div id="wp-fields">
+    <p class="note">Connected mode needs a site URL, a WordPress username and an application password (WordPress 5.6+). Credentials stay in this browser's local storage and are sent only to the configured site origin.</p>
+    <label>WordPress site URL<input id="wpSiteUrl" type="url" placeholder="https://posmana.com"></label>
+    <label>WordPress user<input id="wpUser" type="text" autocomplete="username"></label>
+    <label>Application password<input id="wpAppPassword" type="password" autocomplete="off" placeholder="xxxx xxxx xxxx xxxx xxxx xxxx"></label>
+    <button id="test-connection" type="button">Test connection</button>
+    <span id="connection-result" aria-live="polite"></span>
+  </div>
   <label>RSS feeds (one per line)<textarea id="feeds" rows="3"></textarea></label>
   <label>Products (sku|name|query|cost, one per line)<textarea id="products" rows="4"></textarea></label>
   <label>Research source<select id="researchProvider">

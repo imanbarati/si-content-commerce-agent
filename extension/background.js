@@ -3,7 +3,27 @@ import {
   getSettings, mcpPayloadText, parseFeed, planQueries, rankResults, saveData,
   stripHtml,
 } from './core.js'
-import { analyzeCampaign, parseCsv } from './core.js'
+import { analyzeCampaign, parseCsv, isConnected, wpAuthHeader, wpRestUrl } from './core.js'
+
+
+async function wpRequest(settings, route, { method = 'GET', body } = {}) {
+  const url = wpRestUrl(settings.wpSiteUrl, route)
+  const allowed = await ensureHost(url)
+  if (!allowed) throw new Error('Host permission denied for ' + new URL(url).origin)
+  const response = await fetch(url, {
+    method,
+    headers: {
+      Authorization: wpAuthHeader(settings),
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
+    body: body ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(12000),
+  })
+  const text = await response.text()
+  if (!response.ok) throw new Error(`WP HTTP ${response.status}: ${text.slice(0, 160)}`)
+  try { return JSON.parse(text) } catch { return { raw: text } }
+}
 
 async function fetchText(url, options = {}) {
   const allowed = await ensureHost(url)
@@ -153,6 +173,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     switch (message.type) {
       case 'status':
         result = {
+          mode: settings.mode,
           posts: data.posts.length,
           reports: Object.keys(data.reports).length,
           suggestions: Object.keys(data.suggestions).length,
@@ -160,11 +181,39 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           merchantMode: settings.merchantMode,
           log: data.log.slice(0, 5),
         }
+        if (isConnected(settings)) {
+          const remote = await wpRequest(settings, 'status')
+          result.remote = { site: settings.wpSiteUrl, version: remote.version, feedCount: remote.feed_count }
+        }
         break
-      case 'syncFeeds': result = { created: await syncFeeds(settings, data) }; break
-      case 'research': result = await research(message.sku, settings, data); break
-      case 'syncPrices': result = { suggestions: await syncPrices(settings, data) }; break
+      case 'syncFeeds':
+        if (isConnected(settings)) {
+          const remote = await wpRequest(settings, 'sync/feeds', { method: 'POST' })
+          result = { created: remote.created ?? 0, remote: true }
+        } else {
+          result = { created: await syncFeeds(settings, data) }
+        }
+        break
+      case 'research':
+        if (isConnected(settings)) {
+          result = await wpRequest(settings, `research/${encodeURIComponent(message.sku)}`, { method: 'POST' })
+        } else {
+          result = await research(message.sku, settings, data)
+        }
+        break
+      case 'syncPrices':
+        if (isConnected(settings)) {
+          const remote = await wpRequest(settings, 'sync/prices', { method: 'POST' })
+          result = { suggestions: remote.suggestions ?? remote.applied ?? {}, remote: true }
+        } else {
+          result = { suggestions: await syncPrices(settings, data) }
+        }
+        break
       case 'cleanText': result = { text: cleanInvisible(message.text) }; break
+      case 'testConnection':
+        if (!isConnected(settings)) throw new Error('Switch to WordPress mode and configure site, user and application password first')
+        result = { ok: true, remote: true, status: await wpRequest(settings, 'status') }
+        break
       case 'analyzeAds': {
         const rows = parseCsv(message.csv)
         if (!rows.length) throw new Error('Paste a CSV with a header row')

@@ -1,6 +1,11 @@
 /** Self-contained extension core. Mirrors worker/src/core.mjs. No dependencies. */
 
 export const DEFAULT_SETTINGS = {
+  // 'standalone' = local chrome.storage only; 'wordpress' = WP plugin REST.
+  mode: 'standalone',
+  wpSiteUrl: '',
+  wpUser: '',
+  wpAppPassword: '',
   feeds: [],
   products: [],
   researchProvider: 'google_news',
@@ -269,4 +274,28 @@ export function analyzeCampaign(rows) {
   }
   if (!recommendations.length) recommendations.push('No obvious issues in the supplied export. Review with a human before changing bids.')
   return { campaigns: summary, recommendations, note: 'Advisory only. No changes were made to any ad account.' }
+}
+
+
+// --- Two-mode connection helpers ---
+export function isConnected(settings = {}) {
+  return settings.mode === 'wordpress'
+    && Boolean(settings.wpSiteUrl && settings.wpUser && settings.wpAppPassword)
+}
+
+export function wpRestUrl(siteUrl, route = '') {
+  const base = String(siteUrl || '').replace(/\/+$/, '')
+  if (!base) throw new Error('WordPress site URL is not configured')
+  const clean = String(route).replace(/^\/+/, '')
+  return `${base}/wp/index.php?rest_route=/posmana-agent/v1/${clean}`
+}
+
+export function wpAuthHeader(settings = {}) {
+  if (!settings.wpUser || !settings.wpAppPassword) {
+    throw new Error('WordPress username and application password are required')
+  }
+  const bytes = new TextEncoder().encode(`${settings.wpUser}:${settings.wpAppPassword}`)
+  let binary = ''
+  bytes.forEach((byte) => { binary += String.fromCharCode(byte) })
+  return `Basic ${btoa(binary)}`
 }

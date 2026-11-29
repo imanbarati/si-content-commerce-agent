@@ -24,7 +24,9 @@ async function refresh() {
   const response = await chrome.runtime.sendMessage({ type: 'status' })
   if (response?.ok) {
     const r = response.result
-    status.textContent = `${r.posts} posts · ${r.reports} reports · ${r.suggestions} suggestions · ${r.researchProvider}`
+    const mode = r.mode === 'wordpress' ? 'WordPress' : 'Standalone'
+    const remote = r.remote ? ` · WP ${r.remote.site || ''}` : ''
+    status.textContent = `${mode}${remote} · ${r.posts} posts · ${r.reports} reports · ${r.suggestions} suggestions · ${r.researchProvider}`
   }
 }
 
