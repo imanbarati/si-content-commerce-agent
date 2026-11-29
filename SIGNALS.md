@@ -111,3 +111,4 @@ Never edit or delete another agent's lines.
 | 2026-11-29T11:45:05.747Z | Hermes | DONE | extension/core.js,extension/background.js,extension/options.html,extension/options.js,extension/popup.js,extension/tests/dual-mode.test.mjs,extension/README.md | fcf3337 |
 | 2026-11-29T12:03:20.179Z | Hermes | START | extension/GOALS.md,SIGNALS.md |
 | 2026-11-29T12:03:57.561Z | Hermes | DONE | extension/GOALS.md,SIGNALS.md | 4c81630 |
+| 2026-11-29T12:06:33.753Z | Hermes | START | AGENTS.md,SIGNALS.md |
