@@ -89,13 +89,13 @@ function pca_pwa_get_settings() {
 				'expiration' => 3600,
 			),
 			array(
-				'url_pattern' => '\.(?:png|jpg|jpeg|svg|gif|webp|ico|woff|woff2)$',
+				'url_pattern' => '\\.(?:png|jpg|jpeg|svg|gif|webp|ico|woff|woff2)$',
 				'strategy' => 'cache-first',
 				'cache_name' => 'image-cache',
 				'expiration' => 86400 * 30,
 			),
 			array(
-				'url_pattern' => '\.(?:js|css)$',
+				'url_pattern' => '\\.(?:js|css)$',
 				'strategy' => 'stale-while-revalidate',
 				'cache_name' => 'static-cache',
 				'expiration' => 86400 * 7,
@@ -226,7 +226,7 @@ self.addEventListener('fetch', (event) => {
 
 async function handleRequest(request, rule) {
 	const cache = await caches.open(rule.cache_name);
-	
+
 	switch (rule.strategy) {
 		case 'cache-first':
 			const cached = await cache.match(request);
@@ -488,7 +488,7 @@ add_action( 'wp_head', function () {
 	<?php
 	if ( ! empty( $settings['shortcuts'] ) ) {
 		foreach ( $settings['shortcuts'] as $shortcut ) {
-			?><link rel="shortcut" href="<?php echo esc_url( $shortcut['url'] ); ?>" title="<?php echo esc_attr( $shortcut['name'] ); ?>"><?php
+			?><link rel="shortcut" href="<?php echo esc_url( $shortcut['url'] ); " title="<?php echo esc_attr( $shortcut['name'] ); ?>"><?php
 		}
 	}
 	?>
@@ -505,7 +505,7 @@ add_action( 'wp_head', function () {
 						const newWorker = reg.installing;
 						newWorker.addEventListener('statechange', () => {
 							if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-								if (confirm('New version available! Reload to update?')) {
+								if (confirm('New version available! Reload?')) {
 									window.location.reload();
 								}
 							}
@@ -542,7 +542,7 @@ add_action( 'wp_footer', function () {
 			if (document.getElementById('pca-offline-banner')) return;
 			const banner = document.createElement('div');
 			banner.id = 'pca-offline-banner';
-			banner.innerHTML = '<div style="position:fixed;bottom:0;left:0;right:0;background:#dc3232;color:white;padding:12px;text-align:center;z-index:99999;font-size:14px;font-weight:500;">📴 You\'re offline. Some features may be limited.</div>';
+			banner.innerHTML = '<div style="position:fixed;bottom:0;left:0;right:0;background:#dc3232;color:white;padding:12px;text-align:center;z-index:999999;">📴 You\'re offline. Some features may be limited.</div>';
 			document.body.appendChild(banner);
 		}
 
@@ -560,7 +560,8 @@ add_action( 'wp_footer', function () {
 
 			const banner = document.createElement('div');
 			banner.id = 'pca-install-banner';
-			banner.style.cssText = 'position:fixed;bottom:20px;left:20px;right:20px;max-width:400px;margin:0 auto;background:white;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.15);padding:20px;z-index:99999;font-family:inherit;animation:slideUp 0.3s ease';n			banner.innerHTML = `
+			banner.style.cssText = 'position:fixed;bottom:20px;left:20px;right:20px;max-width:400px;margin:0 auto;background:white;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.15);padding:20px;z-index:99999;font-family:inherit;animation:slideUp 0.3s ease';
+			banner.innerHTML = `
 				<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
 					<div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);display:flex;align-items:center;justify-content:center;color:white;font-size:24px;">📱</div>
 					<div style="flex:1;">
@@ -627,21 +628,37 @@ function pca_pwa_settings_page() {
 	if ( isset( $_POST['pca_pwa_save'] ) ) {
 		check_admin_referer( 'pca_pwa_settings' );
 		
-		$new = array();
-		$fields = array( 'app_name', 'app_short_name', 'app_description', 'theme_color', 'background_color', 'display', 'orientation', 'scope', 'start_url', 'categories', 'sw_enabled', 'sw_cache_strategy', 'sw_cache_name', 'offline_enabled', 'offline_fallback_page', 'background_sync_enabled', 'push_enabled', 'vapid_public_key', 'vapid_private_key', 'vapid_subject', 'offline_enabled', 'offline_fallback_page', 'background_sync_enabled', 'install_prompt_enabled', 'install_prompt_delay', 'update_notification_enabled', 'update_check_interval' );
-		foreach ( $fields as $field ) {
-			if ( isset( $_POST[ $field ] ) ) {
-				$new[ $field ] = is_array( $_POST[ $field ] ) ? array_map( 'sanitize_text_field', $_POST[ $field ] ) : sanitize_text_field( $_POST[ $field ] );
-			}
-		}
-		
-		// Handle arrays
-		$array_fields = array( 'categories', 'icons', 'shortcuts', 'sw_precache_urls', 'sw_runtime_caching' );
-		foreach ( $array_fields as $field ) {
-			if ( isset( $_POST[ $field ] ) ) {
-				$new[ $field ] = json_decode( stripslashes( $_POST[ $field ] ), true );
-			}
-		}
+		$new = array(
+			'plugin_name'       => sanitize_text_field( $_POST['plugin_name'] ),
+			'app_short_name'    => sanitize_text_field( $_POST['app_short_name'] ),
+			'app_description'   => sanitize_textarea_field( $_POST['app_description'] ),
+			'theme_color'       => sanitize_hex_color( $_POST['theme_color'] ),
+			'background_color'  => sanitize_hex_color( $_POST['background_color'] ),
+			'display'           => sanitize_key( $_POST['display'] ),
+			'orientation'       => sanitize_key( $_POST['orientation'] ),
+			'scope'             => esc_url_raw( $_POST['scope'] ),
+			'start_url'         => esc_url_raw( $_POST['start_url'] ),
+			'icons'             => json_decode( stripslashes( $_POST['icons'] ), true ),
+			'categories'        => array_map( 'trim', explode( "\n", $_POST['categories'] ) ),
+			'shortcuts'         => json_decode( stripslashes( $_POST['shortcuts'] ), true ),
+			'sw_enabled'        => ! empty( $_POST['sw_enabled'] ),
+			'sw_cache_strategy' => sanitize_key( $_POST['sw_cache_strategy'] ),
+			'sw_cache_name'     => sanitize_text_field( $_POST['sw_cache_name'] ),
+			'sw_precache_urls'  => json_decode( stripslashes( $_POST['sw_precache_urls'] ), true ),
+			'sw_runtime_caching' => json_decode( stripslashes( $_POST['sw_runtime_caching'] ), true ),
+			'sw_cache_max_age'  => absint( $_POST['sw_cache_max_age'] ),
+			'push_enabled'      => ! empty( $_POST['push_enabled'] ),
+			'vapid_public_key'  => sanitize_text_field( $_POST['vapid_public_key'] ),
+			'vapid_private_key' => sanitize_text_field( $_POST['vapid_private_key'] ),
+			'vapid_subject'     => sanitize_email( $_POST['vapid_subject'] ),
+			'offline_enabled'   => ! empty( $_POST['offline_enabled'] ),
+			'offline_fallback_page' => esc_url_raw( $_POST['offline_fallback_page'] ),
+			'background_sync_enabled' => ! empty( $_POST['background_sync_enabled'] ),
+			'install_prompt_enabled' => ! empty( $_POST['install_prompt_enabled'] ),
+			'install_prompt_delay' => absint( $_POST['install_prompt_delay'] ),
+			'update_notification_enabled' => ! empty( $_POST['update_notification_enabled'] ),
+			'update_check_interval' => absint( $_POST['update_check_interval'] ),
+		);
 		
 		pca_pwa_save_settings( $new );
 		echo '<div class="notice notice-success"><p>PWA settings saved.</p></div>';
@@ -652,6 +669,7 @@ function pca_pwa_settings_page() {
 		check_admin_referer( 'pca_pwa_settings' );
 		$manifest = pca_pwa_generate_manifest();
 		header( 'Content-Type: application/manifest+json' );
+		header( 'Content-Disposition: attachment; filename="manifest.json"' );
 		echo wp_json_encode( $manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
 		exit;
 	}
@@ -668,54 +686,62 @@ function pca_pwa_settings_page() {
 	?>
 	<div class="wrap pca-pwa-wrap">
 		<h1>PWA Settings</h1>
+		<p class="description">Configure your Progressive Web App - manifest, service worker, push notifications, and offline support.</p>
 		
 		<form method="post" class="pca-form">
 			<?php wp_nonce_field( 'pca_pwa_settings' ); ?><input type="hidden" name="pca_pwa_save" value="1">
 		
 			<h2>App Identity</h2>
 			<table class="form-table">
-				<tr><th><label for="app_name">App Name</label></th><td><input type="text" name="app_name" class="regular-text" value="<?php echo esc_attr( $settings['app_name'] ); "></td></tr>
-				<tr><th><label for="app_short_name">Short Name (max 12 chars)</label></th><td><input type="text" name="app_short_name" class="regular-text" maxlength="12" value="<?php echo esc_attr( $settings['app_short_name'] ); "></td></tr>
+				<tr><th><label for="plugin_name">App Name</label></th><td><input type="text" name="plugin_name" id="plugin_name" class="regular-text" value="<?php echo esc_attr( $settings['plugin_name'] ); " required></td></tr>
+				<tr><th><label for="app_short_name">Short Name (max 12 chars)</label></th><td><input type="text" name="app_short_name" id="app_short_name" class="regular-text" value="<?php echo esc_attr( $settings['app_short_name'] ); " maxlength="12"></td></tr>
 				<tr><th><label for="app_description">Description</label></th><td><textarea name="app_description" rows="2" class="large-text"><?php echo esc_textarea( $settings['app_description'] ); ?></textarea></td></tr>
-				<tr><th><label for="theme_color">Theme Color</label></th><td><input type="color" name="theme_color" value="<?php echo esc_attr( $settings['theme_color'] ); "></td></tr>
-				<tr><th><label for="background_color">Background Color</label></th><td><input type="color" name="background_color" value="<?php echo esc_attr( $settings['background_color'] ); "></td></tr>
-				<tr><th><label for="display">Display Mode</label></th><td><select name="display"><option value="fullscreen" <?php selected( $settings['display'], 'fullscreen' ); ?>>Fullscreen</option><option value="standalone" <?php selected( $settings['display'], 'standalone' ); ?>>Standalone</option><option value="minimal-ui" <?php selected( $settings['display'], 'minimal-ui' ); ?>>Minimal UI</option><option value="browser" <?php selected( $settings['display'], 'browser' ); ?>>Browser</option></select></td></tr>
-				<tr><th><label for="orientation">Orientation</label></th><td><select name="orientation"><option value="any" <?php selected( $settings['orientation'], 'any' ); ?>>Any</option><option value="natural" <?php selected( $settings['orientation'], 'natural' ); ?>>Natural</option><option value="portrait" <?php selected( $settings['orientation'], 'portrait' ); ?>>Portrait</option><option value="landscape" <?php selected( $settings['orientation'], 'landscape' ); ?>>Landscape</option><option value="portrait-primary" <?php selected( $settings['orientation'], 'portrait-primary' ); ?>>Portrait Primary</option><option value="landscape-primary" <?php selected( $settings['orientation'], 'landscape-primary' ); ?>>Landscape Primary</option></select></td></tr>
+				<tr><th><label for="theme_color">Theme Color</label></th><td><input type="color" name="theme_color" id="theme_color" value="<?php echo esc_attr( $settings['theme_color'] ); " style="width:80px;height:40px;"></td></tr>
+				<tr><th><label for="background_color">Background Color</label></th><td><input type="color" name="background_color" value="<?php echo esc_attr( $settings['background_color'] ); " style="width:80px;height:40px;"></td></tr>
+				<tr><th><label for="display">Display Mode</label></th><td><select name="display" id="display"><option value="fullscreen" <?php selected( $settings['display'], 'fullscreen' ); ?>>Fullscreen</option><option value="standalone" <?php selected( $settings['display'], 'standalone' ); ?>>Standalone</option><option value="minimal-ui" <?php selected( $settings['display'], 'minimal-ui' ); ?>>Minimal UI</option><option value="browser" <?php selected( $settings['display'], 'browser' ); ?>>Browser</option></select></td></tr>
+				<tr><th><label for="orientation">Orientation</label></th><td><select name="orientation" id="orientation"><option value="any" <?php selected( $settings['orientation'], 'any' ); ?>>Any</option><option value="natural" <?php selected( $settings['orientation'], 'natural' ); ?>>Natural</option><option value="portrait" <?php selected( $settings['orientation'], 'portrait' ); ?>>Portrait</option><option value="landscape" <?php selected( $settings['orientation'], 'landscape' ); ?>>Landscape</option><option value="portrait-primary" <?php selected( $settings['orientation'], 'portrait-primary' ); ?>>Portrait Primary</option><option value="landscape-primary" <?php selected( $settings['orientation'], 'landscape-primary' ); ?>>Landscape Primary</option></select></td></tr>
+				<tr><th><label for="scope">Scope</label></th><td><input type="url" name="scope" id="scope" class="regular-text" value="<?php echo esc_attr( $settings['scope'] ); "></td></tr>
+				<tr><th><label for="start_url">Start URL</label></th><td><input type="url" name="start_url" id="start_url" class="regular-text" value="<?php echo esc_attr( $settings['start_url'] ); "></td></tr>
 			</table>
 		
-			<h2>Icons</h2>
+			<h2>Visual Assets</h2>
 			<p class="description">Upload a 512x512 PNG logo. <button type="button" class="button" name="pca_pwa_generate_icons" value="1">Generate Icons via PWA Builder</button></p>
 			<table class="form-table">
-				<tr><th><label>Icons (JSON)</label></th><td><textarea name="icons" rows="8" class="large-text code"><?php echo esc_textarea( wp_json_encode( $settings['icons'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ); ?></textarea></td></tr>
+				<tr><th><label for="icons">Icons (JSON)</label></th><td><textarea name="icons" id="icons" rows="8" class="large-text code"><?php echo esc_textarea( wp_json_encode( $settings['icons'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ); ?></textarea></td></tr>
 			</table>
 		
-			<h2>Shortcuts (App Shortcuts)</h2>
-			<textarea name="shortcuts" rows="8" class="large-text code"><?php echo esc_textarea( wp_json_encode( $settings['shortcuts'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ); ?></textarea>
+			<h2>Categories & Shortcuts</h2>
+			<table class="form-table">
+				<tr><th><label for="categories">Categories (one per line)</label></th><td><textarea name="categories" rows="3" class="large-text code"><?php echo esc_textarea( implode( "\n", $settings['categories'] ) ); ?></textarea></td></tr>
+				<tr><th><label for="shortcuts">Shortcuts (JSON)</label></th><td><textarea name="shortcuts" rows="4" class="large-text code"><?php echo esc_textarea( wp_json_encode( $settings['shortcuts'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ); ?></textarea></td></tr>
+			</table>
 		
 			<h2>Service Worker</h2>
 			<table class="form-table">
 				<tr><th scope="row"><label for="sw_enabled">Enable Service Worker</label></th><td><input type="checkbox" name="sw_enabled" id="sw_enabled" value="1" <?php checked( $settings['sw_enabled'] ); ?>></td></tr>
 				<tr><th><label for="sw_cache_strategy">Cache Strategy</label></th><td><select name="sw_cache_strategy" id="sw_cache_strategy"><option value="cache-first" <?php selected( $settings['sw_cache_strategy'], 'cache-first' ); ?>>Cache First</option><option value="network-first" <?php selected( $settings['sw_cache_strategy'], 'network-first' ); ?>>Network First</option><option value="stale-while-revalidate" <?php selected( $settings['sw_cache_strategy'], 'stale-while-revalidate' ); ?>>Stale While Revalidate</option><option value="network-only" <?php selected( $settings['sw_cache_strategy'], 'network-only' ); ?>>Network Only</option><option value="cache-only" <?php selected( $settings['sw_cache_strategy'], 'cache-only' ); ?>>Cache Only</option></select></td></tr>
 				<tr><th><label for="sw_cache_name">Cache Name</label></th><td><input type="text" name="sw_cache_name" class="regular-text" value="<?php echo esc_attr( $settings['sw_cache_name'] ); "></td></tr>
-				<tr><th><label for="sw_precache_urls">Precache URLs (JSON array)</label></th><td><textarea name="sw_precache_urls" rows="5" class="large-text code"><?php echo esc_textarea( wp_json_encode( $settings['sw_precache_urls'] ?? array(), JSON_PRETTY_PRINT ) ); ?></textarea></td></tr>
-				<tr><th><label for="sw_runtime_caching">Runtime Caching Rules (JSON)</label></th><td><textarea name="sw_runtime_caching" rows="8" class="large-text code"><?php echo esc_textarea( wp_json_encode( $settings['sw_runtime_caching'] ?? array(), JSON_PRETTY_PRINT ) ); ?></textarea></td></tr>
+				<tr><th><label for="sw_precache_urls">Precache URLs (JSON array)</label></th><td><textarea name="sw_precache_urls" rows="4" class="large-text code"><?php echo esc_textarea( wp_json_encode( $settings['sw_precache_urls'] ?? array() ) ); ?></textarea></td></tr>
+				<tr><th><label for="sw_runtime_caching">Runtime Caching Rules (JSON)</label></th><td><textarea name="sw_runtime_caching" rows="6" class="large-text code"><?php echo esc_textarea( wp_json_encode( $settings['sw_runtime_caching'] ?? array(), JSON_PRETTY_PRINT ) ); ?></textarea></td></tr>
+				<tr><th><label for="sw_cache_max_age">Cache Max Age (seconds)</label></th><td><input type="number" name="sw_cache_max_age" id="sw_cache_max_age" value="<?php echo absint( $settings['sw_cache_max_age'] ); " min="60"></td></tr>
 			</table>
 		
 			<h2>Push Notifications</h2>
 			<table class="form-table">
 				<tr><th scope="row"><label for="push_enabled">Enable Push Notifications</label></th><td><input type="checkbox" name="push_enabled" id="push_enabled" value="1" <?php checked( $settings['push_enabled'] ); ?>></td></tr>
-				<tr><th><label for="vapid_public_key">VAPID Public Key</label></th><td><input type="text" name="vapid_public_key" class="regular-text" value="<?php echo esc_attr( $settings['vapid_public_key'] ); " placeholder="BN..." readonly></td></tr>
-				<tr><th><label for="vapid_private_key">VAPID Private Key</label></th><td><input type="password" name="vapid_private_key" class="regular-text" autocomplete="off" value="<?php echo esc_attr( $settings['vapid_private_key'] ); "></td></tr>
+				<tr><th><label for="vapid_public_key">VAPID Public Key</label></th><td><input type="text" name="vapid_public_key" class="regular-text" value="<?php echo esc_attr( $settings['vapid_public_key'] ); " placeholder="BN..."></td></tr>
+				<tr><th><label for="vapid_private_key">VAPID Private Key</label></th><td><input type="password" name="vapid_private_key" class="regular-text" autocomplete="off" placeholder="<?php echo $settings['vapid_private_key'] ? 'configured' : 'not configured'; ?>"></td></tr>
 				<tr><th><label for="vapid_subject">VAPID Subject (mailto:)</label></th><td><input type="email" name="vapid_subject" class="regular-text" value="<?php echo esc_attr( $settings['vapid_subject'] ); "></td></tr>
-				<tr><th scope="row"><label><input type="button" class="button" value="Generate VAPID Keys" onclick="generateVapidKeys()"></label></th><td><span class="description">Generates new VAPID key pair for Web Push</span></td></tr>
+				<tr><th scope="row"><label for="push_endpoint">Push Endpoint</label></th><td><input type="url" name="push_endpoint" class="regular-text" value="<?php echo esc_attr( $settings['push_endpoint'] ); " placeholder="https://your-push-server.com/push"></td></tr>
+				<tr><th scope="row"><label for="push_subscription">Push Subscription (JSON)</label></th><td><textarea name="push_subscription" rows="3" class="large-text code"><?php echo esc_textarea( wp_json_encode( $settings['push_subscription'] ?? array() ) ); ?></textarea></td></tr>
 			</table>
 		
-			<h2>Offline Support</h2>
+			<h2>Offline & Background Sync</h2>
 			<table class="form-table">
 				<tr><th scope="row"><label for="offline_enabled">Enable Offline Support</label></th><td><input type="checkbox" name="offline_enabled" id="offline_enabled" value="1" <?php checked( $settings['offline_enabled'] ); ?>></td></tr>
-				<tr><th><label for="offline_fallback_page">Offline Fallback Page</label></th><td><input type="url" name="offline_fallback_page" class="regular-text" value="<?php echo esc_attr( $settings['offline_fallback_page'] ); "></td></tr>
-				<tr><th scope="row"><label for="background_sync_enabled">Background Sync</label></th><td><input type="checkbox" name="background_sync_enabled" id="background_sync_enabled" value="1" <?php checked( $settings['background_sync_enabled'] ); ?>></td></tr>
-				<tr><th><label for="offline_queue_max_size">Offline Queue Max Size</label></th><td><input type="number" name="offline_queue_max_size" value="<?php echo absint( $settings['offline_queue_max_size'] ); " min="10"></td></tr>
+				<tr><th><label for="offline_fallback_page">Offline Fallback Page</label></th><td><input type="url" name="offline_fallback_page" class="regular-text" value="<?php echo esc_attr( $settings['offline_fallback_page'] ); " placeholder="/offline/"></td></tr>
+				<tr><th><label for="background_sync_enabled">Background Sync</label></th><td><input type="checkbox" name="background_sync_enabled" id="background_sync_enabled" value="1" <?php checked( $settings['background_sync_enabled'] ); ?>></td></tr>
+				<tr><th><label for="offline_queue_max_size">Offline Queue Max Size</label></th><td><input type="number" name="offline_queue_max_size" id="offline_queue_max_size" value="<?php echo absint( $settings['offline_queue_max_size'] ); " min="10"></td></tr>
 			</table>
 		
 			<h2>Install Prompt</h2>
@@ -727,17 +753,19 @@ function pca_pwa_settings_page() {
 			<h2>Update Notifications</h2>
 			<table class="form-table">
 				<tr><th scope="row"><label for="update_notification_enabled">Notify on Update</label></th><td><input type="checkbox" name="update_notification_enabled" id="update_notification_enabled" value="1" <?php checked( $settings['update_notification_enabled'] ); ?>></td></tr>
-				<tr><th><label for="update_check_interval">Check Interval (seconds)</label></th><td><input type="number" name="update_check_interval" value="<?php echo absint( $settings['update_check_interval'] ); " min="60"></td></tr>
+				<tr><th><label for="update_check_interval">Check Interval (seconds)</label></th><td><input type="number" name="update_check_interval" id="update_check_interval" value="<?php echo absint( $settings['update_check_interval'] ); " min="60"></td></tr>
 			</table>
 		
 			<?php submit_button( 'Save Settings' ); ?>
 		</form>
 		
 		<script>
-		function generateVapidKeys() {
-			// Would call Web Crypto API or backend endpoint
-			alert('VAPID key generation requires backend endpoint. Use: npx web-push generate-vapid-keys');
-		}
+		jQuery(document).ready(function($) {
+			$('input[name$="_enabled"]').on('change', function() {
+				var platform = $(this).attr('name').replace('_enabled', '');
+				$(this).closest('div').find('input:not([name$="_enabled"])').prop('disabled', !this.checked);
+			}).trigger('change');
+		});
 		</script>
 	<?php
 }
@@ -766,7 +794,7 @@ function pca_pwa_push_page() {
 	if ( ! current_user_can( 'manage_options' ) ) { return; }
 	
 	if ( isset( $_POST['pca_pwa_send_push'] ) ) {
-		check_admin_referer( 'pca_pwa_push' );
+		check_admin_referer( 'pca_pwa_settings' );
 		$data = array(
 			'title' => sanitize_text_field( $_POST['push_title'] ),
 			'body' => sanitize_textarea_field( $_POST['push_body'] ),
@@ -811,9 +839,9 @@ add_action( 'rest_api_init', function () {
 	rest_register_route( 'posmana-agent/v2', '/pwa/manifest', array(
 		'methods'  => 'GET',
 		'callback' => function() { return pca_pwa_generate_manifest(); },
-		'permission_callback' => '__return_true',
+		'permission_callback' => function( $req ) { return pca_api_key_auth( $req ) && pca_validate_api_key( $req->get_param( 'pca_api_key' ), 'pwa' ); },
 	));
-	
+
 	rest_register_route( 'posmana-agent/v2', '/pwa/subscribe', array(
 		'methods'  => 'POST',
 		'callback' => function( $req ) {
@@ -824,7 +852,7 @@ add_action( 'rest_api_init', function () {
 		},
 		'permission_callback' => function( $req ) { return pca_api_key_auth( $req ) && pca_validate_api_key( $req->get_param( 'pca_api_key' ), 'pwa' ); },
 	));
-	
+
 	rest_register_route( 'posmana-agent/v2', '/pwa/unsubscribe', array(
 		'methods'  => 'POST',
 		'callback' => function( $req ) {
@@ -833,7 +861,7 @@ add_action( 'rest_api_init', function () {
 		},
 		'permission_callback' => function( $req ) { return pca_api_key_auth( $req ) && pca_validate_api_key( $req->get_param( 'pca_api_key' ), 'pwa' ); },
 	));
-	
+
 	rest_register_route( 'posmana-agent/v2', '/pwa/offline-actions', array(
 		'methods'  => 'POST',
 		'callback' => function( $req ) {
@@ -846,7 +874,7 @@ add_action( 'rest_api_init', function () {
 		},
 		'permission_callback' => function( $req ) { return pca_api_key_auth( $req ) && pca_validate_api_key( $req->get_param( 'pca_api_key' ), 'pwa' ); },
 	));
-	
+
 	rest_register_route( 'posmana-agent/v2', '/pwa/offline-actions', array(
 		'methods'  => 'GET',
 		'callback' => function() { return get_option( 'pca_offline_queue', array() ); },

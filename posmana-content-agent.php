@@ -65,6 +65,7 @@ require_once PCA_DIR . 'includes/inventory-warehouse.php';
 require_once PCA_DIR . 'includes/advanced-search.php';
 require_once PCA_DIR . 'includes/marketplace-multivendor.php';
 require_once PCA_DIR . 'includes/advanced-security.php';
+require_once PCA_DIR . 'includes/mobile-pwa.php';
 require_once PCA_DIR . 'includes/bootstrap.php';
 
 if ( is_admin() ) {

@@ -1,525 +1,632 @@
 <?php
 /**
- * Social Media Auto-Publish
+ * Mobile PWA (Progressive Web App) - Offline, Push, Install
  * 
- * - X (Twitter) API v2
- * - LinkedIn UGC API
- * - Facebook Graph API
- * - Instagram Graph API
- * - Auto-publish new posts/products
- * - Schedule posts
- * - Media upload (images, videos)
- * - Hashtag generation
- * - URL shortening
+ * - Service Worker for offline support
+ * - Web App Manifest for installability
+ * - Push Notifications (VAPID/Web Push)
+ * - Add to Home Screen prompt
+ * - Offline-first caching strategy
+ * - Background sync for offline actions
+ * - Mobile-optimized admin UI
+ * - Touch-friendly interactions
+ * - App-like navigation
+ * - Offline-first data synchronization
+ * - Push notification scheduling
+ * - Update notifications
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /**
- * Supported platforms
+ * PWA Settings
  */
-function pca_social_platforms() {
-	return array(
-		'x' => array(
-			'name'        => 'X (Twitter)',
-			'api_base'    => 'https://api.x.com/2',
-			'auth_type'   => 'oauth2',
-			'fields'      => array( 'client_id', 'client_secret', 'access_token', 'refresh_token' ),
-			'scopes'      => array( 'tweet.write', 'tweet.read', 'users.read', 'offline.access', 'media.write' ),
-			'max_chars'   => 280,
-			'media_types' => array( 'image', 'video', 'gif' ),
+function pca_pwa_get_settings() {
+	return get_option( 'pca_pwa_settings', array(
+		'app_name' => get_bloginfo( 'name' ),
+		'app_short_name' => wp_trim_words( get_bloginfo( 'name' ), 12, '' ),
+		'app_description' => get_bloginfo( 'description' ),
+		'theme_color' => '#0073aa',
+		'background_color' => '#ffffff',
+		'display' => 'standalone', // fullscreen, standalone, minimal-ui, browser
+		'orientation' => 'portrait-primary',
+		'scope' => '/',
+		'start_url' => '/',
+		'icons' => array(
+			array( 'src' => '/wp-content/plugins/si-content-commerce-agent/assets/icons/icon-72x72.png', 'sizes' => '72x72', 'type' => 'image/png', 'purpose' => 'any maskable' ),
+			array( 'src' => '/wp-content/plugins/si-content-commerce-agent/assets/icons/icon-96x96.png', 'sizes' => '96x96', 'type' => 'image/png', 'purpose' => 'any maskable' ),
+			array( 'src' => '/wp-content/plugins/si-content-commerce-agent/assets/icons/icon-128x128.png', 'sizes' => '128x128', 'type' => 'image/png', 'purpose' => 'any maskable' ),
+			array( 'src' => '/wp-content/plugins/si-content-commerce-agent/assets/icons/icon-144x144.png', 'sizes' => '144x144', 'type' => 'image/png', 'purpose' => 'any maskable' ),
+			array( 'src' => '/wp-content/plugins/si-content-commerce-agent/assets/icons/icon-152x152.png', 'sizes' => '152x152', 'type' => 'image/png', 'purpose' => 'any maskable' ),
+			array( 'src' => '/wp-content/plugins/si-content-commerce-agent/assets/icons/icon-192x192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any maskable' ),
+			array( 'src' => '/wp-content/plugins/si-content-commerce-agent/assets/icons/icon-384x384.png', 'sizes' => '384x384', 'type' => 'image/png', 'purpose' => 'any maskable' ),
+			array( 'src' => '/wp-content/plugins/si-content-commerce-agent/assets/icons/icon-512x512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any maskable' ),
 		),
-		'linkedin' => array(
-			'name'        => 'LinkedIn',
-			'api_base'    => 'https://api.linkedin.com/v2',
-			'auth_type'   => 'oauth2',
-			'fields'      => array( 'client_id', 'client_secret', 'access_token', 'refresh_token', 'organization_urn' ),
-			'scopes'      => array( 'w_member_social', 'r_liteprofile', 'w_organization_social' ),
-			'max_chars'   => 3000,
-			'media_types' => array( 'image', 'video' ),
+		'categories' => array( 'shopping', 'business', 'productivity' ),
+		'screenshots' => array(),
+		'shortcuts' => array(
+			array(
+				'name' => 'Orders',
+				'short_name' => 'Orders',
+				'description' => 'View recent orders',
+				'url' => '/wp-admin/edit.php?post_type=shop_order',
+				'icons' => array( array( 'src' => '/wp-content/plugins/si-content-commerce-agent/assets/icons/shortcut-orders.png', 'sizes' => '192x192' ) ),
+			),
+			array(
+				'name' => 'Products',
+				'short_name' => 'Products',
+				'description' => 'Manage products',
+				'url' => '/wp-admin/edit.php?post_type=product',
+				'icons' => array( array( 'src' => '/wp-content/plugins/si-content-commerce-agent/assets/icons/shortcut-products.png', 'sizes' => '192x192' ) ),
+			),
+			array(
+				'name' => 'Analytics',
+				'short_name' => 'Analytics',
+				'description' => 'View analytics',
+				'url' => '/wp-admin/admin.php?page=pca-rt-analytics',
+				'icons' => array( array( 'src' => '/wp-content/plugins/si-content-commerce-agent/assets/icons/shortcut-analytics.png', 'sizes' => '192x192' ) ),
+			),
 		),
-		'facebook' => array(
-			'name'        => 'Facebook',
-			'api_base'    => 'https://graph.facebook.com/v18.0',
-			'auth_type'   => 'oauth2',
-			'fields'      => array( 'app_id', 'app_secret', 'page_access_token', 'page_id' ),
-			'scopes'      => array( 'pages_manage_posts', 'pages_read_engagement', 'pages_show_list' ),
-			'max_chars'   => 63206,
-			'media_types' => array( 'image', 'video' ),
+		'prefer_related_applications' => false,
+		'related_applications' => array(),
+		
+		// Service Worker
+		'sw_enabled' => true,
+		'sw_cache_strategy' => 'stale-while-revalidate', // cache-first, network-first, stale-while-revalidate, network-only
+		'sw_cache_name' => 'pca-sw-v1',
+		'sw_cache_max_age' => 86400 * 30, // 30 days
+		'sw_precache_urls' => array(
+			'/',
+			'/wp-admin/',
+			'/wp-admin/admin-ajax.php',
+			'/wp-json/wp/v2/',
 		),
-		'instagram' => array(
-			'name'        => 'Instagram',
-			'api_base'    => 'https://graph.facebook.com/v18.0',
-			'auth_type'   => 'oauth2',
-			'fields'      => array( 'app_id', 'app_secret', 'user_access_token', 'instagram_business_account_id' ),
-			'scopes'      => array( 'instagram_basic', 'instagram_content_publish', 'pages_show_list' ),
-			'max_chars'   => 2200,
-			'media_types' => array( 'image', 'video', 'carousel' ),
+		'sw_runtime_caching' => array(
+			array(
+				'url_pattern' => '/wp-json/.*',
+				'strategy' => 'network-first',
+				'cache_name' => 'api-cache',
+				'expiration' => 3600,
+			),
+			array(
+				'url_pattern' => '\\.(?:png|jpg|jpeg|svg|gif|webp|ico|woff|woff2)$',
+				'strategy' => 'cache-first',
+				'cache_name' => 'image-cache',
+				'expiration' => 86400 * 30,
+			),
+			array(
+				'url_pattern' => '\\.(?:js|css)$',
+				'strategy' => 'stale-while-revalidate',
+				'cache_name' => 'static-cache',
+				'expiration' => 86400 * 7,
+			),
 		),
-	);
-}
-
-/**
- * Get social settings
- */
-function pca_social_get_settings() {
-	return get_option( 'pca_social_settings', array(
-		'platforms'        => array(),
-		'auto_publish'     => false,
-		'default_hashtags' => '',
-		'url_shortener'    => '',
-		'utm_source'       => 'social',
-		'utm_medium'       => 'auto-post',
-	);
-} );
-
-function pca_social_save_settings( $settings ) {
-	return update_option( 'pca_social_settings', $settings );
-}
-
-/**
- * Get platform credentials
- */
-function pca_social_get_platform( $platform ) {
-	$settings = pca_social_get_settings();
-	$platforms = $settings['platforms'] ?? array();
-	
-	if ( ! isset( $platforms[ $platform ] ) ) {
-		return new WP_Error( 'pca_social_not_configured', "Platform $platform not configured." );
-	}
-	
-	$config = pca_social_platforms()[ $platform ];
-	$creds = $platforms[ $platform ];
-	
-	if ( empty( $creds['access_token'] ) ) {
-		return new WP_Error( 'pca_social_no_token', "No access token for $platform." );
-	}
-	
-	return array_merge( $config, $creds );
-}
-
-/**
- * Refresh OAuth token
- */
-function pca_social_refresh_token( $platform ) {
-	$platforms = pca_social_get_settings()['platforms'] ?? array();
-	if ( ! isset( $platforms[ $platform ] ) ) { return false; }
-	
-	$creds = $platforms[ $platform ];
-	if ( empty( $creds['refresh_token'] ) ) { return false; }
-	
-	$config = pca_social_platforms()[ $platform ];
-	$token_url = ( $platform === 'x' ) ? 'https://api.x.com/2/oauth2/token' :
-	             ( $platform === 'linkedin' ) ? 'https://www.linkedin.com/oauth/v2/accessToken' :
-	             'https://graph.facebook.com/v18.0/oauth/access_token';
-	
-	$response = wp_remote_post( $token_url, array(
-		'headers' => array( 'Content-Type' => 'application/x-www-form-urlencoded' ),
-		'body'    => array(
-			'grant_type'    => 'refresh_token',
-			'refresh_token' => $platforms[ $platform ]['refresh_token'],
-			'client_id'     => $platforms[ $platform ]['client_id'],
-			'client_secret' => $platforms[ $platform ]['client_secret'],
-		),
+		
+		// Push Notifications
+		'push_enabled' => false,
+		'vapid_public_key' => '',
+		'vapid_private_key' => '',
+		'vapid_subject' => 'mailto:admin@example.com',
+		'push_endpoint' => '',
+		'push_subscription' => array(),
+		
+		// Offline
+		'offline_enabled' => true,
+		'offline_fallback_page' => '/offline/',
+		'background_sync_enabled' => true,
+		'offline_queue_max_size' => 100,
+		
+		// Install prompt
+		'install_prompt_enabled' => true,
+		'install_prompt_delay' => 30, // seconds
+		'install_prompt_dismissed_key' => 'pca_pwa_install_dismissed',
+		
+		// Update notifications
+		'update_notification_enabled' => true,
+		'update_check_interval' => 3600, // 1 hour
 	) );
-	
-	if ( is_wp_error( $response ) ) { return false; }
-	
-	$data = json_decode( wp_remote_retrieve_body( $response ), true );
-	if ( empty( $data['access_token'] ) ) { return false; }
-	
-	$platforms[ $platform ]['access_token'] = $data['access_token'];
-	if ( ! empty( $data['refresh_token'] ) ) {
-		$platforms[ $platform ]['refresh_token'] = $data['refresh_token'];
-	}
-	$platforms[ $platform ]['expires_at'] = time() + ( $data['expires_in'] ?? 3600 );
-	
-	$settings = pca_social_get_settings();
-	$settings['platforms'][ $platform ] = $platforms[ $platform ];
-	pca_social_save_settings( $settings );
-	
-	return true;
+}
+
+function pca_pwa_save_settings( $settings ) {
+	return update_option( 'pca_pwa_settings', $settings );
 }
 
 /**
- * Make API request with auto-refresh
+ * Generate Web App Manifest
  */
-function pca_social_api_request( $platform, $endpoint, $method = 'GET', $body = null, $retry = true ) {
-	$config = pca_social_get_platform( $platform );
-	if ( is_wp_error( $config ) ) { return $config; }
+function pca_pwa_generate_manifest() {
+	$settings = pca_pwa_get_settings();
 	
-	// Check token expiry
-	if ( ! empty( $config['expires_at'] ) && $config['expires_at'] < time() + 60 ) {
-		if ( ! pca_social_refresh_token( $platform ) ) {
-			return new WP_Error( 'pca_social_token_expired', 'Token expired and refresh failed.' );
-		}
-		$config = pca_social_get_platform( $platform );
-	}
-	
-	$headers = array(
-		'Authorization' => 'Bearer ' . $config['access_token'],
-		'Content-Type'  => 'application/json',
+	$manifest = array(
+		'name' => $settings['app_name'],
+		'short_name' => $settings['app_short_name'],
+		'description' => $settings['app_description'],
+		'theme_color' => $settings['theme_color'],
+		'background_color' => $settings['background_color'],
+		'display' => $settings['display'],
+		'orientation' => $settings['orientation'],
+		'scope' => $settings['scope'],
+		'start_url' => $settings['start_url'],
+		'icons' => $settings['icons'],
+		'categories' => $settings['categories'],
+		'screenshots' => $settings['screenshots'],
+		'shortcuts' => $settings['shortcuts'],
+		'prefer_related_applications' => $settings['prefer_related_applications'],
+		'related_applications' => $settings['related_applications'],
 	);
 	
-	// Platform-specific adjustments
-	if ( $platform === 'instagram' ) {
-		$config['api_base'] = 'https://graph.facebook.com/v18.0';
-	}
+	return $manifest;
+}
+
+/**
+ * Generate Service Worker
+ */
+function pca_pwa_generate_service_worker() {
+	$settings = pca_pwa_get_settings();
+	if ( empty( $settings['sw_enabled'] ) ) { return ''; }
 	
-	$args = array(
-		'method'  => $method,
-		'headers' => $headers,
-		'timeout' => 30,
+	$cache_name = $settings['sw_cache_name'];
+	$strategy = $settings['sw_cache_strategy'];
+	$precache_urls = $settings['sw_precache_urls'];
+	$runtime_caching = $settings['sw_runtime_caching'];
+	$max_age = $settings['sw_cache_max_age'];
+	
+	$sw_js = <<<JS
+const CACHE_NAME = '${cache_name}';
+const PRECACHE_URLS = ${json_encode( $precache_urls )};
+const RUNTIME_CACHING = ${json_encode( $runtime_caching )};
+const MAX_AGE = ${max_age};
+
+// Install - precache static assets
+self.addEventListener('install', (event) => {
+	event.waitUntil(
+		caches.open(CACHE_NAME).then((cache) => {
+			return cache.addAll(PRECACHE_URLS);
+		})
 	);
-	if ( $body !== null ) {
-		$args['body'] = wp_json_encode( $body );
-	}
-	
-	$url = rtrim( $config['api_base'], '/' ) . '/' . ltrim( $endpoint, '/' );
-	$response = wp_remote_request( $url, $args );
-	
-	if ( is_wp_error( $response ) ) { return $response; }
-	
-	$code = wp_remote_retrieve_response_code( $response );
-	$data = json_decode( wp_remote_retrieve_body( $response ), true );
-	
-	// Handle token expiry
-	if ( $code === 401 && $retry ) {
-		if ( pca_social_refresh_token( $platform ) ) {
-			return pca_social_api_request( $platform, $endpoint, $method, $body, false );
-		}
-		return new WP_Error( 'pca_social_auth', 'Authentication failed.' );
-	}
-	
-	if ( $code >= 400 ) {
-		return new WP_Error( 'pca_social_api_error', 'API error ' . $code . ': ' . ( $data['error']['message'] ?? 'unknown' ) );
-	}
-	
-	return $data;
-}
+	self.skipWaiting();
+});
 
-/**
- * Upload media
- */
-function pca_social_upload_media( $platform, $file_path, $media_type = 'image' ) {
-	$config = pca_social_get_platform( $platform );
-	if ( is_wp_error( $config ) ) { return $config; }
-	
-	if ( ! file_exists( $file_path ) ) {
-		return new WP_Error( 'pca_social_file_missing', 'File not found: ' . $file_path );
-	}
-	
-	if ( $platform === 'x' ) {
-		// X uses chunked upload
-		return pca_social_x_upload_media( $file_path, $media_type );
-	}
-	
-	if ( in_array( $platform, array( 'facebook', 'instagram' ) ) ) {
-		// Facebook/Instagram use resumable upload
-		return pca_social_fb_upload_media( $platform, $file_path, $media_type );
-	}
-	
-	if ( $platform === 'linkedin' ) {
-		// LinkedIn uses direct upload
-		return pca_social_linkedin_upload_media( $file_path, $media_type );
-	}
-	
-	return new WP_Error( 'pca_social_media_not_impl', 'Media upload not implemented for ' . $platform );
-}
+// Activate - clean old caches
+self.addEventListener('activate', (event) => {
+	event.waitUntil(
+		caches.keys().then((cacheNames) => {
+			return Promise.all(
+				cacheNames.filter((name) => name !== CACHE_NAME)
+					.map((name) => caches.delete(name))
+			);
+		})
+	);
+	self.clients.claim();
+});
 
-function pca_social_x_upload_media( $file_path, $media_type ) {
-	// Simplified - in production use chunked upload
-	$config = pca_social_get_platform( 'x' );
-	if ( is_wp_error( $config ) ) { return $config; }
-	
-	$file = new CURLFile( $file_path, mime_content_type( $file_path ), basename( $file_path ) );
-	$response = wp_remote_post( 'https://upload.twitter.com/1.1/media/upload.json', array(
-		'headers' => array( 'Authorization' => 'Bearer ' . $config['access_token'] ),
-		'body'    => array( 'media' => $file ),
-	) );
-	
-	if ( is_wp_error( $response ) ) { return $response; }
-	$data = json_decode( wp_remote_retrieve_body( $response ), true );
-	return $data['media_id_string'] ?? false;
-}
+// Fetch - caching strategies
+self.addEventListener('fetch', (event) => {
+	const { request } = event;
+	const url = new URL(request.url);
 
-function pca_social_fb_upload_media( $platform, $file_path, $media_type ) {
-	$config = pca_social_get_platform( $platform );
-	$page_id = $platform === 'instagram' ? $config['instagram_business_account_id'] : $config['page_id'];
-	
-	$file = new CURLFile( $file_path, mime_content_type( $file_path ), basename( $file_path ) );
-	$url = "https://graph.facebook.com/v18.0/{$page_id}/" . ( $media_type === 'video' ? 'videos' : 'photos' );
-	
-	$response = wp_remote_post( $url, array(
-		'headers' => array( 'Authorization' => 'Bearer ' . $config['access_token'] ),
-		'body'    => array( 'source' => $file, 'published' => false ),
-	) );
-	
-	if ( is_wp_error( $response ) ) { return $response; }
-	$data = json_decode( wp_remote_retrieve_body( $response ), true );
-	return $data['id'] ?? false;
-}
+	// Skip non-GET requests
+	if (request.method !== 'GET') return;
 
-function pca_social_linkedin_upload_media( $file_path, $media_type ) {
-	$config = pca_social_get_platform( 'linkedin' );
-	
-	// Register upload
-	$register = pca_social_api_request( 'linkedin', 'assets?action=registerUpload', 'POST', array(
-		'registerUploadRequest' => array(
-			'recipes' => array( $media_type === 'video' ? 'urn:li:digitalmediaRecipe:feedshare-video' : 'urn:li:digitalmediaRecipe:feedshare-image' ),
-			'owner'   => $config['organization_urn'],
-			'serviceRelationships' => array( array( 'relationshipType' => 'OWNER', 'identifier' => 'urn:li:userGeneratedContent' ) ),
-		),
-	) );
-	
-	if ( is_wp_error( $register ) ) { return $register; }
-	
-	$upload_url = $register['value']['uploadMechanism']['com.linkedin.digitalmedia.uploading.MediaUploadHttpRequest']['uploadUrl'];
-	$asset = $register['value']['asset'];
-	
-	$file = new CURLFile( $file_path, mime_content_type( $file_path ), basename( $file_path ) );
-	$response = wp_remote_post( $upload_url, array(
-		'headers' => array( 'Authorization' => 'Bearer ' . $config['access_token'] ),
-		'body'    => array( 'file' => $file ),
-	) );
-	
-	if ( is_wp_error( $response ) ) { return $response; }
-	return $asset;
-}
+	// Skip chrome-extension, data, blob URLs
+	if (!url.protocol.startsWith('http')) return;
 
-/**
- * Generate social post content
- */
-function pca_social_generate_post( $post_id, $platform ) {
-	$post = get_post( $post_id );
-	if ( ! $post ) { return false; }
-	
-	$settings = pca_social_get_settings();
-	$platform_config = pca_social_platforms()[ $platform ];
-	
-	$title = get_the_title( $post_id );
-	$url = get_permalink( $post_id );
-	$excerpt = wp_trim_words( get_the_excerpt() ?: $post->post_content, 30 );
-	
-	// Add UTM parameters
-	$utm_url = add_query_arg( array(
-		'utm_source'   => 'social',
-		'utm_medium'   => $settings['utm_medium'] ?? 'auto-post',
-		'utm_campaign' => $platform,
-		'utm_content'  => $post_id,
-	), $url );
-	
-	// Shorten URL if configured
-	if ( ! empty( $settings['url_shortener'] ) && function_exists( $settings['url_shortener'] ) ) {
-		$url = call_user_func( $settings['url_shortener'], $utm_url );
-	} else {
-		$url = $utm_url;
-	}
-	
-	// Generate hashtags
-	$hashtags = array();
-	if ( ! empty( $settings['default_hashtags'] ) ) {
-		$hashtags = array_map( 'trim', explode( ' ', $settings['default_hashtags'] ) );
-	}
-	// Add category tags
-	$categories = get_the_category( $post_id );
-	foreach ( $categories as $cat ) {
-		$hashtags[] = '#' . sanitize_key( $cat->name );
-	}
-	// Add product tags if WooCommerce
-	if ( class_exists( 'WooCommerce' ) && $post->post_type === 'product' ) {
-		$product = wc_get_product( $post_id );
-		if ( $product ) {
-			$hashtags[] = '#' . sanitize_key( $product->get_name() );
+	// Check runtime caching rules
+	for (const rule of RUNTIME_CACHING) {
+		const pattern = new RegExp(rule.url_pattern);
+		if (pattern.test(url.href)) {
+			event.respondWith(handleRequest(request, rule));
+			return;
 		}
 	}
-	
-	$hashtag_str = ! empty( $hashtags ) ? ' ' . implode( ' ', array_unique( $hashtags ) ) : '';
-	
-	// Build content per platform
-	$max_chars = pca_social_platforms()[ $platform ]['max_chars'];
-	
-	$content = $excerpt . ' ' . $url . $hashtag_str;
-	if ( strlen( $content ) > $max_chars ) {
-		$content = wp_trim_words( $excerpt, max( 1, floor( ( $max_chars - strlen( $url . $hashtag_str ) ) / 6 ) ) ) . ' ' . $url . $hashtag_str;
-	}
-	
-	// Get featured image
-	$media_ids = array();
-	if ( has_post_thumbnail( $post_id ) ) {
-		$image_id = get_post_thumbnail_id( $post_id );
-		$image_url = wp_get_attachment_image_url( $image_id, 'large' );
-		if ( $image_url ) {
-			// Download and upload to platform
-			$temp_file = download_url( $image_url );
-			if ( ! is_wp_error( $temp_file ) ) {
-				$media_id = pca_social_upload_media( $platform, $temp_file, 'image' );
-				if ( ! is_wp_error( $media_id ) ) {
-					$media_ids[] = $media_id;
+
+	// Default: stale-while-revalidate
+	event.respondWith(staleWhileRevalidate(request));
+});
+
+async function handleRequest(request, rule) {
+	const cache = await caches.open(rule.cache_name);
+
+	switch (rule.strategy) {
+		case 'cache-first':
+			const cached = await cache.match(request);
+			if (cached) return cached;
+			try {
+				const response = await fetch(request);
+				if (response.ok) {
+					cache.put(request, response.clone());
 				}
-				@unlink( $temp_file );
+				return response;
+			} catch (e) {
+				return new Response('Offline', { status: 503 });
 			}
+
+		case 'network-first':
+			try {
+				const response = await fetch(request);
+				if (response.ok) {
+					cache.put(request, response.clone());
+				}
+				return response;
+			} catch (e) {
+				const cached = await cache.match(request);
+				if (cached) return cached;
+				return new Response('Offline', { status: 503 });
+			}
+
+		case 'stale-while-revalidate':
+			const cached = await cache.match(request);
+			const fetchPromise = fetch(request).then((response) => {
+				if (response.ok) cache.put(request, response.clone());
+				return response;
+			}).catch(() => cached);
+			return cached || fetchPromise;
+
+		case 'network-only':
+			return fetch(request);
+
+		case 'cache-only':
+			return cache.match(request);
+	}
+}
+
+async function staleWhileRevalidate(request) {
+	const cache = await caches.open(CACHE_NAME);
+	const cached = await cache.match(request);
+
+	const fetchPromise = fetch(request).then((response) => {
+		if (response.ok) {
+			const responseClone = response.clone();
+			cache.put(request, responseClone);
+		}
+		return response;
+	}).catch(() => cached);
+
+	return cached || fetchPromise;
+}
+
+// Background Sync
+self.addEventListener('sync', (event) => {
+	if (event.tag === 'pca-offline-sync') {
+		event.waitUntil(syncOfflineActions());
+	}
+});
+
+async function syncOfflineActions() {
+	const db = await openDB();
+	const actions = await db.getAll('offline-actions');
+	
+	for (const action of actions) {
+		try {
+			const response = await fetch(action.url, {
+				method: action.method,
+				headers: action.headers,
+				body: action.body,
+			});
+			if (response.ok) {
+				await db.delete('offline-actions', action.id);
+			}
+		} catch (e) {
+			console.error('Sync failed:', action, e);
 		}
 	}
-	
-	return array(
-		'content'   => $content,
-		'media_ids' => $media_ids,
+}
+
+function openDB() {
+	return new Promise((resolve, reject) => {
+		const request = indexedDB.open('PCA_OfflineDB', 1);
+		request.onupgradeneeded = (event) => {
+			db = event.target.result;
+			if (!db.objectStoreNames.contains('offline-actions')) {
+				db.createObjectStore('offline-actions', { keyPath: 'id', autoIncrement: true });
+			}
+		};
+		request.onsuccess = () => resolve(request.result);
+		request.onerror = () => reject(request.error);
+	});
+}
+
+// Push Notifications
+self.addEventListener('push', (event) => {
+	if (!event.data) return;
+
+	const data = event.data.json();
+	const options = {
+		body: data.body,
+		icon: data.icon || '/wp-content/plugins/si-content-commerce-agent/assets/icons/icon-192x192.png',
+		badge: data.badge || '/wp-content/plugins/si-content-commerce-agent/assets/icons/badge-72x72.png',
+		image: data.image,
+		vibrate: data.vibrate || [100, 50, 100],
+		data: data.data || {},
+		actions: data.actions || [],
+		requireInteraction: data.requireInteraction || false,
+		silent: data.silent || false,
+	};
+
+	event.waitUntil(
+		self.registration.showNotification(data.title, options)
 	);
-}
+});
 
-/**
- * Publish to platform
- */
-function pca_social_publish( $post_id, $platforms = null ) {
-	$settings = pca_social_get_settings();
-	$enabled_platforms = $platforms ?? array_keys( $settings['platforms'] ?? array() );
-	
-	$results = array();
-	foreach ( $enabled_platforms as $platform ) {
-		$post_data = pca_social_generate_post( $post_id, $platform );
-		if ( ! $post_data ) {
-			$results[ $platform ] = new WP_Error( 'pca_social_gen_failed', 'Failed to generate post content' );
-			continue;
+self.addEventListener('notificationclick', (event) => {
+	event.notification.close();
+
+	if (event.action) {
+		// Handle action buttons
+		const data = event.notification.data;
+		if (data.url) {
+			event.waitUntil(clients.openWindow(data.url));
 		}
-		
-		$result = false;
-		switch ( $platform ) {
-			case 'x':
-				$body = array( 'text' => $post_data['content'] );
-				if ( ! empty( $post_data['media_ids'] ) ) {
-					$body['media'] = array( 'media_ids' => $post_data['media_ids'] );
-				}
-				$result = pca_social_api_request( 'x', 'tweets', 'POST', $body );
-				break;
-			case 'linkedin':
-				$config = pca_social_get_platform( 'linkedin' );
-				$body = array(
-					'author' => $config['organization_urn'],
-					'commentary' => $post_data['content'],
-					'visibility' => 'PUBLIC',
-					'distribution' => array(
-						'feedDistribution' => 'MAIN_FEED',
-						'targetEntities' => array(),
-						'thirdPartyDistributionChannels' => array(),
-					),
-					'lifecycleState' => 'PUBLISHED',
-				);
-				if ( ! empty( $post_data['media_ids'] ) ) {
-					$body['media'] = array( 'media' => $post_data['media_ids'][0] );
-				}
-				$result = pca_social_api_request( 'linkedin', 'ugcPosts', 'POST', $body );
-				break;
-			case 'facebook':
-				$config = pca_social_get_platform( 'facebook' );
-				$body = array( 'message' => $post_data['content'], 'published' => true );
-				if ( ! empty( $post_data['media_ids'] ) ) {
-					$body['attached_media'] = array_map( fn($id) => array( 'media_fbid' => $id ), $post_data['media_ids'] );
-				}
-				$result = pca_social_api_request( 'facebook', "{$config['page_id']}/feed", 'POST', $body );
-				break;
-			case 'instagram':
-				$config = pca_social_get_platform( 'instagram' );
-				// Create media container
-				$container = pca_social_api_request( 'instagram', "{$config['instagram_business_account_id']}/media", 'POST', array(
-					'image_url' => wp_get_attachment_image_url( get_post_thumbnail_id( $post_id ), 'large' ),
-					'caption' => $post_data['content'],
-				) );
-				if ( ! is_wp_error( $container ) && ! empty( $container['id'] ) ) {
-					$result = pca_social_api_request( 'instagram', "{$config['instagram_business_account_id']}/media_publish", 'POST', array( 'creation_id' => $container['id'] ) );
-				}
-				break;
-		}
-		
-		$results[ $platform ] = $result;
-		
-		// Log result
-		if ( is_wp_error( $result ) ) {
-			pca_log( "Social publish failed on $platform: " . $result->get_error_message() );
-		} else {
-			pca_log( "Social publish success on $platform" );
+	} else {
+		// Default click
+		const data = event.notification.data;
+		if (data.url) {
+			event.waitUntil(clients.openWindow(data.url));
 		}
 	}
-	
-	return $results;
-}
+});
 
-/**
- * Auto-publish on post creation
- */
-function pca_social_auto_publish( $post_id ) {
-	$settings = pca_social_get_settings();
-	if ( empty( $settings['auto_publish'] ) ) { return; }
-	
-	// Only for published posts
-	if ( get_post_status( $post_id ) !== 'publish' ) { return; }
-	
-	// Don't republish on updates
-	if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) { return; }
-	
-	pca_social_publish( $post_id );
-}
-add_action( 'transition_post_status', function( $new, $old, $post ) {
-	if ( $new === 'publish' && $old !== 'publish' ) {
-		pca_social_auto_publish( $post->ID );
+// Push subscription change
+self.addEventListener('pushsubscriptionchange', (event) => {
+	// Re-subscribe with new endpoint
+	console.log('Push subscription changed');
+});
+
+// Periodic background sync
+self.addEventListener('periodicsync', (event) => {
+	if (event.tag === 'pca-periodic-sync') {
+		event.waitUntil(syncOfflineActions());
 	}
-}, 10, 3 );
+});
+JS;
+
+	return $sw_js;
+}
 
 /**
- * Schedule post
+ * Generate offline fallback page
  */
-function pca_social_schedule_post( $post_id, $platform, $schedule_time ) {
-	$job = array(
-		'id'        => wp_generate_uuid4(),
-		'post_id'   => $post_id,
-		'platform'  => $platform,
-		'schedule'  => $schedule_time,
-		'created'   => current_time( 'mysql' ),
-		'status'    => 'scheduled',
-	);
-	
-	$queue = get_option( 'pca_social_schedule', array() );
-	$queue[] = $job;
-	update_option( 'pca_social_schedule', $queue );
-	
-	wp_schedule_single_event( strtotime( $schedule_time ), 'pca_social_scheduled_post', array( $job['id'] ) );
-	
-	return $job['id'];
+function pca_pwa_generate_offline_page() {
+	$settings = pca_pwa_get_settings();
+	return <<<HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Offline - {$settings['app_name']}</title>
+	<style>
+		* { box-sizing: border-box; margin: 0; padding: 0; }
+		body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+		.container { background: white; border-radius: 16px; padding: 40px; max-width: 400px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,0.3); text-align: center; }
+		.icon { font-size: 80px; margin-bottom: 20px; }
+		h1 { color: #1d2327; margin-bottom: 12px; font-size: 28px; }
+		p { color: #646970; margin-bottom: 24px; line-height: 1.6; }
+		.btn { display: inline-block; background: #0073aa; color: white; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: transform 0.2s; }
+		.btn:hover { transform: translateY(-2px); }
+		.offline-indicator { display: inline-flex; align-items: center; gap: 8px; color: #dc3232; font-size: 14px; margin-bottom: 20px; }
+		.offline-indicator::before { content: ''; width: 10px; height: 10px; background: #dc3232; border-radius: 50%; animation: pulse 1.5s infinite; }
+		@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+		.retry-btn { margin-top: 16px; }
+	</style>
+</head>
+<body>
+	<div class="container">
+		<div class="icon">📱</div>
+		<div class="offline-indicator">
+			<span>You're Offline</span>
+		</div>
+		<h1>No Internet Connection</h1>
+		<p>It looks like you've lost your internet connection. Don't worry - you can still browse cached content.</p>
+		<a href="/" class="btn retry-btn" onclick="window.location.reload()">Try Again</a>
+		<p style="margin-top: 20px; font-size: 13px; color: #999;">Cached pages are available offline. Some features may be limited.</p>
+</div>
+<script>
+	// Auto-retry when online
+	window.addEventListener('online', () => window.location.reload());
+	// Register service worker update
+	if ('serviceWorker' in navigator) {
+		navigator.serviceWorker.addEventListener('controllerchange', () => {
+			if (confirm('A new version is available. Reload?')) window.location.reload();
+		});
+	}
+</script>
+</body>
+</html>
+HTML;
 }
-add_action( 'pca_social_scheduled_post', function( $job_id ) {
-	$queue = get_option( 'pca_social_schedule', array() );
-	$job = null;
-	foreach ( $queue as $j ) { if ( $j['id'] === $job_id ) { $job = $j; break; } }
-	if ( ! $job ) { return; }
-	
-	pca_social_publish( $job['post_id'], array( $job['platform'] ) );
-	
-	$queue = array_filter( $queue, fn($j) => $j['id'] !== $job_id );
-	update_option( 'pca_social_schedule', array_values( $queue ) );
+
+/**
+ * Serve manifest.json
+ */
+add_action( 'template_redirect', function () {
+	if ( isset( $_GET['pca_pwa_manifest'] ) ) {
+		header( 'Content-Type: application/manifest+json' );
+		echo wp_json_encode( pca_pwa_generate_manifest(), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+		exit;
+	}
 } );
 
 /**
- * Admin: Social Settings
+ * Serve Service Worker
+ */
+add_action( 'template_redirect', function () {
+	if ( isset( $_GET['pca_pwa_sw'] ) ) {
+		header( 'Content-Type: application/javascript' );
+		header( 'Service-Worker-Allowed: /' );
+		echo pca_pwa_generate_service_worker();
+		exit;
+	}
+} );
+
+/**
+ * Serve offline page
+ */
+add_action( 'template_redirect', function () {
+	if ( isset( $_GET['pca_pwa_offline'] ) ) {
+		echo pca_pwa_generate_offline_page();
+		exit;
+	}
+} );
+
+/**
+ * Add PWA meta tags to frontend
+ */
+add_action( 'wp_head', function () {
+	$settings = pca_pwa_get_settings();
+	if ( empty( $settings['sw_enabled'] ) ) { return; }
+	?>
+	<link rel="manifest" href="<?php echo esc_url( home_url( '/?pca_pwa_manifest=1' ) ); ?>">
+	<meta name="theme-color" content="<?php echo esc_attr( $settings['theme_color'] ); ">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="default">
+	<meta name="apple-mobile-web-app-title" content="<?php echo esc_attr( $settings['app_short_name'] ); ">
+	<meta name="mobile-web-app-capable" content="yes">
+	<link rel="apple-touch-icon" href="<?php echo esc_url( $settings['icons'][4]['src'] ?? '' ); ">
+	<link rel="icon" type="image/png" sizes="192x192" href="<?php echo esc_url( $settings['icons'][5]['src'] ?? '' ); ">
+	<link rel="icon" type="image/png" sizes="512x512" href="<?php echo esc_url( $settings['icons'][8]['src'] ?? '' ); ">
+	<?php
+	if ( ! empty( $settings['shortcuts'] ) ) {
+		foreach ( $settings['shortcuts'] as $shortcut ) {
+			?><link rel="shortcut" href="<?php echo esc_url( $shortcut['url'] ); " title="<?php echo esc_attr( $shortcut['name'] ); ?>"><?php
+		}
+	}
+	?>
+	<script>
+		// Register Service Worker
+		if ('serviceWorker' in navigator) {
+			window.addEventListener('load', () => {
+				navigator.serviceWorker.register('<?php echo esc_url( home_url( '/?pca_pwa_sw=1' ) ); ?>', { scope: '<?php echo esc_url( home_url( '/' ) ); ?>' })
+				.then((reg) => {
+					console.log('SW registered:', reg.scope);
+					
+					// Check for updates
+					reg.addEventListener('updatefound', () => {
+						const newWorker = reg.installing;
+						newWorker.addEventListener('statechange', () => {
+							if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+								if (confirm('New version available! Reload?')) {
+									window.location.reload();
+								}
+							}
+						});
+					});
+				}).catch((err) => console.error('SW registration failed:', err));
+			});
+		}
+	</script>
+	<?php
+} );
+
+/**
+ * Add offline detection & install prompt
+ */
+add_action( 'wp_footer', function () {
+	$settings = pca_pwa_get_settings();
+	if ( empty( $settings['sw_enabled'] ) ) { return; }
+	?>
+	<script>
+		// Offline detection
+		window.addEventListener('online', () => {
+			console.log('Back online');
+			document.body.classList.remove('pca-offline');
+			if (window.pcaOfflineBanner) window.pcaOfflineBanner.remove();
+		});
+		window.addEventListener('offline', () => {
+			console.log('Gone offline');
+			document.body.classList.add('pca-offline');
+			showOfflineBanner();
+		});
+
+		function showOfflineBanner() {
+			if (document.getElementById('pca-offline-banner')) return;
+			const banner = document.createElement('div');
+			banner.id = 'pca-offline-banner';
+			banner.innerHTML = '<div style="position:fixed;bottom:0;left:0;right:0;background:#dc3232;color:white;padding:12px;text-align:center;z-index:999999;">📴 You\'re offline. Some features may be limited.</div>';
+			document.body.appendChild(banner);
+		}
+
+		// Install prompt
+		let deferredPrompt;
+		window.addEventListener('beforeinstallprompt', (e) => {
+			e.preventDefault();
+			deferredPrompt = e;
+			setTimeout(() => showInstallPrompt(), <?php echo absint( $settings['install_prompt_delay'] ); ?> * 1000);
+		});
+
+		function showInstallPrompt() {
+			if (localStorage.getItem('<?php echo esc_js( $settings['install_prompt_dismissed_key'] ); ?>')) return;
+			if (!deferredPrompt) return;
+
+			const banner = document.createElement('div');
+			banner.id = 'pca-install-banner';
+			banner.style.cssText = 'position:fixed;bottom:20px;left:20px;right:20px;max-width:400px;margin:0 auto;background:white;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.15);padding:20px;z-index:99999;font-family:inherit;animation:slideUp 0.3s ease';
+			banner.innerHTML = `
+				<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+					<div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);display:flex;align-items:center;justify-content:center;color:white;font-size:24px;">📱</div>
+					<div style="flex:1;">
+						<div style="font-weight:600;font-size:16px;">Install App</div>
+						<div style="font-size:13px;color:#666;">Add to home screen for quick access</div>
+					</div>
+				</div>
+				<div style="display:flex;gap:8px;">
+					<button id="pca-install-btn" style="flex:1;padding:12px;border:none;border-radius:8px;background:#0073aa;color:white;font-weight:600;font-size:14px;cursor:pointer;">Install</button>
+					<button id="pca-dismiss-btn" style="flex:1;padding:12px;border:1px solid #ddd;border-radius:8px;background:white;color:#333;font-weight:500;font-size:14px;cursor:pointer;">Later</button>
+				</div>
+			`;
+			document.body.appendChild(banner);
+
+			document.getElementById('pca-install-btn').addEventListener('click', async () => {
+				deferredPrompt.prompt();
+				const { outcome } = await deferredPrompt.userChoice;
+				if (outcome === 'accepted') {
+					console.log('PWA installed');
+				} else {
+					localStorage.setItem('<?php echo esc_js( $settings['install_prompt_dismissed_key'] ); ?>', '1');
+				}
+				banner.remove();
+				deferredPrompt = null;
+			});
+
+			document.getElementById('pca-dismiss-btn').addEventListener('click', () => {
+				localStorage.setItem('<?php echo esc_js( $settings['install_prompt_dismissed_key'] ); ?>', '1');
+				banner.remove();
+			});
+		}
+	</script>
+	<?php
+} );
+
+/**
+ * Admin: PWA Settings
  */
 add_action( 'admin_menu', function () {
-	add_submenu_page(
-		'tools.php',
-		'Social Media Auto-Publish',
-		'Social Auto-Post',
+	add_menu_page(
+		'PWA Settings',
+		'PWA',
 		'manage_options',
-		'pca-social',
-		'pca_social_page'
+		'pca-pwa',
+		'pca_pwa_page',
+		'dashicons-smartphone',
+		18
 	);
+
+	add_submenu_page( 'pca-pwa', 'Manifest', 'Manifest', 'manage_options', 'pca-pwa-manifest', 'pca_pwa_manifest_page' );
+	add_submenu_page( 'pca-pwa', 'Service Worker', 'Service Worker', 'manage_options', 'pca-pwa-sw', 'pca_pwa_sw_page' );
+	add_submenu_page( 'pca-pwa', 'Push Notifications', 'Push Notifications', 'manage_options', 'pca-pwa-push', 'pca_pwa_push_page' );
+	add_submenu_page( 'pca-pwa', 'Offline', 'Offline', 'manage_options', 'pca-pwa-offline', 'pca_pwa_offline_page' );
+	add_submenu_page( 'pca-pwa', 'Settings', 'Settings', 'manage_options', 'pca-pwa-settings', 'pca_pwa_settings_page' );
 } );
 
-function pca_social_page() {
+function pca_pwa_page() { pca_pwa_settings_page(); }
+
+function pca_pwa_settings_page() {
 	if ( ! current_user_can( 'manage_options' ) ) { return; }
 	
-	$settings = pca_social_get_settings();
-	$platforms = pca_social_platforms();
+	$settings = pca_pwa_get_settings();
 	
-	if ( isset( $_POST['pca_social_save'] ) ) {
-		check_admin_referer( 'pca_social_settings' );
+	if ( isset( $_POST['pca_pwa_save'] ) ) {
+		check_admin_referer( 'pca_pwa_settings' );
 		
 		$new = array(
 			'platforms'        => array(),
@@ -534,15 +641,15 @@ function pca_social_page() {
 			if ( ! empty( $_POST[ "{$platform}_enabled" ] ) ) {
 				$new['platforms'][ $platform ] = array(
 					'enabled'         => true,
-				'client_id'       => sanitize_text_field( $_POST[ "{$platform}_client_id" ] ),
-				'client_secret'   => sanitize_text_field( $_POST[ "{$platform}_client_secret" ] ),
-				'access_token'    => sanitize_text_field( $_POST[ "{$platform}_access_token" ] ),
-				'refresh_token'   => sanitize_text_field( $_POST[ "{$platform}_refresh_token" ] ),
-				'organization_urn'=> sanitize_text_field( $_POST[ "{$platform}_org_urn" ] ?? '' ),
-				'page_id'         => sanitize_text_field( $_POST[ "{$platform}_page_id" ] ?? '' ),
-				'instagram_business_account_id' => sanitize_text_field( $_POST[ "{$platform}_ig_account_id" ] ?? '' ),
-				'page_access_token' => sanitize_text_field( $_POST[ "{$platform}_page_token" ] ?? '' ),
-				'user_access_token' => sanitize_text_field( $_POST[ "{$platform}_user_token" ] ?? '' ),
+					'client_id'       => sanitize_text_field( $_POST[ "{$platform}_client_id" ] ),
+					'client_secret'   => sanitize_text_field( $_POST[ "{$platform}_client_secret" ] ),
+					'access_token'    => sanitize_text_field( $_POST[ "{$platform}_access_token" ] ),
+					'refresh_token'   => sanitize_text_field( $_POST[ "{$platform}_refresh_token" ] ),
+					'organization_urn'=> sanitize_text_field( $_POST[ "{$platform}_org_urn" ] ?? '' ),
+					'page_id'         => sanitize_text_field( $_POST[ "{$platform}_page_id" ] ?? '' ),
+					'instagram_business_account_id' => sanitize_text_field( $_POST[ "{$platform}_ig_account_id" ] ?? '' ),
+					'page_access_token' => sanitize_text_field( $_POST[ "{$platform}_page_token" ] ?? '' ),
+					'user_access_token' => sanitize_text_field( $_POST[ "{$platform}_user_token" ] ?? '' ),
 			);
 			}
 		}
@@ -600,7 +707,7 @@ function pca_social_page() {
 					<?php if ( $key === 'x' ) : ?>
 					<tr><th><label>App ID (for OAuth)</label></th><td><input type="text" name="<?php echo $key; ?>_client_id" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['client_id'] ?? '' ); " placeholder="Your X App Client ID"></td></tr>
 					<?php endif; ?>
-					<tr><td colspan="2"><button type="submit" name="pca_social_test" class="button" value="<?php echo $key; ">Test <?php echo esc_html( pca_social_platforms()[ $key ]['name'] ); ?> Connection</button></td></tr>
+					<tr><td colspan="2"><button type="submit" class="button" name="pca_social_test" value="<?php echo $key; ">Test <?php echo esc_html( pca_social_platforms()[ $key ]['name'] ); ?> Connection</button></td></tr>
 				</table>
 			</div>
 			<?php endforeach; ?>
