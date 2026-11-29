@@ -58,6 +58,7 @@ require_once PCA_DIR . 'includes/promotions-loyalty.php';
 require_once PCA_DIR . 'includes/realtime-analytics.php';
 require_once PCA_DIR . 'includes/page-builder.php';
 require_once PCA_DIR . 'includes/advanced-search.php';
+require_once PCA_DIR . 'includes/mobile-pwa.php';
 require_once PCA_DIR . 'includes/bootstrap.php';
 
 if ( is_admin() ) {
