@@ -108,3 +108,4 @@ Never edit or delete another agent's lines.
 | 2026-11-29T11:27:11.706Z | Hermes | REQUEST | extension/options.html,extension/options.js,extension/background.js,extension/popup.html,extension/popup.js,extension/core.js,extension/tests/core.test.mjs |
 | 2026-11-29T11:27:41.793Z | Hermes | DONE | docs/EXTENSION-DUAL-MODE.md,SIGNALS.md | c54eb99 |
 | 2026-11-29T11:42:20.038Z | Hermes | START | extension/core.js,extension/background.js,extension/options.html,extension/options.js,extension/popup.js,extension/popup.html,extension/tests/dual-mode.test.mjs,extension/README.md |
+| 2026-11-29T11:45:05.747Z | Hermes | DONE | extension/core.js,extension/background.js,extension/options.html,extension/options.js,extension/popup.js,extension/tests/dual-mode.test.mjs,extension/README.md | fcf3337 |
