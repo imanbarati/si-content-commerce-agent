@@ -50,6 +50,7 @@ require_once PCA_DIR . 'includes/security-compliance.php';
 require_once PCA_DIR . 'includes/ai-embeddings.php';
 require_once PCA_DIR . 'includes/marketplace-integrations.php';
 require_once PCA_DIR . 'includes/subscription-management.php';
+require_once PCA_DIR . 'includes/b2b-wholesale.php';
 require_once PCA_DIR . 'includes/bootstrap.php';
 
 if ( is_admin() ) {
