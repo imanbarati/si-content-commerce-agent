@@ -177,7 +177,7 @@ function pca_ab_get_variant( $experiment_id, $user_id = 0, $context = array() ) 
 	
 	// Deterministic assignment based on user ID + experiment ID
 	$seed = $user_id ? $user_id : ( isset( $_COOKIE['pca_ab_seed'] ) ? $_COOKIE['pca_ab_seed'] : wp_generate_uuid4() );
-	hash = crc32( $experiment_id . $seed );
+	$hash = crc32( $experiment_id . $seed );
 	
 	$cumulative = 0;
 	foreach ( $exp['variants'] as $variant ) {

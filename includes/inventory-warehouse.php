@@ -307,7 +307,7 @@ function pca_inv_check_low_stock( $product_id ) {
 		$recipients = $settings['low_stock_recipients'];
 		if ( empty( $recipients ) ) { $recipients = array( get_option( 'admin_email' ) ); }
 
-		subject = sprintf( 'Low Stock Alert: %s', $product->get_name() );
+		$subject = sprintf( 'Low Stock Alert: %s', $product->get_name() );
 		$message = sprintf( 'Product %s (SKU: %s) has only %d units remaining. Threshold: %d',
 			$product->get_name(), $product->get_sku(), $stock, $threshold );
 
