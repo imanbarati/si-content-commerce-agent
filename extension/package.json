@@ -13,7 +13,7 @@
     "test:coverage:ci": "c8 --reporter=text --reporter=lcov --check-coverage --lines 91 --functions 82 --branches 45 --statements 91 node --test tests/*.test.mjs"
   },
   "devDependencies": {
-    "@types/chrome": "^0.0.268",
+    "@types/chrome": "^0.3.8",
     "c8": "^10.1.0",
     "esbuild": "^0.23.0",
     "sharp": "^0.35.5",
