@@ -46,6 +46,10 @@ jobs:
           WP_USER: ${{ secrets.WP_USER }}
           WP_APP_PASS: ${{ secrets.WP_APP_PASS }}
         run: |
+          if [ -z "$WP_URL" ] || [ -z "$WP_USER" ] || [ -z "$WP_APP_PASS" ]; then
+            echo "::notice::WP_URL / WP_USER / WP_APP_PASS are not set; skipping WordPress deploy."
+            exit 0
+          fi
           echo "Deploying to ${WP_URL}..."
           
           # Upload plugin zip
@@ -98,6 +102,10 @@ jobs:
           WP_USER: ${{ secrets.WP_USER }}
           WP_APP_PASS: ${{ secrets.WP_APP_PASS }}
         run: |
+          if [ -z "$WP_URL" ] || [ -z "$WP_USER" ] || [ -z "$WP_APP_PASS" ]; then
+            echo "::notice::WordPress secrets are not set; skipping verification."
+            exit 0
+          fi
           # Check if plugin is active
           RESPONSE=$(curl -s -u "${WP_USER}:${WP_APP_PASS}" \
             "${WP_URL}/wp/index.php?rest_route=/wp/v2/plugins" | grep -o '"name":"[^"]*"' | head -20)
@@ -115,6 +123,10 @@ jobs:
           WP_USER: ${{ secrets.WP_USER }}
           WP_APP_PASS: ${{ secrets.WP_APP_PASS }}
         run: |
+          if [ -z "$WP_URL" ] || [ -z "$WP_USER" ] || [ -z "$WP_APP_PASS" ]; then
+            echo "::notice::WordPress secrets are not set; skipping endpoint checks."
+            exit 0
+          fi
           echo "Testing plugin health endpoint..."
           curl -s -u "${WP_USER}:${WP_APP_PASS}" \
             "${WP_URL}/wp/index.php?rest_route=/posmana-agent/v1/health" | head -c 200

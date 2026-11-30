@@ -105,6 +105,20 @@ Worker state lives in memory on Cloudflare and in `worker/data/worker.json`
 locally. Configure behaviour with environment variables documented in
 `worker/README.md`.
 
+## CI secrets (GitHub Actions)
+
+- `WP_URL`, `WP_USER`, `WP_APP_PASS` — WordPress site root URL (for example
+  `https://posmana.com`), admin login and application password. The deploy job
+  skips itself with a notice when any of these are unset, so forks stay green.
+  Requests use plain-permalink form: `/wp/index.php?rest_route=/...`.
+- `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` — used by the Worker deploy
+  job.
+- `NPM_TOKEN` — semantic-release publish token (only needed when publishing).
+
+PHPStan is a Composer tool, not an npm package: the lint gate in CI is
+`php -l` over every PHP file. Add `composer require --dev phpstan/phpstan`
+locally if you want static analysis.
+
 ## Install (WordPress edition)
 
 Upload the folder to `wp-content/plugins/` and activate. Optional: install
