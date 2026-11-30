@@ -124,10 +124,12 @@ function pca_mkt_refresh_token( $platform ) {
 	
 	$config = pca_mkt_providers()[ $platform ];
 	
-	$token_url = ( $platform === 'amazon' ) ? 'https://api.amazon.com/auth/o2/token' :
-	             ( $platform === 'ebay' ) ? 'https://api.ebay.com/identity/v1/oauth2/token' :
-	             ( $platform === 'etsy' ) ? 'https://api.etsy.com/v3/oauth/token' :
-	             'https://marketplace.walmartapis.com/v3/token';
+	$token_urls = array(
+		'amazon' => 'https://api.amazon.com/auth/o2/token',
+		'ebay'   => 'https://api.ebay.com/identity/v1/oauth2/token',
+		'etsy'   => 'https://api.etsy.com/v3/oauth/token',
+	);
+	$token_url = $token_urls[ $platform ] ?? 'https://marketplace.walmartapis.com/v3/token';
 	
 	$response = wp_remote_post( $token_url, array(
 		'headers' => array( 'Content-Type' => 'application/x-www-form-urlencoded' ),
