@@ -828,10 +828,6 @@ function pca_pwa_offline_page() {
 	<p>Configure offline fallback and background sync.</t</div><?php
 }
 
-function pca_pwa_settings_page() {
-	pca_pwa_settings_page();
-}
-
 /**
  * REST API for PWA
  */
