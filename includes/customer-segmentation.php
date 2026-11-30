@@ -562,7 +562,7 @@ function pca_segmentation_page() {
 		
 		<?php if ( $rules ) : ?>
 		<table class="widefat striped"><thead><tr><th>Type</th><th>Value</th><th>Segments</th><th>Churn</th><th>LTV</th><th>Actions</th></tr></thead><tbody>
-		<?php foreach ( $rules as $i => $r ) : ?><tr><td><?php echo esc_html( $r['type'] ); ?></td><td><?php echo esc_html( $r['value'] ); ?></td><td><?php echo esc_html( implode( ',', $r['segment'] ) ); ?></td><td><?php echo esc_html( implode( ',', $r['churn_risk'] ) ); ?></td><td><?php echo esc_html( implode( ',', $r['ltv_tier'] ) ); ?></td><td><form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_cust_pricing' ); ?><input type="hidden" name="pca_cust_delete_rule" value="1"><input type="hidden" name="rule_index" value="<?php echo $i; ">
+		<?php foreach ( $rules as $i => $r ) : ?><tr><td><?php echo esc_html( $r['type'] ); ?></td><td><?php echo esc_html( $r['value'] ); ?></td><td><?php echo esc_html( implode( ',', $r['segment'] ) ); ?></td><td><?php echo esc_html( implode( ',', $r['churn_risk'] ) ); ?></td><td><?php echo esc_html( implode( ',', $r['ltv_tier'] ) ); ?></td><td><form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_cust_pricing' ); ?><input type="hidden" name="pca_cust_delete_rule" value="1"><input type="hidden" name="rule_index" value="<?php echo $i; ?>">
 		<?php submit_button( 'Delete', 'secondary', 'pca_cust_delete_rule', false ); ?></form></td></tr>
 		<?php endforeach; ?></tbody></table>
 		<?php endif; ?>
@@ -579,7 +579,7 @@ function pca_segmentation_page() {
 			</table>
 			<?php submit_button( 'Add Content Block', 'secondary' ); ?>
 		</form>
-		<?php if ( $blocks ) : ?><table class="widefat striped"><thead><tr><th>ID</th><th>Enabled</th><th>Conditions</th><th>Actions</th></tr></thead><tbody><?php foreach ( $blocks as $id => $b ) : ?><tr><td><?php echo esc_html( $id ); ?></td><td><?php echo $b['enabled'] ? 'Yes' : 'No'; ?></td><td><?php echo esc_html( wp_json_encode( $b['conditions'] ) ); ?></td><td><form method="post"><input type="hidden" name="pca_cust_delete_block" value="1"><input type="hidden" name="block_id" value="<?php echo esc_attr( $id ); "><?php submit_button( 'Delete', 'secondary', 'pca_cust_delete_block', false ); ?></form></td></tr><?php endforeach; ?></tbody></table><?php endif; ?>
+		<?php if ( $blocks ) : ?><table class="widefat striped"><thead><tr><th>ID</th><th>Enabled</th><th>Conditions</th><th>Actions</th></tr></thead><tbody><?php foreach ( $blocks as $id => $b ) : ?><tr><td><?php echo esc_html( $id ); ?></td><td><?php echo $b['enabled'] ? 'Yes' : 'No'; ?></td><td><?php echo esc_html( wp_json_encode( $b['conditions'] ) ); ?></td><td><form method="post"><input type="hidden" name="pca_cust_delete_block" value="1"><input type="hidden" name="block_id" value="<?php echo esc_attr( $id ); ?>"><?php submit_button( 'Delete', 'secondary', 'pca_cust_delete_block', false ); ?></form></td></tr><?php endforeach; ?></tbody></table><?php endif; ?>
 		
 		<hr>
 		

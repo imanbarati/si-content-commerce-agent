@@ -405,9 +405,9 @@ function pca_i18n_page() {
 					<td><?php echo $lang['default'] ? 'Yes' : 'No'; ?></td>
 					<td><?php echo $lang['rtl'] ? 'Yes' : 'No'; ?></td>
 					<td>
-					<select name="currency_<?php echo $code; ">
+					<select name="currency_<?php echo $code; ?>">
 						<?php foreach ( array( 'USD', 'EUR', 'GBP', 'IRR', 'TRY', 'AED', 'RUB', 'CNY', 'JPY' ) as $curr ) : ?>
-						<option value="<?php echo $curr; " <?php selected( $lang_currency[ $code ] ?? 'USD', $curr ); ?>><?php echo $curr; ?></option>
+						<option value="<?php echo $curr; ?>" <?php selected( $lang_currency[ $code ] ?? 'USD', $curr ); ?>><?php echo $curr; ?></option>
 						<?php endforeach; ?>
 					</select>
 					</td>
@@ -423,7 +423,7 @@ function pca_i18n_page() {
 				<?php foreach ( array( 'USD', 'EUR', 'GBP', 'IRR', 'TRY', 'AED', 'RUB', 'CNY', 'JPY' ) as $curr ) : ?>
 				<tr>
 					<td><?php echo $curr; ?></td>
-					<td><input type="number" step="0.0001" name="rate_<?php echo $curr; " class="small-text" value="<?php echo esc_attr( $currency_rates[ $curr ] ?? 1 ); "></td>
+					<td><input type="number" step="0.0001" name="rate_<?php echo $curr; ?>" class="small-text" value="<?php echo esc_attr( $currency_rates[ $curr ] ?? 1 ); ?>"></td>
 				</tr>
 				<?php endforeach; ?>
 				</tbody>
@@ -432,13 +432,13 @@ function pca_i18n_page() {
 			<h2>Feed URLs Per Language</h2>
 			<p class="description">One RSS feed URL per line. Each language gets its own feed import.</p>
 			<?php foreach ( $languages as $code => $lang ) : ?>
-			<p><label><?php echo esc_html( $lang['name'] ); ?> (<?php echo $code; ?>)<br><textarea name="feed_<?php echo $code; " rows="3" class="large-text code"><?php echo esc_textarea( implode( "\n", $feed_urls[ $code ] ?? array() ) ); ?></textarea></label></p>
+			<p><label><?php echo esc_html( $lang['name'] ); ?> (<?php echo $code; ?>)<br><textarea name="feed_<?php echo $code; ?>" rows="3" class="large-text code"><?php echo esc_textarea( implode( "\n", $feed_urls[ $code ] ?? array() ) ); ?></textarea></label></p>
 			<?php endforeach; ?>
 		
 			<h2>AI Translation Fallback</h2>
 			<p>If no multilingual plugin, or for automatic translation of feed content:</p>
 			<p><label><input type="checkbox" name="ai_translate_enabled" value="1" <?php checked( get_option( 'pca_ai_translate_enabled' ) ); ?>> Enable AI translation for feeds</label></p>
-			<p><label>Target languages for AI translation (comma-separated codes)<br><input type="text" name="ai_translate_targets" class="regular-text" value="<?php echo esc_attr( get_option( 'pca_ai_translate_targets', 'en,fa,ar' ) ); "></label></p>
+			<p><label>Target languages for AI translation (comma-separated codes)<br><input type="text" name="ai_translate_targets" class="regular-text" value="<?php echo esc_attr( get_option( 'pca_ai_translate_targets', 'en,fa,ar' ) ); ?>"></label></p>
 			
 			<?php submit_button( 'Save i18n Settings' ); ?>
 		</form>

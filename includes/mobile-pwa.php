@@ -477,18 +477,18 @@ add_action( 'wp_head', function () {
 	if ( empty( $settings['sw_enabled'] ) ) { return; }
 	?>
 	<link rel="manifest" href="<?php echo esc_url( home_url( '/?pca_pwa_manifest=1' ) ); ?>">
-	<meta name="theme-color" content="<?php echo esc_attr( $settings['theme_color'] ); ">
+	<meta name="theme-color" content="<?php echo esc_attr( $settings['theme_color'] ); ?>">
 	<meta name="apple-mobile-web-app-capable" content="yes">
 	<meta name="apple-mobile-web-app-status-bar-style" content="default">
-	<meta name="apple-mobile-web-app-title" content="<?php echo esc_attr( $settings['app_short_name'] ); ">
+	<meta name="apple-mobile-web-app-title" content="<?php echo esc_attr( $settings['app_short_name'] ); ?>">
 	<meta name="mobile-web-app-capable" content="yes">
-	<link rel="apple-touch-icon" href="<?php echo esc_url( $settings['icons'][4]['src'] ?? '' ); ">
-	<link rel="icon" type="image/png" sizes="192x192" href="<?php echo esc_url( $settings['icons'][5]['src'] ?? '' ); ">
-	<link rel="icon" type="image/png" sizes="512x512" href="<?php echo esc_url( $settings['icons'][8]['src'] ?? '' ); ">
+	<link rel="apple-touch-icon" href="<?php echo esc_url( $settings['icons'][4]['src'] ?? '' ); ?>">
+	<link rel="icon" type="image/png" sizes="192x192" href="<?php echo esc_url( $settings['icons'][5]['src'] ?? '' ); ?>">
+	<link rel="icon" type="image/png" sizes="512x512" href="<?php echo esc_url( $settings['icons'][8]['src'] ?? '' ); ?>">
 	<?php
 	if ( ! empty( $settings['shortcuts'] ) ) {
 		foreach ( $settings['shortcuts'] as $shortcut ) {
-			?><link rel="shortcut" href="<?php echo esc_url( $shortcut['url'] ); " title="<?php echo esc_attr( $shortcut['name'] ); ?>"><?php
+			?><link rel="shortcut" href="<?php echo esc_url( $shortcut['url'] ); ?>" title="<?php echo esc_attr( $shortcut['name'] ); ?>"><?php
 		}
 	}
 	?>
@@ -693,15 +693,15 @@ function pca_pwa_settings_page() {
 		
 			<h2>App Identity</h2>
 			<table class="form-table">
-				<tr><th><label for="plugin_name">App Name</label></th><td><input type="text" name="plugin_name" id="plugin_name" class="regular-text" value="<?php echo esc_attr( $settings['plugin_name'] ); " required></td></tr>
-				<tr><th><label for="app_short_name">Short Name (max 12 chars)</label></th><td><input type="text" name="app_short_name" id="app_short_name" class="regular-text" value="<?php echo esc_attr( $settings['app_short_name'] ); " maxlength="12"></td></tr>
+				<tr><th><label for="plugin_name">App Name</label></th><td><input type="text" name="plugin_name" id="plugin_name" class="regular-text" value="<?php echo esc_attr( $settings['plugin_name'] ); ?>" required></td></tr>
+				<tr><th><label for="app_short_name">Short Name (max 12 chars)</label></th><td><input type="text" name="app_short_name" id="app_short_name" class="regular-text" value="<?php echo esc_attr( $settings['app_short_name'] ); ?>" maxlength="12"></td></tr>
 				<tr><th><label for="app_description">Description</label></th><td><textarea name="app_description" rows="2" class="large-text"><?php echo esc_textarea( $settings['app_description'] ); ?></textarea></td></tr>
-				<tr><th><label for="theme_color">Theme Color</label></th><td><input type="color" name="theme_color" id="theme_color" value="<?php echo esc_attr( $settings['theme_color'] ); " style="width:80px;height:40px;"></td></tr>
-				<tr><th><label for="background_color">Background Color</label></th><td><input type="color" name="background_color" value="<?php echo esc_attr( $settings['background_color'] ); " style="width:80px;height:40px;"></td></tr>
+				<tr><th><label for="theme_color">Theme Color</label></th><td><input type="color" name="theme_color" id="theme_color" value="<?php echo esc_attr( $settings['theme_color'] ); ?>" style="width:80px;height:40px;"></td></tr>
+				<tr><th><label for="background_color">Background Color</label></th><td><input type="color" name="background_color" value="<?php echo esc_attr( $settings['background_color'] ); ?>" style="width:80px;height:40px;"></td></tr>
 				<tr><th><label for="display">Display Mode</label></th><td><select name="display" id="display"><option value="fullscreen" <?php selected( $settings['display'], 'fullscreen' ); ?>>Fullscreen</option><option value="standalone" <?php selected( $settings['display'], 'standalone' ); ?>>Standalone</option><option value="minimal-ui" <?php selected( $settings['display'], 'minimal-ui' ); ?>>Minimal UI</option><option value="browser" <?php selected( $settings['display'], 'browser' ); ?>>Browser</option></select></td></tr>
 				<tr><th><label for="orientation">Orientation</label></th><td><select name="orientation" id="orientation"><option value="any" <?php selected( $settings['orientation'], 'any' ); ?>>Any</option><option value="natural" <?php selected( $settings['orientation'], 'natural' ); ?>>Natural</option><option value="portrait" <?php selected( $settings['orientation'], 'portrait' ); ?>>Portrait</option><option value="landscape" <?php selected( $settings['orientation'], 'landscape' ); ?>>Landscape</option><option value="portrait-primary" <?php selected( $settings['orientation'], 'portrait-primary' ); ?>>Portrait Primary</option><option value="landscape-primary" <?php selected( $settings['orientation'], 'landscape-primary' ); ?>>Landscape Primary</option></select></td></tr>
-				<tr><th><label for="scope">Scope</label></th><td><input type="url" name="scope" id="scope" class="regular-text" value="<?php echo esc_attr( $settings['scope'] ); "></td></tr>
-				<tr><th><label for="start_url">Start URL</label></th><td><input type="url" name="start_url" id="start_url" class="regular-text" value="<?php echo esc_attr( $settings['start_url'] ); "></td></tr>
+				<tr><th><label for="scope">Scope</label></th><td><input type="url" name="scope" id="scope" class="regular-text" value="<?php echo esc_attr( $settings['scope'] ); ?>"></td></tr>
+				<tr><th><label for="start_url">Start URL</label></th><td><input type="url" name="start_url" id="start_url" class="regular-text" value="<?php echo esc_attr( $settings['start_url'] ); ?>"></td></tr>
 			</table>
 		
 			<h2>Visual Assets</h2>
@@ -720,40 +720,40 @@ function pca_pwa_settings_page() {
 			<table class="form-table">
 				<tr><th scope="row"><label for="sw_enabled">Enable Service Worker</label></th><td><input type="checkbox" name="sw_enabled" id="sw_enabled" value="1" <?php checked( $settings['sw_enabled'] ); ?>></td></tr>
 				<tr><th><label for="sw_cache_strategy">Cache Strategy</label></th><td><select name="sw_cache_strategy" id="sw_cache_strategy"><option value="cache-first" <?php selected( $settings['sw_cache_strategy'], 'cache-first' ); ?>>Cache First</option><option value="network-first" <?php selected( $settings['sw_cache_strategy'], 'network-first' ); ?>>Network First</option><option value="stale-while-revalidate" <?php selected( $settings['sw_cache_strategy'], 'stale-while-revalidate' ); ?>>Stale While Revalidate</option><option value="network-only" <?php selected( $settings['sw_cache_strategy'], 'network-only' ); ?>>Network Only</option><option value="cache-only" <?php selected( $settings['sw_cache_strategy'], 'cache-only' ); ?>>Cache Only</option></select></td></tr>
-				<tr><th><label for="sw_cache_name">Cache Name</label></th><td><input type="text" name="sw_cache_name" class="regular-text" value="<?php echo esc_attr( $settings['sw_cache_name'] ); "></td></tr>
+				<tr><th><label for="sw_cache_name">Cache Name</label></th><td><input type="text" name="sw_cache_name" class="regular-text" value="<?php echo esc_attr( $settings['sw_cache_name'] ); ?>"></td></tr>
 				<tr><th><label for="sw_precache_urls">Precache URLs (JSON array)</label></th><td><textarea name="sw_precache_urls" rows="4" class="large-text code"><?php echo esc_textarea( wp_json_encode( $settings['sw_precache_urls'] ?? array() ) ); ?></textarea></td></tr>
 				<tr><th><label for="sw_runtime_caching">Runtime Caching Rules (JSON)</label></th><td><textarea name="sw_runtime_caching" rows="6" class="large-text code"><?php echo esc_textarea( wp_json_encode( $settings['sw_runtime_caching'] ?? array(), JSON_PRETTY_PRINT ) ); ?></textarea></td></tr>
-				<tr><th><label for="sw_cache_max_age">Cache Max Age (seconds)</label></th><td><input type="number" name="sw_cache_max_age" id="sw_cache_max_age" value="<?php echo absint( $settings['sw_cache_max_age'] ); " min="60"></td></tr>
+				<tr><th><label for="sw_cache_max_age">Cache Max Age (seconds)</label></th><td><input type="number" name="sw_cache_max_age" id="sw_cache_max_age" value="<?php echo absint( $settings['sw_cache_max_age'] ); ?>" min="60"></td></tr>
 			</table>
 		
 			<h2>Push Notifications</h2>
 			<table class="form-table">
 				<tr><th scope="row"><label for="push_enabled">Enable Push Notifications</label></th><td><input type="checkbox" name="push_enabled" id="push_enabled" value="1" <?php checked( $settings['push_enabled'] ); ?>></td></tr>
-				<tr><th><label for="vapid_public_key">VAPID Public Key</label></th><td><input type="text" name="vapid_public_key" class="regular-text" value="<?php echo esc_attr( $settings['vapid_public_key'] ); " placeholder="BN..."></td></tr>
+				<tr><th><label for="vapid_public_key">VAPID Public Key</label></th><td><input type="text" name="vapid_public_key" class="regular-text" value="<?php echo esc_attr( $settings['vapid_public_key'] ); ?>" placeholder="BN..."></td></tr>
 				<tr><th><label for="vapid_private_key">VAPID Private Key</label></th><td><input type="password" name="vapid_private_key" class="regular-text" autocomplete="off" placeholder="<?php echo $settings['vapid_private_key'] ? 'configured' : 'not configured'; ?>"></td></tr>
-				<tr><th><label for="vapid_subject">VAPID Subject (mailto:)</label></th><td><input type="email" name="vapid_subject" class="regular-text" value="<?php echo esc_attr( $settings['vapid_subject'] ); "></td></tr>
-				<tr><th scope="row"><label for="push_endpoint">Push Endpoint</label></th><td><input type="url" name="push_endpoint" class="regular-text" value="<?php echo esc_attr( $settings['push_endpoint'] ); " placeholder="https://your-push-server.com/push"></td></tr>
+				<tr><th><label for="vapid_subject">VAPID Subject (mailto:)</label></th><td><input type="email" name="vapid_subject" class="regular-text" value="<?php echo esc_attr( $settings['vapid_subject'] ); ?>"></td></tr>
+				<tr><th scope="row"><label for="push_endpoint">Push Endpoint</label></th><td><input type="url" name="push_endpoint" class="regular-text" value="<?php echo esc_attr( $settings['push_endpoint'] ); ?>" placeholder="https://your-push-server.com/push"></td></tr>
 				<tr><th scope="row"><label for="push_subscription">Push Subscription (JSON)</label></th><td><textarea name="push_subscription" rows="3" class="large-text code"><?php echo esc_textarea( wp_json_encode( $settings['push_subscription'] ?? array() ) ); ?></textarea></td></tr>
 			</table>
 		
 			<h2>Offline & Background Sync</h2>
 			<table class="form-table">
 				<tr><th scope="row"><label for="offline_enabled">Enable Offline Support</label></th><td><input type="checkbox" name="offline_enabled" id="offline_enabled" value="1" <?php checked( $settings['offline_enabled'] ); ?>></td></tr>
-				<tr><th><label for="offline_fallback_page">Offline Fallback Page</label></th><td><input type="url" name="offline_fallback_page" class="regular-text" value="<?php echo esc_attr( $settings['offline_fallback_page'] ); " placeholder="/offline/"></td></tr>
+				<tr><th><label for="offline_fallback_page">Offline Fallback Page</label></th><td><input type="url" name="offline_fallback_page" class="regular-text" value="<?php echo esc_attr( $settings['offline_fallback_page'] ); ?>" placeholder="/offline/"></td></tr>
 				<tr><th><label for="background_sync_enabled">Background Sync</label></th><td><input type="checkbox" name="background_sync_enabled" id="background_sync_enabled" value="1" <?php checked( $settings['background_sync_enabled'] ); ?>></td></tr>
-				<tr><th><label for="offline_queue_max_size">Offline Queue Max Size</label></th><td><input type="number" name="offline_queue_max_size" id="offline_queue_max_size" value="<?php echo absint( $settings['offline_queue_max_size'] ); " min="10"></td></tr>
+				<tr><th><label for="offline_queue_max_size">Offline Queue Max Size</label></th><td><input type="number" name="offline_queue_max_size" id="offline_queue_max_size" value="<?php echo absint( $settings['offline_queue_max_size'] ); ?>" min="10"></td></tr>
 			</table>
 		
 			<h2>Install Prompt</h2>
 			<table class="form-table">
 				<tr><th scope="row"><label for="install_prompt_enabled">Show Install Prompt</label></th><td><input type="checkbox" name="install_prompt_enabled" id="install_prompt_enabled" value="1" <?php checked( $settings['install_prompt_enabled'] ); ?>></td></tr>
-				<tr><th><label for="install_prompt_delay">Delay (seconds)</label></th><td><input type="number" name="install_prompt_delay" id="install_prompt_delay" value="<?php echo absint( $settings['install_prompt_delay'] ); " min="0"></td></tr>
+				<tr><th><label for="install_prompt_delay">Delay (seconds)</label></th><td><input type="number" name="install_prompt_delay" id="install_prompt_delay" value="<?php echo absint( $settings['install_prompt_delay'] ); ?>" min="0"></td></tr>
 			</table>
 		
 			<h2>Update Notifications</h2>
 			<table class="form-table">
 				<tr><th scope="row"><label for="update_notification_enabled">Notify on Update</label></th><td><input type="checkbox" name="update_notification_enabled" id="update_notification_enabled" value="1" <?php checked( $settings['update_notification_enabled'] ); ?>></td></tr>
-				<tr><th><label for="update_check_interval">Check Interval (seconds)</label></th><td><input type="number" name="update_check_interval" id="update_check_interval" value="<?php echo absint( $settings['update_check_interval'] ); " min="60"></td></tr>
+				<tr><th><label for="update_check_interval">Check Interval (seconds)</label></th><td><input type="number" name="update_check_interval" id="update_check_interval" value="<?php echo absint( $settings['update_check_interval'] ); ?>" min="60"></td></tr>
 			</table>
 		
 			<?php submit_button( 'Save Settings' ); ?>
@@ -776,7 +776,7 @@ function pca_pwa_manifest_page() {
 	?>
 	<div class="wrap"><h1>Web App Manifest</h1>
 	<pre style="background:#f6f7f7;padding:16px;border-radius:4px;overflow:auto;"><?php echo esc_html( wp_json_encode( $manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ); ?></pre>
-	<p><a href="<?php echo esc_url( home_url( '/?pca_pwa_manifest=1' ) ); " target="_blank" class="button button-primary">View Live Manifest</a></p>
+	<p><a href="<?php echo esc_url( home_url( '/?pca_pwa_manifest=1' ) ); ?>" target="_blank" class="button button-primary">View Live Manifest</a></p>
 	</div><?php
 }
 
@@ -786,7 +786,7 @@ function pca_pwa_sw_page() {
 	?>
 	<div class="wrap"><h1>Service Worker</h1>
 	<pre style="background:#1e1e1e;color:#d4d4d4;padding:16px;border-radius:4px;overflow:auto;max-height:600px;"><?php echo esc_html( $sw ); ?></pre>
-	<p><a href="<?php echo esc_url( home_url( '/?pca_pwa_sw=1' ) ); " target="_blank" class="button button-primary">View Live SW</a></p>
+	<p><a href="<?php echo esc_url( home_url( '/?pca_pwa_sw=1' ) ); ?>" target="_blank" class="button button-primary">View Live SW</a></p>
 	</div><?php
 }
 
@@ -813,8 +813,8 @@ function pca_pwa_push_page() {
 			<table class="form-table">
 				<tr><th><label for="push_title">Title</label></th><td><input type="text" name="push_title" class="regular-text" value="New Update Available!"></td></tr>
 				<tr><th><label for="push_body">Body</label></th><td><textarea name="push_body" rows="3" class="large-text">A new version of the app is available.</textarea></td></tr>
-				<tr><th><label for="push_icon">Icon URL</label></th><td><input type="url" name="push_icon" class="regular-text" value="<?php echo esc_url( plugins_url( 'assets/icons/icon-192x192.png', __FILE__ ) ); "></td></tr>
-				<tr><th><label for="push_url">Click URL</label></th><td><input type="url" name="push_url" class="regular-text" value="<?php echo esc_url( home_url() ); "></td></tr>
+				<tr><th><label for="push_icon">Icon URL</label></th><td><input type="url" name="push_icon" class="regular-text" value="<?php echo esc_url( plugins_url( 'assets/icons/icon-192x192.png', __FILE__ ) ); ?>"></td></tr>
+				<tr><th><label for="push_url">Click URL</label></th><td><input type="url" name="push_url" class="regular-text" value="<?php echo esc_url( home_url() ); ?>"></td></tr>
 			</table>
 			<?php submit_button( 'Send Test Notification', 'primary', 'pca_pwa_send_push' ); ?>
 		</form>

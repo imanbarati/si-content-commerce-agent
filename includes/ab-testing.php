@@ -651,13 +651,13 @@ function pca_ab_page() {
 						<td><?php echo $exp['winner'] ? '<span style="color:#28a745">' . $exp['winner']['variant_id'] . '</span>' : '—'; ?></td>
 						<td>
 							<?php if ( $exp['status'] === 'draft' ) : ?>
-							<form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_ab' ); ?><input type="hidden" name="pca_ab_action" value="start"><input type="hidden" name="id" value="<?php echo $id; ">
+							<form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_ab' ); ?><input type="hidden" name="pca_ab_action" value="start"><input type="hidden" name="id" value="<?php echo $id; ?>">
 							<button type="submit" class="button button-primary button-small">Start</button></form>
 							<?php elseif ( $exp['status'] === 'running' ) : ?>
-							<form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_ab' ); ?><input type="hidden" name="pca_ab_action" value="stop"><input type="hidden" name="id" value="<?php echo $id; ">
+							<form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_ab' ); ?><input type="hidden" name="pca_ab_action" value="stop"><input type="hidden" name="id" value="<?php echo $id; ?>">
 							<button type="submit" class="button button-small">Stop</button></form>
 							<?php endif; ?>
-							<form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_ab' ); ?><input type="hidden" name="pca_ab_action" value="delete"><input type="hidden" name="id" value="<?php echo $id; ">
+							<form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_ab' ); ?><input type="hidden" name="pca_ab_action" value="delete"><input type="hidden" name="id" value="<?php echo $id; ?>">
 							<button type="submit" class="button button-small" onclick="return confirm('Delete?')">Delete</button></form>
 						</td>
 					</tr>
@@ -677,7 +677,7 @@ function pca_ab_page() {
 					<p><label>Name<br><input type="text" name="name" class="regular-text" required placeholder="Product Title Test"></label></p>
 					<p><label>Type<br><select name="type" id="pca-ab-type" required>
 						<?php foreach ( $types as $key => $t ) : ?>
-						<option value="<?php echo $key; "><?php echo esc_html( $t['label'] ); ?></option>
+						<option value="<?php echo $key; ?>"><?php echo esc_html( $t['label'] ); ?></option>
 						<?php endforeach; ?>
 					</select></label></p>
 					<p><label>Target Post Type<br><select name="target_post_type"><option value="product">Product</option><option value="post">Post</option></select></label></p>

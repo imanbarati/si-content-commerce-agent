@@ -570,47 +570,47 @@ function pca_sub_settings_page() {
 		
 			<p><label>Gateway<br><select name="gateway" id="pca-sub-gateway">
 				<?php foreach ( $gateways as $key => $g ) : ?>
-				<option value="<?php echo $key; " <?php selected( $settings['gateway'], $key ); ?>><?php echo esc_html( $g['name'] ); ?></option>
+				<option value="<?php echo $key; ?>" <?php selected( $settings['gateway'], $key ); ?>><?php echo esc_html( $g['name'] ); ?></option>
 				<?php endforeach; ?>
 			</select></label></p>
 			
 			<div id="pca-gateway-stripe" style="display:none;">
 				<h3>Stripe</h3>
-				<p><label>Secret Key<br><input type="password" name="secret_key" class="regular-text" value="<?php echo esc_attr( $settings['secret_key'] ); " autocomplete="off" placeholder="sk_test_..."></label></p>
-				<p><label>Publishable Key<br><input type="text" name="publishable_key" class="regular-text" value="<?php echo esc_attr( $settings['publishable_key'] ); " placeholder="pk_test_..."></label></p>
-				<p><label>Webhook Secret<br><input type="password" name="webhook_secret" class="regular-text" value="<?php echo esc_attr( $settings['webhook_secret'] ); " autocomplete="off" placeholder="whsec_..."></label></p>
+				<p><label>Secret Key<br><input type="password" name="secret_key" class="regular-text" value="<?php echo esc_attr( $settings['secret_key'] ); ?>" autocomplete="off" placeholder="sk_test_..."></label></p>
+				<p><label>Publishable Key<br><input type="text" name="publishable_key" class="regular-text" value="<?php echo esc_attr( $settings['publishable_key'] ); ?>" placeholder="pk_test_..."></label></p>
+				<p><label>Webhook Secret<br><input type="password" name="webhook_secret" class="regular-text" value="<?php echo esc_attr( $settings['webhook_secret'] ); ?>" autocomplete="off" placeholder="whsec_..."></label></p>
 			</div>
 			
 			<div id="pca-gateway-paypal" style="display:none;">
 				<h3>PayPal</h3>
-				<p><label>Client ID<br><input type="text" name="client_id" class="regular-text" value="<?php echo esc_attr( $settings['client_id'] ); "></label></p>
-				<p><label>Client Secret<br><input type="password" name="client_secret" class="regular-text" value="<?php echo esc_attr( $settings['client_secret'] ); " autocomplete="off"></label></p>
-				<p><label>Webhook ID<br><input type="text" name="webhook_id" class="regular-text" value="<?php echo esc_attr( $settings['webhook_id'] ); "></label></p>
+				<p><label>Client ID<br><input type="text" name="client_id" class="regular-text" value="<?php echo esc_attr( $settings['client_id'] ); ?>"></label></p>
+				<p><label>Client Secret<br><input type="password" name="client_secret" class="regular-text" value="<?php echo esc_attr( $settings['client_secret'] ); ?>" autocomplete="off"></label></p>
+				<p><label>Webhook ID<br><input type="text" name="webhook_id" class="regular-text" value="<?php echo esc_attr( $settings['webhook_id'] ); ?>"></label></p>
 				<p><label>Mode<br><select name="mode"><option value="sandbox" <?php selected( $settings['mode'], 'sandbox' ); ?>>Sandbox</option><option value="live" <?php selected( $settings['mode'], 'live' ); ?>>Live</option></select></label></p>
 			</div>
 			
 			<div id="pca-gateway-braintree" style="display:none;">
 				<h3>Braintree</h3>
-				<p><label>Merchant ID<br><input type="text" name="merchant_id" class="regular-text" value="<?php echo esc_attr( $settings['merchant_id'] ); "></label></p>
-				<p><label>Public Key<br><input type="text" name="public_key" class="regular-text" value="<?php echo esc_attr( $settings['public_key'] ); "></label></p>
-				<p><label>Private Key<br><input type="password" name="private_key" class="regular-text" value="<?php echo esc_attr( $settings['private_key'] ); " autocomplete="off"></label></p>
+				<p><label>Merchant ID<br><input type="text" name="merchant_id" class="regular-text" value="<?php echo esc_attr( $settings['merchant_id'] ); ?>"></label></p>
+				<p><label>Public Key<br><input type="text" name="public_key" class="regular-text" value="<?php echo esc_attr( $settings['public_key'] ); ?>"></label></p>
+				<p><label>Private Key<br><input type="password" name="private_key" class="regular-text" value="<?php echo esc_attr( $settings['private_key'] ); ?>" autocomplete="off"></label></p>
 			</div>
 			
 			<div id="pca-gateway-authorize" style="display:none;">
 				<h3>Authorize.net</h3>
-				<p><label>API Login ID<br><input type="text" name="api_login_id" class="regular-text" value="<?php echo esc_attr( $settings['api_login_id'] ); "></label></p>
-				<p><label>Transaction Key<br><input type="password" name="transaction_key" class="regular-text" value="<?php echo esc_attr( $settings['transaction_key'] ); " autocomplete="off"></label></p>
-				<p><label>Webhook Key<br><input type="password" name="webhook_key" class="regular-text" value="<?php echo esc_attr( $settings['webhook_key'] ); " autocomplete="off"></label></p>
+				<p><label>API Login ID<br><input type="text" name="api_login_id" class="regular-text" value="<?php echo esc_attr( $settings['api_login_id'] ); ?>"></label></p>
+				<p><label>Transaction Key<br><input type="password" name="transaction_key" class="regular-text" value="<?php echo esc_attr( $settings['transaction_key'] ); ?>" autocomplete="off"></label></p>
+				<p><label>Webhook Key<br><input type="password" name="webhook_key" class="regular-text" value="<?php echo esc_attr( $settings['webhook_key'] ); ?>" autocomplete="off"></label></p>
 			</div>
 			
 			<h2>Dunning & Retry Settings</h2>
 			<table class="form-table">
 				<tr><th scope="row"><label for="dunning_enabled">Enable Dunning</label></th><td><input type="checkbox" name="dunning_enabled" id="dunning_enabled" value="1" <?php checked( $settings['dunning_enabled'] ); ?>></td></tr>
 				<tr><th scope="row"><label for="auto_cancel">Auto-cancel after max retries</label></th><td><input type="checkbox" name="auto_cancel" id="auto_cancel" value="1" <?php checked( $settings['auto_cancel'] ); ?>></td></tr>
-				<tr><th><label for="trial_days">Default Trial Days</label></th><td><input type="number" name="trial_days" id="trial_days" value="<?php echo absint( $settings['trial_days'] ); " min="0"></td></tr>
-				<tr><th><label for="grace_period">Grace Period (days)</label></th><td><input type="number" name="grace_period" id="grace_period" value="<?php echo absint( $settings['grace_period'] ); " min="0"></td></tr>
-				<tr><th><label for="max_retries">Max Retries</label></th><td><input type="number" name="max_retries" id="max_retries" value="<?php echo absint( $settings['max_retries'] ); " min="1"></td></tr>
-				<tr><th><label for="retry_intervals">Retry Intervals (days, comma-separated)</label></th><td><input type="text" name="retry_intervals" id="retry_intervals" class="regular-text" value="<?php echo esc_attr( implode( ',', $settings['retry_intervals'] ) ); " placeholder="1,3,7,14"></td></tr>
+				<tr><th><label for="trial_days">Default Trial Days</label></th><td><input type="number" name="trial_days" id="trial_days" value="<?php echo absint( $settings['trial_days'] ); ?>" min="0"></td></tr>
+				<tr><th><label for="grace_period">Grace Period (days)</label></th><td><input type="number" name="grace_period" id="grace_period" value="<?php echo absint( $settings['grace_period'] ); ?>" min="0"></td></tr>
+				<tr><th><label for="max_retries">Max Retries</label></th><td><input type="number" name="max_retries" id="max_retries" value="<?php echo absint( $settings['max_retries'] ); ?>" min="1"></td></tr>
+				<tr><th><label for="retry_intervals">Retry Intervals (days, comma-separated)</label></th><td><input type="text" name="retry_intervals" id="retry_intervals" class="regular-text" value="<?php echo esc_attr( implode( ',', $settings['retry_intervals'] ) ); ?>" placeholder="1,3,7,14"></td></tr>
 			</table>
 			
 			<?php submit_button( 'Save Settings' ); ?>
@@ -687,7 +687,7 @@ function pca_sub_plans_page() {
 			<td><?php echo esc_html( $plan['stripe_price_id'] ); ?></td>
 			<td><?php echo $plan['active'] ? 'Yes' : 'No'; ?></td>
 			<td>
-				<form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_sub_plan' ); ?><input type="hidden" name="pca_sub_delete_plan" value="1"><input type="hidden" name="plan_id" value="<?php echo $id; ">
+				<form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_sub_plan' ); ?><input type="hidden" name="pca_sub_delete_plan" value="1"><input type="hidden" name="plan_id" value="<?php echo $id; ?>">
 				<?php submit_button( 'Delete', 'secondary', 'pca_sub_delete_plan', false ); ?></form>
 			</td>
 		</tr><?php endforeach; ?></tbody></table>
@@ -709,7 +709,7 @@ function pca_subscriptions_list_page() {
 		$plans = pca_sub_get_plans();
 		$plan = $plans[ $plan_id ] ?? array();
 		$status = get_post_meta( $sub->ID, '_pca_sub_status', true );
-	?><tr><td><?php echo $user ? $user->display_name : 'Unknown'; ?></td><td><?php echo esc_html( $plan['name'] ); ?></td><td><span class="pca-status-indicator <?php echo $status === 'active' ? 'active' : ( $status === 'canceled' ? 'inactive' : 'pending' ); ?>" style="width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;background:<?php echo $status === 'active' ? '#28a745' : ( $status === 'canceled' ? '#dc3232' : '#ffb900' ); ?>"></span><?php echo ucfirst( $status ); ?></td><td><?php echo esc_html( get_post_meta( $sub->ID, '_pca_sub_start_date', true ) ); ?></td><td><?php echo esc_html( get_post_meta( $sub->ID, '_pca_sub_next_billing', true ) ); ?></td><td><?php echo esc_html( $plan['price'] . ' ' . $plan['currency'] ); ?></td><td><a href="<?php echo admin_url( 'post.php?post=' . $sub->ID . '&action=edit' ); " class="button button-small">View</a></td></tr>
+	?><tr><td><?php echo $user ? $user->display_name : 'Unknown'; ?></td><td><?php echo esc_html( $plan['name'] ); ?></td><td><span class="pca-status-indicator <?php echo $status === 'active' ? 'active' : ( $status === 'canceled' ? 'inactive' : 'pending' ); ?>" style="width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;background:<?php echo $status === 'active' ? '#28a745' : ( $status === 'canceled' ? '#dc3232' : '#ffb900' ); ?>"></span><?php echo ucfirst( $status ); ?></td><td><?php echo esc_html( get_post_meta( $sub->ID, '_pca_sub_start_date', true ) ); ?></td><td><?php echo esc_html( get_post_meta( $sub->ID, '_pca_sub_next_billing', true ) ); ?></td><td><?php echo esc_html( $plan['price'] . ' ' . $plan['currency'] ); ?></td><td><a href="<?php echo admin_url( 'post.php?post=' . $sub->ID . '&action=edit' ); ?>" class="button button-small">View</a></td></tr>
 	<?php endforeach; ?></tbody></table></div>
 	<?php
 }

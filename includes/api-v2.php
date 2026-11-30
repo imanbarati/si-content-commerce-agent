@@ -432,7 +432,7 @@ add_action( 'rest_api_init', function () {
 				return $out;
 			},
 			'permission_callback' => $auth_callback,
-		);
+		));
 	}
 } );
 

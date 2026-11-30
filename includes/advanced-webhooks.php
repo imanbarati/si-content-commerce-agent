@@ -550,16 +550,16 @@ function pca_wh_settings_page() {
 		<form method="post" class="pca-form">
 			<?php wp_nonce_field( 'pca_wh_settings' ); ?><input type="hidden" name="pca_wh_save" value="1">
 			<table class="form-table">
-			<tr><th><label for="default_timeout">Default Timeout (s)</label></th><td><input type="number" name="default_timeout" id="default_timeout" value="<?php echo absint( $settings['default_timeout'] ); " min="1"></td></tr>
-			<tr><th><label for="max_retries">Max Retries</label></th><td><input type="number" name="max_retries" id="max_retries" value="<?php echo absint( $settings['max_retries'] ); " min="1"></td></tr>
-			<tr><th><label for="base_delay">Base Delay (s)</label></th><td><input type="number" name="base_delay" id="base_delay" value="<?php echo absint( $settings['base_delay'] ); " min="1"></td></tr>
-			<tr><th><label for="max_delay">Max Delay (s)</label></th><td><input type="number" name="max_delay" id="max_delay" value="<?php echo absint( $settings['max_delay'] ); " min="1"></td></tr>
-			<tr><th><label for="jitter">Jitter (0-1)</label></th><td><input type="number" step="0.01" name="jitter" id="jitter" value="<?php echo esc_attr( $settings['jitter'] ); " min="0" max="1"></td></tr>
-			<tr><th><label for="dead_letter_retention">Dead Letter Retention (days)</label></th><td><input type="number" name="dead_letter_retention" id="dead_letter_retention" value="<?php echo absint( $settings['dead_letter_retention'] ); " min="1"></td></tr>
-			<tr><th><label for="rate_limit">Rate Limit (req/min)</label></th><td><input type="number" name="rate_limit" id="rate_limit" value="<?php echo absint( $settings['rate_limit'] ); " min="1"></td></tr>
-			<tr><th><label for="signature_header">Signature Header</label></th><td><input type="text" name="signature_header" class="regular-text" value="<?php echo esc_attr( $settings['signature_header'] ); "></td></tr>
-			<tr><th><label for="timestamp_header">Timestamp Header</label></th><td><input type="text" name="timestamp_header" class="regular-text" value="<?php echo esc_attr( $settings['timestamp_header'] ); "></td></tr>
-			<tr><th><label for="event_id_header">Event ID Header</label></th><td><input type="text" name="event_id_header" class="regular-text" value="<?php echo esc_attr( $settings['event_id_header'] ); "></td></tr>
+			<tr><th><label for="default_timeout">Default Timeout (s)</label></th><td><input type="number" name="default_timeout" id="default_timeout" value="<?php echo absint( $settings['default_timeout'] ); ?>" min="1"></td></tr>
+			<tr><th><label for="max_retries">Max Retries</label></th><td><input type="number" name="max_retries" id="max_retries" value="<?php echo absint( $settings['max_retries'] ); ?>" min="1"></td></tr>
+			<tr><th><label for="base_delay">Base Delay (s)</label></th><td><input type="number" name="base_delay" id="base_delay" value="<?php echo absint( $settings['base_delay'] ); ?>" min="1"></td></tr>
+			<tr><th><label for="max_delay">Max Delay (s)</label></th><td><input type="number" name="max_delay" id="max_delay" value="<?php echo absint( $settings['max_delay'] ); ?>" min="1"></td></tr>
+			<tr><th><label for="jitter">Jitter (0-1)</label></th><td><input type="number" step="0.01" name="jitter" id="jitter" value="<?php echo esc_attr( $settings['jitter'] ); ?>" min="0" max="1"></td></tr>
+			<tr><th><label for="dead_letter_retention">Dead Letter Retention (days)</label></th><td><input type="number" name="dead_letter_retention" id="dead_letter_retention" value="<?php echo absint( $settings['dead_letter_retention'] ); ?>" min="1"></td></tr>
+			<tr><th><label for="rate_limit">Rate Limit (req/min)</label></th><td><input type="number" name="rate_limit" id="rate_limit" value="<?php echo absint( $settings['rate_limit'] ); ?>" min="1"></td></tr>
+			<tr><th><label for="signature_header">Signature Header</label></th><td><input type="text" name="signature_header" class="regular-text" value="<?php echo esc_attr( $settings['signature_header'] ); ?>"></td></tr>
+			<tr><th><label for="timestamp_header">Timestamp Header</label></th><td><input type="text" name="timestamp_header" class="regular-text" value="<?php echo esc_attr( $settings['timestamp_header'] ); ?>"></td></tr>
+			<tr><th><label for="event_id_header">Event ID Header</label></th><td><input type="text" name="event_id_header" class="regular-text" value="<?php echo esc_attr( $settings['event_id_header'] ); ?>"></td></tr>
 			</table>
 			<?php submit_button( 'Save Settings' ); ?>
 		</form>
@@ -575,9 +575,9 @@ function pca_wh_settings_page() {
 				<tr><th><label>Secret</label></th><td><input type="password" name="secret" class="regular-text" autocomplete="off" placeholder="Auto-generated if empty"></td></tr>
 				<tr><th><label>Description</label></th><td><textarea name="description" rows="2" class="large-text"></textarea></td></tr>
 				<tr><th><label>Active</label></th><td><input type="checkbox" name="active" value="1" checked></td></tr>
-				<tr><th><label>Timeout (s)</label></th><td><input type="number" name="timeout" value="<?php echo absint( pca_wh_get_settings()['default_timeout'] ); " min="1"></td></tr>
-				<tr><th><label>Max Retries</label></th><td><input type="number" name="max_retries" value="<?php echo absint( pca_wh_get_settings()['max_retries'] ); " min="1"></td></tr>
-				<tr><th><label>Rate Limit (req/min)</label></th><td><input type="number" name="rate_limit" value="<?php echo absint( pca_wh_get_settings()['rate_limit'] ); " min="1"></td></tr>
+				<tr><th><label>Timeout (s)</label></th><td><input type="number" name="timeout" value="<?php echo absint( pca_wh_get_settings()['default_timeout'] ); ?>" min="1"></td></tr>
+				<tr><th><label>Max Retries</label></th><td><input type="number" name="max_retries" value="<?php echo absint( pca_wh_get_settings()['max_retries'] ); ?>" min="1"></td></tr>
+				<tr><th><label>Rate Limit (req/min)</label></th><td><input type="number" name="rate_limit" value="<?php echo absint( pca_wh_get_settings()['rate_limit'] ); ?>" min="1"></td></tr>
 				<tr><th><label>Headers (JSON)</label></th><td><textarea name="headers" rows="2" class="large-text code" placeholder='{"Authorization": "Bearer token"}'></textarea></td></tr>
 				<tr><th><label>Transform (JS)</label></th><td><textarea name="transform" rows="3" class="large-text code" placeholder="function(payload) { return payload; }"></textarea></td></tr>
 				<tr><th><label>Filter (JS)</label></th><td><textarea name="filter" rows="2" class="large-text code" placeholder="function(event, payload) { return true; }"></textarea></td></tr>
@@ -597,9 +597,9 @@ function pca_wh_settings_page() {
 			<td><?php echo $w['last_success'] ? esc_html( $w['last_success'] ) : '—'; ?></td>
 			<td><?php echo $w['consecutive_failures']; ?></td>
 			<td>
-				<form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_wh_webhook' ); ?><input type="hidden" name="pca_wh_update" value="1"><input type="hidden" name="webhook_id" value="<?php echo $id; ">
-				<button type="submit" class="button button-small" name="webhook[active]" value="<?php echo $w['active'] ? '0' : '1'; "><?php echo $w['active'] ? 'Disable' : 'Enable'; ?></button></form>
-				<form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_wh_webhook' ); ?><input type="hidden" name="pca_wh_delete" value="1"><input type="hidden" name="webhook_id" value="<?php echo $id; ">
+				<form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_wh_webhook' ); ?><input type="hidden" name="pca_wh_update" value="1"><input type="hidden" name="webhook_id" value="<?php echo $id; ?>">
+				<button type="submit" class="button button-small" name="webhook[active]" value="<?php echo $w['active'] ? '0' : '1'; ?>"><?php echo $w['active'] ? 'Disable' : 'Enable'; ?></button></form>
+				<form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_wh_webhook' ); ?><input type="hidden" name="pca_wh_delete" value="1"><input type="hidden" name="webhook_id" value="<?php echo $id; ?>">
 				<button type="submit" class="button button-small" onclick="return confirm('Delete?')">Delete</button></form>
 			</td>
 		</tr>
@@ -630,9 +630,9 @@ function pca_wh_dlq_page() {
 				<td><?php echo esc_html( $item['error'] ); ?></td>
 				<td><?php echo $item['attempts']; ?></td>
 				<td>
-					<form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_wh_dlq' ); ?><input type="hidden" name="pca_wh_retry_dlq" value="1"><input type="hidden" name="dlq_id" value="<?php echo $id; ">
+					<form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_wh_dlq' ); ?><input type="hidden" name="pca_wh_retry_dlq" value="1"><input type="hidden" name="dlq_id" value="<?php echo $id; ?>">
 					<button type="submit" class="button button-small">Retry</button></form>
-					<form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_wh_dlq' ); ?><input type="hidden" name="pca_wh_delete_dlq" value="1"><input type="hidden" name="dlq_id" value="<?php echo $id; ">
+					<form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_wh_dlq' ); ?><input type="hidden" name="pca_wh_delete_dlq" value="1"><input type="hidden" name="dlq_id" value="<?php echo $id; ?>">
 					<button type="submit" class="button button-small" onclick="return confirm('Delete?')">Delete</button></form>
 				</td>
 			</tr>

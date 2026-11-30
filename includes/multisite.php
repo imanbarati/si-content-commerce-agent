@@ -153,21 +153,21 @@ function pca_network_admin_page() {
 			<input type="hidden" name="pca_network_save" value="1">
 			
 			<h2>Shared Google & Merchant Config</h2>
-			<p><label>Merchant ID<br><input type="text" name="merchant_id" class="regular-text" value="<?php echo esc_attr( $network_settings['merchant_id'] ?? '' ); "></label></p>
+			<p><label>Merchant ID<br><input type="text" name="merchant_id" class="regular-text" value="<?php echo esc_attr( $network_settings['merchant_id'] ?? '' ); ?>"></label></p>
 			<p><label>Service Account JSON<br><textarea name="google_service_account_json" rows="6" class="large-text code"><?php echo esc_textarea( $network_settings['google_service_account_json'] ?? '' ); ?></textarea></label></p>
 			<p><label><input type="checkbox" name="mc_content_api_sync" value="1" <?php checked( $network_settings['mc_content_api_sync'] ); ?>> Enable daily MC Content API sync</label></p>
 			
 			<h2>GA4 / GTM / CSE (Shared)</h2>
-			<p><label>GA4 Measurement ID<br><input type="text" name="ga4_measurement_id" class="regular-text" placeholder="G-XXXXXXXXXX" value="<?php echo esc_attr( $network_settings['ga4_measurement_id'] ?? '' ); "></label></p>
-			<p><label>GA4 API Secret<br><input type="text" name="ga4_api_secret" class="regular-text" value="<?php echo esc_attr( $network_settings['ga4_api_secret'] ?? '' ); "></label></p>
-			<p><label>GTM Container ID<br><input type="text" name="gtm_container_id" class="regular-text" placeholder="GTM-XXXXXXX" value="<?php echo esc_attr( $network_settings['gtm_container_id'] ?? '' ); "></label></p>
-			<p><label>Google CSE API Key<br><input type="text" name="cse_api_key" class="regular-text" value="<?php echo esc_attr( $network_settings['cse_api_key'] ?? '' ); "></label></p>
-			<p><label>CSE Search Engine ID<br><input type="text" name="cse_cx" class="regular-text" value="<?php echo esc_attr( $network_settings['cse_cx'] ?? '' ); "></label></p>
+			<p><label>GA4 Measurement ID<br><input type="text" name="ga4_measurement_id" class="regular-text" placeholder="G-XXXXXXXXXX" value="<?php echo esc_attr( $network_settings['ga4_measurement_id'] ?? '' ); ?>"></label></p>
+			<p><label>GA4 API Secret<br><input type="text" name="ga4_api_secret" class="regular-text" value="<?php echo esc_attr( $network_settings['ga4_api_secret'] ?? '' ); ?>"></label></p>
+			<p><label>GTM Container ID<br><input type="text" name="gtm_container_id" class="regular-text" placeholder="GTM-XXXXXXX" value="<?php echo esc_attr( $network_settings['gtm_container_id'] ?? '' ); ?>"></label></p>
+			<p><label>Google CSE API Key<br><input type="text" name="cse_api_key" class="regular-text" value="<?php echo esc_attr( $network_settings['cse_api_key'] ?? '' ); ?>"></label></p>
+			<p><label>CSE Search Engine ID<br><input type="text" name="cse_cx" class="regular-text" value="<?php echo esc_attr( $network_settings['cse_cx'] ?? '' ); ?>"></label></p>
 			
 			<h2>AI & Research (Shared)</h2>
-			<p><label>AI Endpoint<br><input type="url" name="ai_endpoint" class="regular-text" value="<?php echo esc_attr( $network_settings['ai_endpoint'] ?? '' ); "></label></p>
-			<p><label>AI Model<br><input type="text" name="ai_model" value="<?php echo esc_attr( $network_settings['ai_model'] ?? 'gpt-4o-mini' ); "></label></p>
-			<p><label>DeepSeek Endpoint<br><input type="url" name="deepseek_endpoint" class="regular-text" value="<?php echo esc_attr( $network_settings['deepseek_endpoint'] ?? 'https://api.deepseek.com/v1/search' ); "></label></p>
+			<p><label>AI Endpoint<br><input type="url" name="ai_endpoint" class="regular-text" value="<?php echo esc_attr( $network_settings['ai_endpoint'] ?? '' ); ?>"></label></p>
+			<p><label>AI Model<br><input type="text" name="ai_model" value="<?php echo esc_attr( $network_settings['ai_model'] ?? 'gpt-4o-mini' ); ?>"></label></p>
+			<p><label>DeepSeek Endpoint<br><input type="url" name="deepseek_endpoint" class="regular-text" value="<?php echo esc_attr( $network_settings['deepseek_endpoint'] ?? 'https://api.deepseek.com/v1/search' ); ?>"></label></p>
 			<p><label>DeepSeek Key<br><input type="password" name="deepseek_key" class="regular-text" autocomplete="off" placeholder="<?php echo $network_settings['deepseek_key'] ? 'configured' : 'not configured'; ?>"></label></p>
 			<p><label>Research Provider
 			<select name="research_provider">
@@ -176,9 +176,9 @@ function pca_network_admin_page() {
 				<option value="deepseek" <?php selected( $network_settings['research_provider'] ?? 'google_news', 'deepseek' ); ?>>DeepSeek</option>
 				<option value="mcp" <?php selected( $network_settings['research_provider'] ?? 'google_news', 'mcp' ); ?>>MCP</option>
 			</select></label></p>
-			<p><label>MCP Digikala URL<br><input type="url" name="mcp_digikala_url" class="regular-text" value="<?php echo esc_attr( $network_settings['mcp_digikala_url'] ?? '' ); "></label></p>
-			<p><label>MCP Torob URL<br><input type="url" name="mcp_torob_url" class="regular-text" value="<?php echo esc_attr( $network_settings['mcp_torob_url'] ?? '' ); "></label></p>
-			<p><label>MCP Tool<br><input type="text" name="mcp_tool" value="<?php echo esc_attr( $network_settings['mcp_tool'] ?? 'search_product' ); "></label></p>
+			<p><label>MCP Digikala URL<br><input type="url" name="mcp_digikala_url" class="regular-text" value="<?php echo esc_attr( $network_settings['mcp_digikala_url'] ?? '' ); ?>"></label></p>
+			<p><label>MCP Torob URL<br><input type="url" name="mcp_torob_url" class="regular-text" value="<?php echo esc_attr( $network_settings['mcp_torob_url'] ?? '' ); ?>"></label></p>
+			<p><label>MCP Tool<br><input type="text" name="mcp_tool" value="<?php echo esc_attr( $network_settings['mcp_tool'] ?? 'search_product' ); ?>"></label></p>
 			
 			<h2>Merchant Bridge (Shared)</h2>
 			<p><label>Merchant Mode
@@ -188,12 +188,12 @@ function pca_network_admin_page() {
 				<option value="to" <?php selected( $network_settings['merchant_mode'] ?? 'off', 'to' ); ?>>To merchants</option>
 				<option value="both" <?php selected( $network_settings['merchant_mode'] ?? 'off', 'both' ); ?>>Both</option>
 			</select></label></p>
-			<p><label>Outbound URL<br><input type="url" name="merchant_to_url" class="regular-text" value="<?php echo esc_attr( $network_settings['merchant_to_url'] ?? '' ); "></label></p>
+			<p><label>Outbound URL<br><input type="url" name="merchant_to_url" class="regular-text" value="<?php echo esc_attr( $network_settings['merchant_to_url'] ?? '' ); ?>"></label></p>
 			<p><label>Shared Token<br><input type="password" name="merchant_token" class="regular-text" autocomplete="off" placeholder="<?php echo $network_settings['merchant_token'] ? 'configured' : 'not configured'; ?>"></label></p>
 			
 			<h2>Pricing & Sync (Shared defaults)</h2>
-			<p><label>Undercut<br><input type="number" name="undercut" value="<?php echo esc_attr( $network_settings['undercut'] ?? 1000 ); "></label>
-			<label>Min Margin %<br><input type="number" name="min_margin" value="<?php echo esc_attr( $network_settings['min_margin'] ?? 5 ); "></label></p>
+			<p><label>Undercut<br><input type="number" name="undercut" value="<?php echo esc_attr( $network_settings['undercut'] ?? 1000 ); ?>"></label>
+			<label>Min Margin %<br><input type="number" name="min_margin" value="<?php echo esc_attr( $network_settings['min_margin'] ?? 5 ); ?>"></label></p>
 			<p><label><input type="checkbox" name="price_sync_enabled" value="1" <?php checked( $network_settings['price_sync_enabled'] ); ?>> Enable price sync</label></p>
 			<p><label><input type="checkbox" name="price_auto_apply" value="1" <?php checked( $network_settings['price_auto_apply'] ); ?>> Auto-apply prices</label></p>
 			<p><label><input type="checkbox" name="wc_price_sync" value="1" <?php checked( $network_settings['wc_price_sync'] ); ?>> Sync to WooCommerce</label></p>
@@ -210,7 +210,7 @@ function pca_network_admin_page() {
 				<option value="publish" <?php selected( $network_settings['feed_status'] ?? 'draft', 'publish' ); ?>>Publish</option>
 			</select></label>
 			<label>Feed Category<br><?php wp_dropdown_categories( array( 'name' => 'feed_category', 'selected' => $network_settings['feed_category'] ?? 0, 'show_option_none' => 'Uncategorized' ) ); ?></label>
-			<label>Items per Feed<br><input type="number" name="feed_limit" min="1" max="20" value="<?php echo esc_attr( $network_settings['feed_limit'] ?? 5 ); "></label>
+			<label>Items per Feed<br><input type="number" name="feed_limit" min="1" max="20" value="<?php echo esc_attr( $network_settings['feed_limit'] ?? 5 ); ?>"></label>
 			
 			<h2>Performance (Shared)</h2>
 			<p><label><input type="checkbox" name="cache_enabled" value="1" <?php checked( $network_settings['cache_enabled'] ); ?>> Enable object caching</label></p>
@@ -255,14 +255,14 @@ function pca_network_admin_page() {
 				<td><?php echo $product_count; ?></td>
 				<td><?php echo esc_html( $last_feed ); ?></td>
 				<td><?php echo esc_html( $last_price ); ?></td>
-				<td><a href="<?php echo esc_url( network_admin_url( 'site-info.php?id=' . $site->blog_id ) ); " class="button button-small">Manage</a></td>
+				<td><a href="<?php echo esc_url( network_admin_url( 'site-info.php?id=' . $site->blog_id ) ); ?>" class="button button-small">Manage</a></td>
 			</tr>
 			<?php endforeach; ?>
 			</tbody>
 		</table>
 	</div>
 	<?php
-} );
+}
 
 /**
  * Override pca_settings() to use effective settings on multisite

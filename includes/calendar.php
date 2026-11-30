@@ -491,6 +491,7 @@ function pca_pb_templates() {
 				),
 				),
 			),
+		)),
 			'pricing_page' => array(
 			'name' => 'Pricing Page',
 			'description' => 'Clean pricing table with feature comparison',
@@ -532,6 +533,7 @@ function pca_pb_templates() {
 				),
 			),
 		),
+		)),
 		'blog_post' => array(
 			'name' => 'Blog Post',
 			'description' => 'Clean blog post layout with featured image, content, author bio, related posts',
@@ -550,6 +552,7 @@ function pca_pb_templates() {
 					),
 				),
 			),
+		),
 		),
 		'contact_page' => array(
 			'name' => 'Contact Page',
@@ -605,7 +608,7 @@ function pca_pb_templates() {
 				),
 			),
 		),
-	);
+	))));
 }
 
 /**
@@ -735,7 +738,7 @@ function pca_pb_render_block_content( $type, $attrs ) {
 		$size_map = array( 'sm' => 'padding:6px 12px;font-size:13px;', 'md' => 'padding:10px 20px;font-size:15px;', 'lg' => 'padding:14px 28px;font-size:16px;', 'xl' => 'padding:18px 36px;font-size:18px;' );
 		$style .= $size_map[ $size ] ?? $size_map['md'];
 		$style .= 'border-radius:' . (int) $radius . 'px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;text-decoration:none;cursor:pointer;transition:all 0.2s;';
-		if ( $full_width ) { $style .= 'width:100%;' }
+		if ( $full_width ) { $style .= 'width:100%;' ; }
 		
 		$icon_html = $icon ? '<span class="dashicons dashicons-' . esc_attr( $icon ) . '" aria-hidden="true"></span>' : '';
 		$content = $icon_pos === 'left' ? $icon_html . esc_html( $text ) : esc_html( $text ) . $icon_html;
@@ -812,7 +815,7 @@ function pca_pb_ai_generate( $block_type, $context = array(), $prompt = '' ) {
 		'testimonial' => 'Write a genuine customer testimonial for {product}. Name: {author}. Role: {role}. Focus on {benefit}. 2-3 sentences.',
 		'image' => 'Generate alt text for an image showing {topic}. Descriptive, SEO-friendly, under 125 chars.',
 		'testimonial_carousel' => 'Generate {count} diverse customer testimonials for {product}. Include name, role, company, quote, rating.',
-	)
+	);
 	
 	$template = $prompts[ $block_type ] ?? 'Generate content for {block_type} about {topic}.';
 	
@@ -922,9 +925,9 @@ function pca_page_builder_page() {
 							<td><span class="pca-status-indicator <?php echo $evt['status'] === 'completed' ? 'active' : ( $evt['status'] === 'failed' ? 'inactive' : 'pending' ); ?>" style="width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;background:<?php echo $evt['status'] === 'completed' ? '#28a745' : ( $evt['status'] === 'failed' ? '#dc3232' : '#ffb900' ); ?>"></span><?php echo ucfirst( $evt['status'] ); ?></td>
 							<td><?php echo $evt['run_count']; ?> / <?php echo $evt['max_runs'] ?: '∞'; ?></td>
 							<td>
-							<button type="button" class="button button-small pca-edit-evt" data-id="<?php echo $id; ">Edit</button>
-							<button type="button" class="button button-small pca-toggle-evt" data-id="<?php echo $id; "><?php echo $evt['enabled'] ? 'Disable' : 'Enable'; ?></button>
-							<button type="button" class="button button-small pca-delete-evt" data-id="<?php echo $id; ">Delete</button>
+							<button type="button" class="button button-small pca-edit-evt" data-id="<?php echo $id; ?>">Edit</button>
+							<button type="button" class="button button-small pca-toggle-evt" data-id="<?php echo $id; ?>"><?php echo $evt['enabled'] ? 'Disable' : 'Enable'; ?></button>
+							<button type="button" class="button button-small pca-delete-evt" data-id="<?php echo $id; ?>">Delete</button>
 							</td>
 						</tr>
 						<?php endforeach; ?>

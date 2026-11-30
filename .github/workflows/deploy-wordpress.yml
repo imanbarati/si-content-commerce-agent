@@ -8,6 +8,7 @@ on:
 jobs:
   deploy:
     name: Deploy Plugin to WordPress
+    if: github.repository == 'imanbarati/si-content-commerce-agent'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -20,8 +21,7 @@ jobs:
 
       - name: Build plugin zip
         run: |
-          cd si-content-commerce-agent
-          # Create clean plugin directory
+          # Checkout is already at the repository root.
           mkdir -p ../plugin-build
           rsync -av --exclude='node_modules' --exclude='.git' --exclude='*.log' \
             --exclude='.vscode' --exclude='tests' --exclude='worker' \
@@ -52,7 +52,7 @@ jobs:
           RESPONSE=$(curl -s -w "\n%{http_code}" -X POST \
             -u "${WP_USER}:${WP_APP_PASS}" \
             -F "file=@plugin.zip" \
-            "${WP_URL}/wp-json/wp/v2/plugins" \
+            "${WP_URL}/wp/index.php?rest_route=/wp/v2/plugins" \
             -H "Accept: application/json")
           
           HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
@@ -74,7 +74,7 @@ jobs:
                 -u "${WP_USER}:${WP_APP_PASS}" \
                 -H "Content-Type: application/json" \
                 -d "{"status":"active"}" \
-                "${WP_URL}/wp-json/wp/v2/plugins/${PLUGIN_SLUG}" \
+                "${WP_URL}/wp/index.php?rest_route=/wp/v2/plugins/${PLUGIN_SLUG}" \
                 -H "Accept: application/json")
               
               ACTIVATE_CODE=$(echo "$ACTIVATE_RESPONSE" | tail -n1)
@@ -92,19 +92,6 @@ jobs:
             exit 1
           fi
 
-      - name: Flush rewrite rules
-        env:
-          WP_URL: ${{ secrets.WP_URL }}
-          WP_USER: ${{ secrets.WP_USER }}
-          WP_APP_PASS: ${{ secrets.WP_APP_PASS }}
-        run: |
-          curl -s -X POST \
-            -u "${WP_USER}:${WP_APP_PASS}" \
-            -H "Content-Type: application/json" \
-            "${WP_URL}/wp-json/wp/v2/settings/permalink_structure" \
-            -d '{"permalink_structure": "/%postname%/"}' > /dev/null
-          echo "✅ Rewrite rules flushed"
-
       - name: Verify deployment
         env:
           WP_URL: ${{ secrets.WP_URL }}
@@ -113,12 +100,13 @@ jobs:
         run: |
           # Check if plugin is active
           RESPONSE=$(curl -s -u "${WP_USER}:${WP_APP_PASS}" \
-            "${WP_URL}/wp-json/wp/v2/plugins" | grep -o '"name":"[^"]*"' | head -20)
+            "${WP_URL}/wp/index.php?rest_route=/wp/v2/plugins" | grep -o '"name":"[^"]*"' | head -20)
           echo "Active plugins: $RESPONSE"
 
   test-deployment:
     name: Test Deployment
     needs: deploy
+    if: github.repository == 'imanbarati/si-content-commerce-agent'
     runs-on: ubuntu-latest
     steps:
       - name: Test plugin endpoints
@@ -129,16 +117,16 @@ jobs:
         run: |
           echo "Testing plugin health endpoint..."
           curl -s -u "${WP_USER}:${WP_APP_PASS}" \
-            "${WP_URL}/wp-json/posmana-agent/v1/health" | head -c 200
+            "${WP_URL}/wp/index.php?rest_route=/posmana-agent/v1/health" | head -c 200
           echo ""
           
           echo "Testing status endpoint..."
           curl -s -u "${WP_USER}:${WP_APP_PASS}" \
-            "${WP_URL}/wp-json/posmana-agent/v1/status" | head -c 200
+            "${WP_URL}/wp/index.php?rest_route=/posmana-agent/v1/status" | head -c 200
           echo ""
           
           echo "Testing Merchant Center feed..."
-          curl -s "${WP_URL}/wp-json/posmana-agent/v1/merchant/feed" | head -c 200
+          curl -s "${WP_URL}/wp/index.php?rest_route=/posmana-agent/v1/merchant/feed" | head -c 200
           echo ""
           
           echo "✅ All endpoints responding"

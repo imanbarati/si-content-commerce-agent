@@ -572,18 +572,18 @@ function pca_collab_settings_page() {
 			<h2>Conflict Resolution</h2>
 			<table class="form-table">
 			<tr><th><label for="conflict_resolution">Strategy</label></th><td><select name="conflict_resolution" id="conflict_resolution"><option value="last_write_wins" <?php selected( $settings['conflict_resolution'], 'last_write_wins' ); ?>>Last Write Wins</option><option value="operational_transform" <?php selected( $settings['conflict_resolution'], 'operational_transform' ); ?>>Operational Transform</option><option value="crdt" <?php selected( $settings['conflict_resolution'], 'crdt' ); ?>>CRDT (Conflict-free Replicated Data Type)</option></select></td></tr>
-			<tr><th><label for="cursor_timeout">Cursor Timeout (ms)</label></th><td><input type="number" name="cursor_timeout" id="cursor_timeout" value="<?php echo absint( $settings['cursor_timeout'] ); " min="100"></td></tr>
-			<tr><th><label for="typing_timeout">Typing Indicator Timeout (ms)</label></th><td><input type="number" name="typing_timeout" id="typing_timeout" value="<?php echo absint( $settings['typing_timeout'] ); " min="500"></td></tr>
-			<tr><th><label for="presence_timeout">Presence Timeout (ms)</label></th><td><input type="number" name="presence_timeout" id="presence_timeout" value="<?php echo absint( $settings['presence_timeout'] ); " min="1000"></td></tr>
+			<tr><th><label for="cursor_timeout">Cursor Timeout (ms)</label></th><td><input type="number" name="cursor_timeout" id="cursor_timeout" value="<?php echo absint( $settings['cursor_timeout'] ); ?>" min="100"></td></tr>
+			<tr><th><label for="typing_timeout">Typing Indicator Timeout (ms)</label></th><td><input type="number" name="typing_timeout" id="typing_timeout" value="<?php echo absint( $settings['typing_timeout'] ); ?>" min="500"></td></tr>
+			<tr><th><label for="presence_timeout">Presence Timeout (ms)</label></th><td><input type="number" name="presence_timeout" id="presence_timeout" value="<?php echo absint( $settings['presence_timeout'] ); ?>" min="1000"></td></tr>
 			<tr><th scope="row"><label for="offline_sync">Enable Offline Sync</label></th><td><input type="checkbox" name="offline_sync" id="offline_sync" value="1" <?php checked( $settings['offline_sync'] ); ?>></td></tr>
-			<tr><th><label for="max_document_size">Max Document Size (bytes)</label></th><td><input type="number" name="max_document_size" value="<?php echo absint( $settings['max_document_size'] ); " min="1024"></td></tr>
-			<tr><th><label for="auto_save_interval">Auto-save Interval (ms)</label></th><td><input type="number" name="auto_save_interval" value="<?php echo absint( $settings['auto_save_interval'] ); " min="1000"></td></tr>
-			<tr><th><label for="version_history_limit">Version History Limit</label></th><td><input type="number" name="version_history_limit" value="<?php echo absint( $settings['version_history_limit'] ); " min="10"></td></tr>
+			<tr><th><label for="max_document_size">Max Document Size (bytes)</label></th><td><input type="number" name="max_document_size" value="<?php echo absint( $settings['max_document_size'] ); ?>" min="1024"></td></tr>
+			<tr><th><label for="auto_save_interval">Auto-save Interval (ms)</label></th><td><input type="number" name="auto_save_interval" value="<?php echo absint( $settings['auto_save_interval'] ); ?>" min="1000"></td></tr>
+			<tr><th><label for="version_history_limit">Version History Limit</label></th><td><input type="number" name="version_history_limit" value="<?php echo absint( $settings['version_history_limit'] ); ?>" min="10"></td></tr>
 			</table>
 		
 			<h2>WebRTC Signaling</h2>
 			<table class="form-table">
-			<tr><th><label for="signaling_server">Signaling Server URL</label></th><td><input type="url" name="signaling_server" class="regular-text" value="<?php echo esc_attr( $settings['signaling_server'] ); " placeholder="wss://your-signaling-server.com"></td></tr>
+			<tr><th><label for="signaling_server">Signaling Server URL</label></th><td><input type="url" name="signaling_server" class="regular-text" value="<?php echo esc_attr( $settings['signaling_server'] ); ?>" placeholder="wss://your-signaling-server.com"></td></tr>
 			<tr><th><label for="stun_servers">STUN Servers (one per line)</label></th><td><textarea name="stun_servers" rows="3" class="large-text code"><?php echo esc_textarea( implode( "\n", $settings['stun_servers'] ) ); ?></textarea></td></tr>
 			<tr><th><label for="turn_servers">TURN Servers (JSON array)</label></th><td><textarea name="turn_servers" rows="3" class="large-text code"><?php echo esc_textarea( wp_json_encode( $settings['turn_servers'] ?? array() ) ); ?></textarea></td></tr>
 			</table>

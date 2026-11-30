@@ -879,8 +879,8 @@ function pca_workflows_page() {
 				<h3><?php echo ucfirst( $category ); ?></h3>
 				<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
 					<?php foreach ( $types as $key => $type ) : ?>
-					<div class="pca-wf-node-type" data-type="<?php echo $key; " style="background:<?php echo $type['color']; ?>;color:white;padding:8px 12px;border-radius:4px;font-size:12px;cursor:grab;display:flex;align-items:center;gap:6px;">
-						<span class="dashicons dashicons-<?php echo $type['icon']; "></span>
+					<div class="pca-wf-node-type" data-type="<?php echo $key; ?>" style="background:<?php echo $type['color']; ?>;color:white;padding:8px 12px;border-radius:4px;font-size:12px;cursor:grab;display:flex;align-items:center;gap:6px;">
+						<span class="dashicons dashicons-<?php echo $type['icon']; ?>"></span>
 						<?php echo esc_html( $type['label'] ); ?>
 					</div>
 					<?php endforeach; ?>
@@ -965,7 +965,7 @@ function pca_wf_executions_page() {
 				<td><?php echo esc_html( $exec['started_at'] ); ?></td>
 				<td><?php echo isset( $exec['duration_ms'] ) ? $exec['duration_ms'] . 'ms' : '—'; ?></td>
 				<td><?php echo count( $exec['steps'] ?? array() ); ?></td>
-				<td><a href="?page=pca-wf-execution&id=<?php echo $id; " class="button button-small">View</a></td>
+				<td><a href="?page=pca-wf-execution&id=<?php echo $id; ?>" class="button button-small">View</a></td>
 			</tr>
 			<?php endforeach; ?>
 			</tbody></table>

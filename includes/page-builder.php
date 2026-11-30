@@ -492,6 +492,7 @@ function pca_pb_templates() {
 				),
 			),
 			),
+		),
 			'pricing_page' => array(
 			'name' => 'Pricing Page',
 			'description' => 'Clean pricing table with feature comparison',
@@ -534,6 +535,7 @@ function pca_pb_templates() {
 				),
 			),
 		),
+		),
 		'blog_post' => array(
 			'name' => 'Blog Post',
 			'description' => 'Clean blog post layout with featured image, content, author bio, related posts',
@@ -552,6 +554,7 @@ function pca_pb_templates() {
 					),
 				),
 			),
+		),
 		),
 		'contact_page' => array(
 			'name' => 'Contact Page',
@@ -607,7 +610,7 @@ function pca_pb_templates() {
 				),
 			),
 		),
-	);
+	))));
 }
 
 /**
@@ -737,7 +740,7 @@ function pca_pb_render_block_content( $type, $attrs ) {
 		$size_map = array( 'sm' => 'padding:6px 12px;font-size:13px;', 'md' => 'padding:10px 20px;font-size:15px;', 'lg' => 'padding:14px 28px;font-size:16px;', 'xl' => 'padding:18px 36px;font-size:18px;' );
 		$style .= $size_map[ $size ] ?? $size_map['md'];
 		$style .= 'border-radius:' . (int) $radius . 'px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;text-decoration:none;cursor:pointer;transition:all 0.2s;';
-		if ( $full_width ) { $style .= 'width:100%;' }
+		if ( $full_width ) { $style .= 'width:100%;' ; }
 		
 		$icon_html = $icon ? '<span class="dashicons dashicons-' . esc_attr( $icon ) . '" aria-hidden="true"></span>' : '';
 		$content = $icon_pos === 'left' ? $icon_html . esc_html( $text ) : esc_html( $text ) . $icon_html;
@@ -814,7 +817,7 @@ function pca_pb_ai_generate( $block_type, $context = array(), $prompt = '' ) {
 		'testimonial' => 'Write a genuine customer testimonial for {product}. Name: {author}. Role: {role}. Focus on {benefit}. 2-3 sentences.',
 		'image' => 'Generate alt text for an image showing {topic}. Descriptive, SEO-friendly, under 125 chars.',
 		'testimonial_carousel' => 'Generate {count} diverse customer testimonials for {product}. Include name, role, company, quote, rating.',
-	)
+	);
 	
 	$template = $prompts[ $block_type ] ?? 'Generate content for {block_type} about {topic}.';
 	
@@ -876,8 +879,8 @@ function pca_page_builder_page() {
 						<h4 style="font-size:11px;text-transform:uppercase;color:#646970;margin:0 0 8px;padding:0 8px;"><?php echo ucfirst( $category ); ?></h4>
 						<div style="display:flex;flex-wrap:wrap;gap:8px;">
 							<?php foreach ( $types as $key => $type ) : ?>
-							<div class="pca-pb-block-type" data-type="<?php echo $key; " style="background:<?php echo $type['icon_color']; ?>;color:white;padding:10px 12px;border-radius:6px;font-size:12px;font-weight:500;cursor:grab;display:flex;align-items:center;gap:6px;min-width:120px;" draggable="true">
-								<span class="dashicons dashicons-<?php echo $type['icon']; " style="font-size:16px;width:16px;height:16px;"></span>
+							<div class="pca-pb-block-type" data-type="<?php echo $key; ?>" style="background:<?php echo $type['icon_color']; ?>;color:white;padding:10px 12px;border-radius:6px;font-size:12px;font-weight:500;cursor:grab;display:flex;align-items:center;gap:6px;min-width:120px;" draggable="true">
+								<span class="dashicons dashicons-<?php echo $type['icon']; ?>" style="font-size:16px;width:16px;height:16px;"></span>
 								<?php echo esc_html( $type['label'] ); ?>
 							</div>
 							<?php endforeach; ?>
@@ -916,7 +919,7 @@ function pca_page_builder_page() {
 				<select id="pca-pb-template-select" style="margin-left:16px;padding:4px 8px;border:1px solid #ddd;border-radius:4px;">
 					<option value="">Start from Blank</option>
 					<?php foreach ( pca_pb_templates() as $key => $template ) : ?>
-					<option value="<?php echo $key; "><?php echo esc_html( $template['name'] ); ?></option>
+					<option value="<?php echo $key; ?>"><?php echo esc_html( $template['name'] ); ?></option>
 					<?php endforeach; ?>
 				</select>
 			</div>

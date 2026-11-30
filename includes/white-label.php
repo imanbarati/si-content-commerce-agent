@@ -162,43 +162,43 @@ function pca_branding_page() {
 		
 			<h2>Plugin Identity</h2>
 			<table class="form-table">
-				<tr><th><label for="plugin_name">Plugin Name</label></th><td><input type="text" name="plugin_name" id="plugin_name" class="regular-text" value="<?php echo esc_attr( $config['plugin_name'] ); " required></td></tr>
-				<tr><th><label for="plugin_slug">Plugin Slug (folder name)</label></th><td><input type="text" name="plugin_slug" id="plugin_slug" class="regular-text" value="<?php echo esc_attr( $config['plugin_slug'] ); " required><p class="description">Folder name in wp-content/plugins/. Changing requires reinstall.</p></td></tr>
-				<tr><th><label for="text_domain">Text Domain</label></th><td><input type="text" name="text_domain" id="text_domain" class="regular-text" value="<?php echo esc_attr( $config['text_domain'] ); " required><p class="description">For translations. Changing requires plugin reactivation.</p></td></tr>
-				<tr><th><label for="menu_title">Admin Menu Title</label></th><td><input type="text" name="menu_title" id="menu_title" class="regular-text" value="<?php echo esc_attr( $config['menu_title'] ); "></td></tr>
-				<tr><th><label for="menu_slug">Menu Slug</label></th><td><input type="text" name="menu_slug" id="menu_slug" class="regular-text" value="<?php echo esc_attr( $config['menu_slug'] ); "><p class="description">URL slug for admin page. Changing requires plugin reactivation.</p></td></tr>
+				<tr><th><label for="plugin_name">Plugin Name</label></th><td><input type="text" name="plugin_name" id="plugin_name" class="regular-text" value="<?php echo esc_attr( $config['plugin_name'] ); ?>" required></td></tr>
+				<tr><th><label for="plugin_slug">Plugin Slug (folder name)</label></th><td><input type="text" name="plugin_slug" id="plugin_slug" class="regular-text" value="<?php echo esc_attr( $config['plugin_slug'] ); ?>" required><p class="description">Folder name in wp-content/plugins/. Changing requires reinstall.</p></td></tr>
+				<tr><th><label for="text_domain">Text Domain</label></th><td><input type="text" name="text_domain" id="text_domain" class="regular-text" value="<?php echo esc_attr( $config['text_domain'] ); ?>" required><p class="description">For translations. Changing requires plugin reactivation.</p></td></tr>
+				<tr><th><label for="menu_title">Admin Menu Title</label></th><td><input type="text" name="menu_title" id="menu_title" class="regular-text" value="<?php echo esc_attr( $config['menu_title'] ); ?>"></td></tr>
+				<tr><th><label for="menu_slug">Menu Slug</label></th><td><input type="text" name="menu_slug" id="menu_slug" class="regular-text" value="<?php echo esc_attr( $config['menu_slug'] ); ?>"><p class="description">URL slug for admin page. Changing requires plugin reactivation.</p></td></tr>
 			</table>
 		
 			<h2>Visual Branding</h2>
 			<table class="form-table">
-				<tr><th><label for="logo_url">Logo (Light)</label></th><td><input type="url" name="logo_url" id="logo_url" class="regular-text" value="<?php echo esc_attr( $config['logo_url'] ); "><p class="description">Shown in admin header. SVG/PNG, max 32px height.</p></td></tr>
-				<tr><th><label for="logo_dark_url">Logo (Dark Mode)</label></th><td><input type="url" name="logo_dark_url" id="logo_dark_url" class="regular-text" value="<?php echo esc_attr( $config['logo_dark_url'] ); "></td></tr>
-				<tr><th><label for="favicon_url">Favicon</label></th><td><input type="url" name="favicon_url" id="favicon_url" class="regular-text" value="<?php echo esc_attr( $config['favicon_url'] ); "><p class="description">16x16, 32x32, or SVG.</p></td></tr>
-				<tr><th><label for="primary_color">Primary Color</label></th><td><input type="color" name="primary_color" id="primary_color" value="<?php echo esc_attr( $config['primary_color'] ); " style="width:80px;height:40px;"></td></tr>
-				<tr><th><label for="secondary_color">Secondary Color</label></th><td><input type="color" name="secondary_color" id="secondary_color" value="<?php echo esc_attr( $config['secondary_color'] ); " style="width:80px;height:40px;"></td></tr>
-				<tr><th><label for="accent_color">Accent Color</label></th><td><input type="color" name="accent_color" id="accent_color" value="<?php echo esc_attr( $config['accent_color'] ); " style="width:80px;height:40px;"></td></tr>
+				<tr><th><label for="logo_url">Logo (Light)</label></th><td><input type="url" name="logo_url" id="logo_url" class="regular-text" value="<?php echo esc_attr( $config['logo_url'] ); ?>"><p class="description">Shown in admin header. SVG/PNG, max 32px height.</p></td></tr>
+				<tr><th><label for="logo_dark_url">Logo (Dark Mode)</label></th><td><input type="url" name="logo_dark_url" id="logo_dark_url" class="regular-text" value="<?php echo esc_attr( $config['logo_dark_url'] ); ?>"></td></tr>
+				<tr><th><label for="favicon_url">Favicon</label></th><td><input type="url" name="favicon_url" id="favicon_url" class="regular-text" value="<?php echo esc_attr( $config['favicon_url'] ); ?>"><p class="description">16x16, 32x32, or SVG.</p></td></tr>
+				<tr><th><label for="primary_color">Primary Color</label></th><td><input type="color" name="primary_color" id="primary_color" value="<?php echo esc_attr( $config['primary_color'] ); ?>" style="width:80px;height:40px;"></td></tr>
+				<tr><th><label for="secondary_color">Secondary Color</label></th><td><input type="color" name="secondary_color" id="secondary_color" value="<?php echo esc_attr( $config['secondary_color'] ); ?>" style="width:80px;height:40px;"></td></tr>
+				<tr><th><label for="accent_color">Accent Color</label></th><td><input type="color" name="accent_color" id="accent_color" value="<?php echo esc_attr( $config['accent_color'] ); ?>" style="width:80px;height:40px;"></td></tr>
 			</table>
 		
 			<h2>Company Info</h2>
 			<table class="form-table">
-				<tr><th><label for="company_name">Company Name</label></th><td><input type="text" name="company_name" id="company_name" class="regular-text" value="<?php echo esc_attr( $config['company_name'] ); "></td></tr>
-				<tr><th><label for="company_url">Company Website</label></th><td><input type="url" name="company_url" id="company_url" class="regular-text" value="<?php echo esc_attr( $config['company_url'] ); "></td></tr>
-				<tr><th><label for="support_email">Support Email</label></th><td><input type="email" name="support_email" id="support_email" class="regular-text" value="<?php echo esc_attr( $config['support_email'] ); "></td></tr>
-				<tr><th><label for="support_url">Support URL</label></th><td><input type="url" name="support_url" id="support_url" class="regular-text" value="<?php echo esc_attr( $config['support_url'] ); "></td></tr>
-				<tr><th><label for="documentation_url">Documentation URL</label></th><td><input type="url" name="documentation_url" id="documentation_url" class="regular-text" value="<?php echo esc_attr( $config['documentation_url'] ); "></td></tr>
+				<tr><th><label for="company_name">Company Name</label></th><td><input type="text" name="company_name" id="company_name" class="regular-text" value="<?php echo esc_attr( $config['company_name'] ); ?>"></td></tr>
+				<tr><th><label for="company_url">Company Website</label></th><td><input type="url" name="company_url" id="company_url" class="regular-text" value="<?php echo esc_attr( $config['company_url'] ); ?>"></td></tr>
+				<tr><th><label for="support_email">Support Email</label></th><td><input type="email" name="support_email" id="support_email" class="regular-text" value="<?php echo esc_attr( $config['support_email'] ); ?>"></td></tr>
+				<tr><th><label for="support_url">Support URL</label></th><td><input type="url" name="support_url" id="support_url" class="regular-text" value="<?php echo esc_attr( $config['support_url'] ); ?>"></td></tr>
+				<tr><th><label for="documentation_url">Documentation URL</label></th><td><input type="url" name="documentation_url" id="documentation_url" class="regular-text" value="<?php echo esc_attr( $config['documentation_url'] ); ?>"></td></tr>
 			</table>
 		
 			<h2>Admin Strings</h2>
 			<table class="form-table">
-				<tr><th><label for="admin_title">Admin Page Title</label></th><td><input type="text" name="admin_title" id="admin_title" class="regular-text" value="<?php echo esc_attr( $config['admin_title'] ); "></td></tr>
+				<tr><th><label for="admin_title">Admin Page Title</label></th><td><input type="text" name="admin_title" id="admin_title" class="regular-text" value="<?php echo esc_attr( $config['admin_title'] ); ?>"></td></tr>
 				<tr><th><label for="admin_lede">Admin Page Subtitle</label></th><td><textarea name="admin_lede" id="admin_lede" rows="3" class="large-text"><?php echo esc_textarea( $config['admin_lede'] ); ?></textarea></td></tr>
-				<tr><th><label for="dashboard_title">Dashboard Widget Title</label></th><td><input type="text" name="dashboard_title" id="dashboard_title" class="regular-text" value="<?php echo esc_attr( $config['dashboard_title'] ); "></td></tr>
+				<tr><th><label for="dashboard_title">Dashboard Widget Title</label></th><td><input type="text" name="dashboard_title" id="dashboard_title" class="regular-text" value="<?php echo esc_attr( $config['dashboard_title'] ); ?>"></td></tr>
 			</table>
 		
 			<h2>Email Branding</h2>
 			<table class="form-table">
-				<tr><th><label for="email_from_name">From Name</label></th><td><input type="text" name="email_from_name" id="email_from_name" class="regular-text" value="<?php echo esc_attr( $config['email_from_name'] ); "></td></tr>
-				<tr><th><label for="email_from_email">From Email</label></th><td><input type="email" name="email_from_email" id="email_from_email" class="regular-text" value="<?php echo esc_attr( $config['email_from_email'] ); "></td></tr>
+				<tr><th><label for="email_from_name">From Name</label></th><td><input type="text" name="email_from_name" id="email_from_name" class="regular-text" value="<?php echo esc_attr( $config['email_from_name'] ); ?>"></td></tr>
+				<tr><th><label for="email_from_email">From Email</label></th><td><input type="email" name="email_from_email" id="email_from_email" class="regular-text" value="<?php echo esc_attr( $config['email_from_email'] ); ?>"></td></tr>
 			</table>
 		
 			<h2>Options</h2>
@@ -246,8 +246,8 @@ return array(
 			<?php wp_nonce_field( 'pca_ext_manifest' ); ?>
 			<input type="hidden" name="pca_ext_manifest" value="1">
 			<table class="form-table">
-				<tr><th><label for="ext_name">Extension Name</label></th><td><input type="text" name="ext_name" id="ext_name" class="regular-text" value="<?php echo esc_attr( $config['plugin_name'] ); " maxlength="75"></td></tr>
-				<tr><th><label for="ext_short_name">Short Name (12 chars max)</label></th><td><input type="text" name="ext_short_name" id="ext_short_name" class="regular-text" value="<?php echo esc_attr( substr( $config['plugin_name'], 0, 12 ) ); " maxlength="12"></td></tr>
+				<tr><th><label for="ext_name">Extension Name</label></th><td><input type="text" name="ext_name" id="ext_name" class="regular-text" value="<?php echo esc_attr( $config['plugin_name'] ); ?>" maxlength="75"></td></tr>
+				<tr><th><label for="ext_short_name">Short Name (12 chars max)</label></th><td><input type="text" name="ext_short_name" id="ext_short_name" class="regular-text" value="<?php echo esc_attr( substr( $config['plugin_name'], 0, 12 ) ); ?>" maxlength="12"></td></tr>
 				<tr><th><label for="ext_description">Description</label></th><td><textarea name="ext_description" id="ext_description" rows="3" class="large-text"><?php echo esc_textarea( 'Content, pricing & commerce agent for ' . $config['company_name'] ); ?></textarea></td></tr>
 			</table>
 			<button type="submit" class="button button-primary">Generate manifest.json</button>

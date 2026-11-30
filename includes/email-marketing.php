@@ -72,8 +72,8 @@ function pca_email_get_settings() {
 		'price_drop'      => false,
 		'new_product'     => false,
 		'welcome_email'   => false,
-	);
-} );
+	));
+	}
 
 function pca_email_save_settings( $settings ) {
 	return update_option( 'pca_email_settings', $settings );
@@ -515,18 +515,18 @@ function pca_email_page() {
 			<h2>Provider</h2>
 			<p><label>Provider<br><select name="provider" id="pca-email-provider">
 				<?php foreach ( $providers as $key => $p ) : ?>
-				<option value="<?php echo $key; " <?php selected( $settings['provider'], $key ); ?>><?php echo esc_html( $p['name'] ); ?></option>
+				<option value="<?php echo $key; ?>" <?php selected( $settings['provider'], $key ); ?>><?php echo esc_html( $p['name'] ); ?></option>
 				<?php endforeach; ?>
 			</select></label></p>
 		
 			<h2>Credentials</h2>
-			<p><label>API Key<br><input type="password" name="api_key" class="regular-text" value="<?php echo esc_attr( $settings['api_key'] ); " autocomplete="off" placeholder="Enter your API key"></label></p>
+			<p><label>API Key<br><input type="password" name="api_key" class="regular-text" value="<?php echo esc_attr( $settings['api_key'] ); ?>" autocomplete="off" placeholder="Enter your API key"></label></p>
 			<div id="pca-mailchimp-fields" style="display:none;">
-				<p><label>Server Prefix (e.g., us1, us2)<br><input type="text" name="server_prefix" class="regular-text" value="<?php echo esc_attr( $settings['server_prefix'] ); " placeholder="us1"></label></p>
+				<p><label>Server Prefix (e.g., us1, us2)<br><input type="text" name="server_prefix" class="regular-text" value="<?php echo esc_attr( $settings['server_prefix'] ); ?>" placeholder="us1"></label></p>
 			</div>
-			<p><label>List ID / Audience ID<br><input type="text" name="list_id" class="regular-text" value="<?php echo esc_attr( $settings['list_id'] ); " placeholder="Your list/audience ID"></label></p>
-			<p><label>From Email<br><input type="email" name="from_email" class="regular-text" value="<?php echo esc_attr( $settings['from_email'] ); "></label></p>
-			<p><label>From Name<br><input type="text" name="from_name" class="regular-text" value="<?php echo esc_attr( $settings['from_name'] ); "></label></p>
+			<p><label>List ID / Audience ID<br><input type="text" name="list_id" class="regular-text" value="<?php echo esc_attr( $settings['list_id'] ); ?>" placeholder="Your list/audience ID"></label></p>
+			<p><label>From Email<br><input type="email" name="from_email" class="regular-text" value="<?php echo esc_attr( $settings['from_email'] ); ?>"></label></p>
+			<p><label>From Name<br><input type="text" name="from_name" class="regular-text" value="<?php echo esc_attr( $settings['from_name'] ); ?>"></label></p>
 		
 			<h2>Automations</h2>
 			<table class="form-table">

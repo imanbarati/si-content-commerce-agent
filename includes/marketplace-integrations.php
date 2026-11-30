@@ -575,25 +575,25 @@ function pca_marketplace_page() {
 				<h3 style="margin-top:0"><?php echo esc_html( $p['name'] ); ?></h3>
 				<table class="form-table">
 					<tr><th scope="row"><label><input type="checkbox" name="<?php echo $key; ?>_enabled" value="1" <?php checked( ! empty( $settings['platforms'][ $key ]['enabled'] ) ); ?>> Enable <?php echo esc_html( $p['name'] ); ?></label></th><td></td></tr>
-					<tr><th><label>Client ID</label></th><td><input type="text" name="<?php echo $key; ?>_client_id" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['client_id'] ?? '' ); "></td></tr>
-					<tr><th><label>Client Secret</label></th><td><input type="password" name="<?php echo $key; ?>_client_secret" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['client_secret'] ?? '' ); " autocomplete="off"></td></tr>
-					<tr><th><label>Access Token</label></th><td><input type="password" name="<?php echo $key; ?>_access_token" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['access_token'] ?? '' ); " autocomplete="off"></td></tr>
-					<tr><th><label>Refresh Token</label></th><td><input type="password" name="<?php echo $key; ?>_refresh_token" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['refresh_token'] ?? '' ); " autocomplete="off"></td></tr>
+					<tr><th><label>Client ID</label></th><td><input type="text" name="<?php echo $key; ?>_client_id" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['client_id'] ?? '' ); ?>"></td></tr>
+					<tr><th><label>Client Secret</label></th><td><input type="password" name="<?php echo $key; ?>_client_secret" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['client_secret'] ?? '' ); ?>" autocomplete="off"></td></tr>
+					<tr><th><label>Access Token</label></th><td><input type="password" name="<?php echo $key; ?>_access_token" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['access_token'] ?? '' ); ?>" autocomplete="off"></td></tr>
+					<tr><th><label>Refresh Token</label></th><td><input type="password" name="<?php echo $key; ?>_refresh_token" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['refresh_token'] ?? '' ); ?>" autocomplete="off"></td></tr>
 					<?php if ( $key === 'amazon' ) : ?>
-					<tr><th><label>Region</label></th><td><input type="text" name="<?php echo $key; ?>_region" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['region'] ?? 'na' ); " placeholder="na, eu, fe"></td></tr>
-					<tr><th><label>Marketplace ID</label></th><td><input type="text" name="<?php echo $key; ?>_marketplace_id" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['marketplace_id'] ?? 'ATVPDKIKX0DER' ); "></td></tr>
-					<tr><th><label>IAM Role ARN</label></th><td><input type="text" name="<?php echo $key; ?>_role_arn" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['role_arn'] ?? '' ); " placeholder="arn:aws:iam::123456789:role/SP-API-Role"></td></tr>
+					<tr><th><label>Region</label></th><td><input type="text" name="<?php echo $key; ?>_region" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['region'] ?? 'na' ); ?>" placeholder="na, eu, fe"></td></tr>
+					<tr><th><label>Marketplace ID</label></th><td><input type="text" name="<?php echo $key; ?>_marketplace_id" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['marketplace_id'] ?? 'ATVPDKIKX0DER' ); ?>"></td></tr>
+					<tr><th><label>IAM Role ARN</label></th><td><input type="text" name="<?php echo $key; ?>_role_arn" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['role_arn'] ?? '' ); ?>" placeholder="arn:aws:iam::123456789:role/SP-API-Role"></td></tr>
 					<?php endif; ?>
 					<?php if ( $key === 'ebay' ) : ?>
-					<tr><th><label>RU Name</label></th><td><input type="text" name="<?php echo $key; ?>_ru_name" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['ru_name'] ?? '' ); "></td></tr>
+					<tr><th><label>RU Name</label></th><td><input type="text" name="<?php echo $key; ?>_ru_name" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['ru_name'] ?? '' ); ?>"></td></tr>
 					<?php endif; ?>
 					<?php if ( $key === 'etsy' ) : ?>
-					<tr><th><label>Shop ID</label></th><td><input type="text" name="<?php echo $key; ?>_shop_id" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['shop_id'] ?? '' ); "></td></tr>
+					<tr><th><label>Shop ID</label></th><td><input type="text" name="<?php echo $key; ?>_shop_id" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['shop_id'] ?? '' ); ?>"></td></tr>
 					<?php endif; ?>
 					<?php if ( $key === 'walmart' ) : ?>
-					<tr><th><label>Channel Type</label></th><td><input type="text" name="<?php echo $key; ?>_channel_type" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['channel_type'] ?? 'marketplace' ); "></td></tr>
+					<tr><th><label>Channel Type</label></th><td><input type="text" name="<?php echo $key; ?>_channel_type" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['channel_type'] ?? 'marketplace' ); ?>"></td></tr>
 					<?php endif; ?>
-					<tr><td colspan="2"><button type="submit" name="pca_mkt_test" class="button" value="<?php echo $key; ">Test <?php echo esc_html( $p['name'] ); ?> Connection</button></td></tr>
+					<tr><td colspan="2"><button type="submit" name="pca_mkt_test" class="button" value="<?php echo $key; ?>">Test <?php echo esc_html( $p['name'] ); ?> Connection</button></td></tr>
 				</table>
 			</div>
 			<?php endforeach; ?>
@@ -601,7 +601,7 @@ function pca_marketplace_page() {
 			<h2>Sync Settings</h2>
 			<table class="form-table">
 				<tr><th scope="row"><label for="auto_sync">Auto-sync inventory</label></th><td><input type="checkbox" name="auto_sync" id="auto_sync" value="1" <?php checked( $settings['auto_sync'] ); ?>></td></tr>
-				<tr><th><label for="sync_interval">Sync Interval (seconds)</label></th><td><input type="number" name="sync_interval" id="sync_interval" value="<?php echo absint( $settings['sync_interval'] ); " min="300"></td></tr>
+				<tr><th><label for="sync_interval">Sync Interval (seconds)</label></th><td><input type="number" name="sync_interval" id="sync_interval" value="<?php echo absint( $settings['sync_interval'] ); ?>" min="300"></td></tr>
 				<tr><th><label for="default_fulfillment">Default Fulfillment</label></th><td><select name="default_fulfillment" id="default_fulfillment"><option value="seller" <?php selected( $settings['default_fulfillment'], 'seller' ); ?>>Seller Fulfilled</option><option value="fba" <?php selected( $settings['default_fulfillment'], 'fba' ); ?>>FBA (Amazon)</option><option value="wfs" <?php selected( $settings['default_fulfillment'], 'wfs' ); ?>>WFS (Walmart)</option><option value="fbm" <?php selected( $settings['default_fulfillment'], 'fbm' ); ?>>FBM (eBay)</option></select></td></tr>
 			</table>
 		

@@ -94,7 +94,7 @@ class PCA_Search_Meilisearch {
 					}
 					return $index->addDocuments( $body );
 				case 'put':
-					return $ index->updateDocuments( $body );
+					return $index->updateDocuments( $body );
 				case 'delete':
 					if ( strpos( $endpoint, '/documents/' ) !== false ) {
 						$doc_id = basename( $endpoint );
@@ -667,15 +667,15 @@ function pca_search_page() {
 		
 			<h2>Meilisearch Connection</h2>
 			<table class="form-table">
-				<tr><th><label for="host">Host</label></th><td><input type="url" name="host" id="host" class="regular-text" value="<?php echo esc_attr( $settings['host'] ); " placeholder="http://localhost:7700"></td></tr>
-				<tr><th><label for="api_key">API Key (optional)</label></th><td><input type="password" name="api_key" class="regular-text" value="<?php echo esc_attr( $settings['api_key'] ); " autocomplete="off" placeholder="Enter if Meilisearch is secured"></td></tr>
-				<tr><th><label for="index_name">Index Name</label></th><td><input type="text" name="index_name" id="index_name" class="regular-text" value="<?php echo esc_attr( $settings['index_name'] ); " placeholder="products"></td></tr>
+				<tr><th><label for="host">Host</label></th><td><input type="url" name="host" id="host" class="regular-text" value="<?php echo esc_attr( $settings['host'] ); ?>" placeholder="http://localhost:7700"></td></tr>
+				<tr><th><label for="api_key">API Key (optional)</label></th><td><input type="password" name="api_key" class="regular-text" value="<?php echo esc_attr( $settings['api_key'] ); ?>" autocomplete="off" placeholder="Enter if Meilisearch is secured"></td></tr>
+				<tr><th><label for="index_name">Index Name</label></th><td><input type="text" name="index_name" id="index_name" class="regular-text" value="<?php echo esc_attr( $settings['index_name'] ); ?>" placeholder="products"></td></tr>
 			</table>
 		
 			<h2>Indexing</h2>
 			<table class="form-table">
 				<tr><th scope="row"><label for="auto_index">Auto-index on product save</label></th><td><input type="checkbox" name="auto_index" id="auto_index" value="1" <?php checked( $settings['auto_index'] ); ?>></td></tr>
-				<tr><th><label for="batch_size">Batch Size</label></th><td><input type="number" name="batch_size" id="batch_size" value="<?php echo absint( $settings['batch_size'] ); " min="10" max="1000"></td></tr>
+				<tr><th><label for="batch_size">Batch Size</label></th><td><input type="number" name="batch_size" id="batch_size" value="<?php echo absint( $settings['batch_size'] ); ?>" min="10" max="1000"></td></tr>
 			</table>
 		
 			<h2>Searchable Attributes (priority order)</h2>
@@ -725,14 +725,14 @@ custom.desc(rating)"><?php echo esc_textarea( implode( "\n", $settings['ranking_
 			<h2>Typo Tolerance</h2>
 			<table class="form-table">
 			<tr><th scope="row"><label for="typo_enabled">Enable Typo Tolerance</label></th><td><input type="checkbox" name="typo_enabled" id="typo_enabled" value="1" <?php checked( $settings['typo_tolerance']['enabled'] ?? true ); ?>></td></tr>
-			<tr><th><label for="typo_min_size">Min Word Size for Typos</label></th><td><input type="number" name="typo_min_size" id="typo_min_size" value="<?php echo absint( $settings['typo_tolerance']['min_word_size_for_typos'] ?? 5 ); " min="1"></td></tr>
-			<tr><th><label for="typo_one">One Typo (word length)</label></th><td><input type="number" name="typo_one" id="typo_one" value="<?php echo absint( $settings['typo_tolerance']['one_typo'] ?? 8 ); " min="1"></td></tr>
-			<tr><th><label for="typo_two">Two Typos (word length)</label></th><td><input type="number" name="typo_two" id="typo_two" value="<?php echo absint( $settings['typo_tolerance']['two_typos'] ?? 10 ); " min="1"></td></tr>
+			<tr><th><label for="typo_min_size">Min Word Size for Typos</label></th><td><input type="number" name="typo_min_size" id="typo_min_size" value="<?php echo absint( $settings['typo_tolerance']['min_word_size_for_typos'] ?? 5 ); ?>" min="1"></td></tr>
+			<tr><th><label for="typo_one">One Typo (word length)</label></th><td><input type="number" name="typo_one" id="typo_one" value="<?php echo absint( $settings['typo_tolerance']['one_typo'] ?? 8 ); ?>" min="1"></td></tr>
+			<tr><th><label for="typo_two">Two Typos (word length)</label></th><td><input type="number" name="typo_two" id="typo_two" value="<?php echo absint( $settings['typo_tolerance']['two_typos'] ?? 10 ); ?>" min="1"></td></tr>
 			</table>
 		
 			<h2>Pagination</h2>
 			<table class="form-table">
-			<tr><th><label for="max_hits">Max Total Hits</label></th><td><input type="number" name="max_hits" id="max_hits" value="<?php echo absint( $settings['pagination']['max_total_hits'] ?? 1000 ); " min="100"></td></tr>
+			<tr><th><label for="max_hits">Max Total Hits</label></th><td><input type="number" name="max_hits" id="max_hits" value="<?php echo absint( $settings['pagination']['max_total_hits'] ?? 1000 ); ?>" min="100"></td></tr>
 			</table>
 		
 			<?php submit_button( 'Save Settings' ); ?>

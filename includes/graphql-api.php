@@ -645,7 +645,7 @@ function pca_graphql_schema() {
 		capabilities: [String!]!
 	}
 
-	""";
+	";
 }
 
 /**

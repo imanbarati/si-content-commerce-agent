@@ -683,8 +683,8 @@ function pca_rt_settings_page() {
 		
 			<h2>WebSocket Server</h2>
 			<table class="form-table">
-				<tr><th><label for="websocket_host">Host</label></th><td><input type="text" name="websocket_host" id="websocket_host" class="regular-text" value="<?php echo esc_attr( $settings['websocket_host'] ); "></td></tr>
-				<tr><th><label for="websocket_port">Port</label></th><td><input type="number" name="websocket_port" id="websocket_port" value="<?php echo absint( $settings['websocket_port'] ); " min="1024" max="65535"></td></tr>
+				<tr><th><label for="websocket_host">Host</label></th><td><input type="text" name="websocket_host" id="websocket_host" class="regular-text" value="<?php echo esc_attr( $settings['websocket_host'] ); ?>"></td></tr>
+				<tr><th><label for="websocket_port">Port</label></th><td><input type="number" name="websocket_port" id="websocket_port" value="<?php echo absint( $settings['websocket_port'] ); ?>" min="1024" max="65535"></td></tr>
 				<tr><th scope="row"><label for="enable_ssl">Enable SSL/TLS</label></th><td><input type="checkbox" name="enable_ssl" id="enable_ssl" value="1" <?php checked( $settings['enable_ssl'] ); ?>><p class="description">Requires SSL certificate and key files.</p></td></tr>
 				<tr><th><label for="ssl_cert">SSL Certificate</label></th><td><textarea name="ssl_cert" id="ssl_cert" rows="4" class="large-text code" placeholder="-----BEGIN CERTIFICATE-----..."><?php echo esc_textarea( $settings['ssl_cert'] ); ?></textarea></td></tr>
 				<tr><th><label for="ssl_key">SSL Private Key</label></th><td><textarea name="ssl_key" id="ssl_key" rows="4" class="large-text code" placeholder="-----BEGIN PRIVATE KEY-----..."><?php echo esc_textarea( $settings['ssl_key'] ); ?></textarea></td></tr>
@@ -692,20 +692,20 @@ function pca_rt_settings_page() {
 		
 			<h2>Connection Settings</h2>
 			<table class="form-table">
-				<tr><th><label for="update_interval">Update Interval (seconds)</label></th><td><input type="number" name="update_interval" id="update_interval" value="<?php echo absint( $settings['update_interval'] ); " min="1" max="300"></td></tr>
-				<tr><th><label for="max_connections">Max Connections</label></th><td><input type="number" name="max_connections" id="max_connections" value="<?php echo absint( $settings['max_connections'] ); " min="10"></td></tr>
-				<tr><th><label for="heartbeat_interval">Heartbeat Interval (seconds)</label></th><td><input type="number" name="heartbeat_interval" id="heartbeat_interval" value="<?php echo absint( $settings['heartbeat_interval'] ); " min="5"></td></tr>
-				<tr><th><label for="message_buffer_size">Message Buffer Size</label></th><td><input type="number" name="message_buffer_size" id="message_buffer_size" value="<?php echo absint( $settings['message_buffer_size'] ); " min="100"></td></tr>
+				<tr><th><label for="update_interval">Update Interval (seconds)</label></th><td><input type="number" name="update_interval" id="update_interval" value="<?php echo absint( $settings['update_interval'] ); ?>" min="1" max="300"></td></tr>
+				<tr><th><label for="max_connections">Max Connections</label></th><td><input type="number" name="max_connections" id="max_connections" value="<?php echo absint( $settings['max_connections'] ); ?>" min="10"></td></tr>
+				<tr><th><label for="heartbeat_interval">Heartbeat Interval (seconds)</label></th><td><input type="number" name="heartbeat_interval" id="heartbeat_interval" value="<?php echo absint( $settings['heartbeat_interval'] ); ?>" min="5"></td></tr>
+				<tr><th><label for="message_buffer_size">Message Buffer Size</label></th><td><input type="number" name="message_buffer_size" id="message_buffer_size" value="<?php echo absint( $settings['message_buffer_size'] ); ?>" min="100"></td></tr>
 				<tr><th scope="row"><label for="auth_required">Require Authentication</label></th><td><input type="checkbox" name="auth_required" id="auth_required" value="1" <?php checked( $settings['auth_required'] ); ?>></td></tr>
 				<tr><th><label for="allowed_origins">Allowed Origins (one per line, * for all)</label></th><td><textarea name="allowed_origins" id="allowed_origins" rows="3" class="large-text code"><?php echo esc_textarea( implode( "\n", $settings['allowed_origins'] ) ); ?></textarea></td></tr>
-				<tr><th><label for="rate_limit">Rate Limit (msgs/min)</label></th><td><input type="number" name="rate_limit" id="rate_limit" value="<?php echo absint( $settings['rate_limit'] ); " min="1"></td></tr>
-				<tr><th><label for="data_retention_days">Data Retention (days)</label></th><td><input type="number" name="data_retention_days" id="data_retention_days" value="<?php echo absint( $settings['data_retention_days'] ); " min="1"></td></tr>
+				<tr><th><label for="rate_limit">Rate Limit (msgs/min)</label></th><td><input type="number" name="rate_limit" id="rate_limit" value="<?php echo absint( $settings['rate_limit'] ); ?>" min="1"></td></tr>
+				<tr><th><label for="data_retention_days">Data Retention (days)</label></th><td><input type="number" name="data_retention_days" id="data_retention_days" value="<?php echo absint( $settings['data_retention_days'] ); ?>" min="1"></td></tr>
 			</table>
 		
 			<h2>Widget Refresh Rates (seconds)</h2>
 			<table class="form-table">
 				<?php foreach ( $settings['widget_refresh_rates'] as $widget => $rate ) : ?>
-				<tr><th><label><?php echo ucfirst( $widget ); ?></label></th><td><input type="number" name="widget_refresh_rates[<?php echo $widget; ?>]" value="<?php echo absint( $rate ); " min="1"></td></tr>
+				<tr><th><label><?php echo ucfirst( $widget ); ?></label></th><td><input type="number" name="widget_refresh_rates[<?php echo $widget; ?>]" value="<?php echo absint( $rate ); ?>" min="1"></td></tr>
 				<?php endforeach; ?>
 			</table>
 		

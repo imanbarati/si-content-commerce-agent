@@ -477,18 +477,18 @@ add_action( 'wp_head', function () {
 	if ( empty( $settings['sw_enabled'] ) ) { return; }
 	?>
 	<link rel="manifest" href="<?php echo esc_url( home_url( '/?pca_pwa_manifest=1' ) ); ?>">
-	<meta name="theme-color" content="<?php echo esc_attr( $settings['theme_color'] ); ">
+	<meta name="theme-color" content="<?php echo esc_attr( $settings['theme_color'] ); ?>">
 	<meta name="apple-mobile-web-app-capable" content="yes">
 	<meta name="apple-mobile-web-app-status-bar-style" content="default">
-	<meta name="apple-mobile-web-app-title" content="<?php echo esc_attr( $settings['app_short_name'] ); ">
+	<meta name="apple-mobile-web-app-title" content="<?php echo esc_attr( $settings['app_short_name'] ); ?>">
 	<meta name="mobile-web-app-capable" content="yes">
-	<link rel="apple-touch-icon" href="<?php echo esc_url( $settings['icons'][4]['src'] ?? '' ); ">
-	<link rel="icon" type="image/png" sizes="192x192" href="<?php echo esc_url( $settings['icons'][5]['src'] ?? '' ); ">
-	<link rel="icon" type="image/png" sizes="512x512" href="<?php echo esc_url( $settings['icons'][8]['src'] ?? '' ); ">
+	<link rel="apple-touch-icon" href="<?php echo esc_url( $settings['icons'][4]['src'] ?? '' ); ?>">
+	<link rel="icon" type="image/png" sizes="192x192" href="<?php echo esc_url( $settings['icons'][5]['src'] ?? '' ); ?>">
+	<link rel="icon" type="image/png" sizes="512x512" href="<?php echo esc_url( $settings['icons'][8]['src'] ?? '' ); ?>">
 	<?php
 	if ( ! empty( $settings['shortcuts'] ) ) {
 		foreach ( $settings['shortcuts'] as $shortcut ) {
-			?><link rel="shortcut" href="<?php echo esc_url( $shortcut['url'] ); " title="<?php echo esc_attr( $shortcut['name'] ); ?>"><?php
+			?><link rel="shortcut" href="<?php echo esc_url( $shortcut['url'] ); ?>" title="<?php echo esc_attr( $shortcut['name'] ); ?>"><?php
 		}
 	}
 	?>
@@ -689,25 +689,25 @@ function pca_pwa_settings_page() {
 				<h3 style="margin-top:0"><?php echo esc_html( $p['name'] ); ?></h3>
 				<table class="form-table">
 					<tr><th scope="row"><label><input type="checkbox" name="<?php echo $key; ?>_enabled" value="1" <?php checked( ! empty( $settings['platforms'][ $key ]['enabled'] ) ); ?>> Enable <?php echo esc_html( $p['name'] ); ?></label></th><td></td></tr>
-					<tr><th><label>Client ID</label></th><td><input type="text" name="<?php echo $key; ?>_client_id" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['client_id'] ?? '' ); "></td></tr>
-					<tr><th><label>Client Secret</label></th><td><input type="password" name="<?php echo $key; ?>_client_secret" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['client_secret'] ?? '' ); " autocomplete="off"></td></tr>
-					<tr><th><label>Access Token</label></th><td><input type="password" name="<?php echo $key; ?>_access_token" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['access_token'] ?? '' ); " autocomplete="off"></td></tr>
-					<tr><th><label>Refresh Token</label></th><td><input type="password" name="<?php echo $key; ?>_refresh_token" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['refresh_token'] ?? '' ); " autocomplete="off"></td></tr>
+					<tr><th><label>Client ID</label></th><td><input type="text" name="<?php echo $key; ?>_client_id" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['client_id'] ?? '' ); ?>"></td></tr>
+					<tr><th><label>Client Secret</label></th><td><input type="password" name="<?php echo $key; ?>_client_secret" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['client_secret'] ?? '' ); ?>" autocomplete="off"></td></tr>
+					<tr><th><label>Access Token</label></th><td><input type="password" name="<?php echo $key; ?>_access_token" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['access_token'] ?? '' ); ?>" autocomplete="off"></td></tr>
+					<tr><th><label>Refresh Token</label></th><td><input type="password" name="<?php echo $key; ?>_refresh_token" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['refresh_token'] ?? '' ); ?>" autocomplete="off"></td></tr>
 					<?php if ( $key === 'linkedin' ) : ?>
-					<tr><th><label>Organization URN</label></th><td><input type="text" name="<?php echo $key; ?>_org_urn" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['organization_urn'] ?? '' ); " placeholder="urn:li:organization:12345"></td></tr>
+					<tr><th><label>Organization URN</label></th><td><input type="text" name="<?php echo $key; ?>_org_urn" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['organization_urn'] ?? '' ); ?>" placeholder="urn:li:organization:12345"></td></tr>
 					<?php endif; ?>
 					<?php if ( $key === 'facebook' ) : ?>
-					<tr><th><label>Page ID</label></th><td><input type="text" name="<?php echo $key; ?>_page_id" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['page_id'] ?? '' ); "></td></tr>
-					<tr><th><label>Page Access Token</label></th><td><input type="password" name="<?php echo $key; ?>_page_token" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['page_access_token'] ?? '' ); " autocomplete="off"></td></tr>
+					<tr><th><label>Page ID</label></th><td><input type="text" name="<?php echo $key; ?>_page_id" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['page_id'] ?? '' ); ?>"></td></tr>
+					<tr><th><label>Page Access Token</label></th><td><input type="password" name="<?php echo $key; ?>_page_token" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['page_access_token'] ?? '' ); ?>" autocomplete="off"></td></tr>
 					<?php endif; ?>
 					<?php if ( $key === 'instagram' ) : ?>
-					<tr><th><label>Instagram Business Account ID</label></th><td><input type="text" name="<?php echo $key; ?>_ig_account_id" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['instagram_business_account_id'] ?? '' ); "></td></tr>
-					<tr><th><label>User Access Token</label></th><td><input type="password" name="<?php echo $key; ?>_user_token" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['user_access_token'] ?? '' ); " autocomplete="off"></td></tr>
+					<tr><th><label>Instagram Business Account ID</label></th><td><input type="text" name="<?php echo $key; ?>_ig_account_id" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['instagram_business_account_id'] ?? '' ); ?>"></td></tr>
+					<tr><th><label>User Access Token</label></th><td><input type="password" name="<?php echo $key; ?>_user_token" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['user_access_token'] ?? '' ); ?>" autocomplete="off"></td></tr>
 					<?php endif; ?>
 					<?php if ( $key === 'x' ) : ?>
-					<tr><th><label>App ID (for OAuth)</label></th><td><input type="text" name="<?php echo $key; ?>_client_id" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['client_id'] ?? '' ); " placeholder="Your X App Client ID"></td></tr>
+					<tr><th><label>App ID (for OAuth)</label></th><td><input type="text" name="<?php echo $key; ?>_client_id" class="regular-text" value="<?php echo esc_attr( $settings['platforms'][ $key ]['client_id'] ?? '' ); ?>" placeholder="Your X App Client ID"></td></tr>
 					<?php endif; ?>
-					<tr><td colspan="2"><button type="submit" class="button" name="pca_social_test" value="<?php echo $key; ">Test <?php echo esc_html( pca_social_platforms()[ $key ]['name'] ); ?> Connection</button></td></tr>
+					<tr><td colspan="2"><button type="submit" class="button" name="pca_social_test" value="<?php echo $key; ?>">Test <?php echo esc_html( pca_social_platforms()[ $key ]['name'] ); ?> Connection</button></td></tr>
 				</table>
 			</div>
 			<?php endforeach; ?>
@@ -715,10 +715,10 @@ function pca_pwa_settings_page() {
 			<h2>Auto-Publish Settings</h2>
 			<table class="form-table">
 				<tr><th scope="row"><label for="auto_publish">Auto-publish new posts</label></th><td><input type="checkbox" name="auto_publish" id="auto_publish" value="1" <?php checked( $settings['auto_publish'] ); ?>></td></tr>
-				<tr><th><label for="default_hashtags">Default Hashtags (space-separated)</label></th><td><input type="text" name="default_hashtags" id="default_hashtags" class="regular-text" value="<?php echo esc_attr( $settings['default_hashtags'] ); " placeholder="#ecommerce #shopping #deals"></td></tr>
-				<tr><th><label for="url_shortener">URL Shortener Function</label></th><td><input type="text" name="url_shortener" class="regular-text" value="<?php echo esc_attr( $settings['url_shortener'] ); " placeholder="my_custom_shortener_function"><p class="description">Name of a PHP function that accepts a URL and returns shortened version.</p></td></tr>
-				<tr><th><label for="utm_source">UTM Source</label></th><td><input type="text" name="utm_source" class="regular-text" value="<?php echo esc_attr( $settings['utm_source'] ); "></td></tr>
-				<tr><th><label for="utm_medium">UTM Medium</label></th><td><input type="text" name="utm_medium" class="regular-text" value="<?php echo esc_attr( $settings['utm_medium'] ); "></td></tr>
+				<tr><th><label for="default_hashtags">Default Hashtags (space-separated)</label></th><td><input type="text" name="default_hashtags" id="default_hashtags" class="regular-text" value="<?php echo esc_attr( $settings['default_hashtags'] ); ?>" placeholder="#ecommerce #shopping #deals"></td></tr>
+				<tr><th><label for="url_shortener">URL Shortener Function</label></th><td><input type="text" name="url_shortener" class="regular-text" value="<?php echo esc_attr( $settings['url_shortener'] ); ?>" placeholder="my_custom_shortener_function"><p class="description">Name of a PHP function that accepts a URL and returns shortened version.</p></td></tr>
+				<tr><th><label for="utm_source">UTM Source</label></th><td><input type="text" name="utm_source" class="regular-text" value="<?php echo esc_attr( $settings['utm_source'] ); ?>"></td></tr>
+				<tr><th><label for="utm_medium">UTM Medium</label></th><td><input type="text" name="utm_medium" class="regular-text" value="<?php echo esc_attr( $settings['utm_medium'] ); ?>"></td></tr>
 			</table>
 		
 			<?php submit_button( 'Save Settings' ); ?>

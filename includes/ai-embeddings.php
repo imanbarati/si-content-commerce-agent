@@ -481,26 +481,26 @@ function pca_emb_page() {
 			<h2>Provider</h2>
 			<p><label>Provider<br><select name="provider" id="pca-emb-provider">
 				<?php foreach ( pca_emb_providers() as $key => $p ) : ?>
-				<option value="<?php echo $key; " <?php selected( $settings['provider'], $key ); ?>><?php echo esc_html( $p['name'] ); ?></option>
+				<option value="<?php echo $key; ?>" <?php selected( $settings['provider'], $key ); ?>><?php echo esc_html( $p['name'] ); ?></option>
 				<?php endforeach; ?>
 			</select></label></p>
 			<div id="pca-emb-api-fields">
-				<p><label>API Key<br><input type="password" name="api_key" class="regular-text" value="<?php echo esc_attr( $settings['api_key'] ); " autocomplete="off" placeholder="Enter API key"></label></p>
+				<p><label>API Key<br><input type="password" name="api_key" class="regular-text" value="<?php echo esc_attr( $settings['api_key'] ); ?>" autocomplete="off" placeholder="Enter API key"></label></p>
 			</div>
 			<p><label>Model<br><select name="model" id="pca-emb-model">
 				<?php foreach ( pca_emb_providers()[ $settings['provider'] ]['models'] as $m ) : ?>
-				<option value="<?php echo $m; " <?php selected( $settings['model'], $m ); ?>><?php echo $m; ?></option>
+				<option value="<?php echo $m; ?>" <?php selected( $settings['model'], $m ); ?>><?php echo $m; ?></option>
 				<?php endforeach; ?>
 			</select></label></p>
 		
 			<h2>Indexing</h2>
-			<p><label>Batch Size<br><input type="number" name="batch_size" value="<?php echo absint( $settings['batch_size'] ); " min="1" max="1000"></label></p>
-			<p><label>Chunk Size (tokens)<br><input type="number" name="chunk_size" value="<?php echo absint( $settings['chunk_size'] ); " min="100" max="8192"></label></p>
-			<p><label>Chunk Overlap<br><input type="number" name="chunk_overlap" value="<?php echo absint( $settings['chunk_overlap'] ); " min="0" max="1000"></label></p>
+			<p><label>Batch Size<br><input type="number" name="batch_size" value="<?php echo absint( $settings['batch_size'] ); ?>" min="1" max="1000"></label></p>
+			<p><label>Chunk Size (tokens)<br><input type="number" name="chunk_size" value="<?php echo absint( $settings['chunk_size'] ); ?>" min="100" max="8192"></label></p>
+			<p><label>Chunk Overlap<br><input type="number" name="chunk_overlap" value="<?php echo absint( $settings['chunk_overlap'] ); ?>" min="0" max="1000"></label></p>
 			<p><label>Index Type<br><select name="index_type"><option value="hnsw" <?php selected( $settings['index_type'], 'hnsw' ); ?>>HNSW</option><option value="ivf" <?php selected( $settings['index_type'], 'ivf' ); ?>>IVF</option><option value="flat" <?php selected( $settings['index_type'], 'flat' ); ?>>Flat</option></select></label></p>
 			<p><label>Similarity Metric<br><select name="similarity"><option value="cosine" <?php selected( $settings['similarity'], 'cosine' ); ?>>Cosine</option><option value="dot_product" <?php selected( $settings['similarity'], 'dot_product' ); ?>>Dot Product</option><option value="euclidean" <?php selected( $settings['similarity'], 'euclidean' ); ?>>Euclidean</option></select></label></p>
 			<p><label><input type="checkbox" name="auto_index" value="1" <?php checked( $settings['auto_index'] ); ?>> Auto-index on content changes</label></p>
-			<p><label>Index Interval (seconds)<br><input type="number" name="index_interval" value="<?php echo absint( $settings['index_interval'] ); " min="60"></label></p>
+			<p><label>Index Interval (seconds)<br><input type="number" name="index_interval" value="<?php echo absint( $settings['index_interval'] ); ?>" min="60"></label></p>
 		
 			<?php submit_button( 'Save Settings' ); ?>
 			<input type="submit" name="pca_emb_test" class="button button-secondary" value="Test Embedding" <?php wp_nonce_field( 'pca_emb_settings' ); ?>>

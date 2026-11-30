@@ -283,7 +283,7 @@ function pca_sec_cookie_consent_banner() {
 	?>
 	<div id="pca-cookie-banner" style="position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:16px;box-shadow:0 -2px 10px rgba(0,0,0,0.1);z-index:999999;">
 		<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:16px;">
-			<p style="flex:1;margin:0;font-size:14px;color:#333;"><?php echo esc_html( $settings['cookie_message'] ); ?> <a href="<?php echo esc_url( $settings['cookie_policy_url'] ); " style="color:#0073aa;">Cookie Policy</a></p>
+			<p style="flex:1;margin:0;font-size:14px;color:#333;"><?php echo esc_html( $settings['cookie_message'] ); ?> <a href="<?php echo esc_url( $settings['cookie_policy_url'] ); ?>" style="color:#0073aa;">Cookie Policy</a></p>
 			<button id="pca-cookie-accept" class="button button-primary" style="white-space:nowrap;">Accept</button>
 			<button id="pca-cookie-decline" class="button" style="white-space:nowrap;">Decline</button>
 		</div>
@@ -453,8 +453,8 @@ function pca_security_page() {
 			<table class="form-table">
 				<tr><th scope="row"><label for="cookie_consent_enabled">Enable Cookie Consent Banner</label></th><td><input type="checkbox" name="cookie_consent_enabled" id="cookie_consent_enabled" value="1" <?php checked( $settings['cookie_consent_enabled'] ); ?>></td></tr>
 				<tr><th><label for="cookie_message">Message</label></th><td><textarea name="cookie_message" id="cookie_message" rows="2" class="large-text"><?php echo esc_textarea( $settings['cookie_message'] ); ?></textarea></td></tr>
-				<tr><th><label for="cookie_policy_url">Cookie Policy URL</label></th><td><input type="url" name="cookie_policy_url" id="cookie_policy_url" class="regular-text" value="<?php echo esc_attr( $settings['cookie_policy_url'] ); "></td></tr>
-				<tr><th><label for="cookie_expiry">Expiry (days)</label></th><td><input type="number" name="cookie_expiry" id="cookie_expiry" class="small-text" value="<?php echo esc_attr( $settings['cookie_expiry'] ); "></td></tr>
+				<tr><th><label for="cookie_policy_url">Cookie Policy URL</label></th><td><input type="url" name="cookie_policy_url" id="cookie_policy_url" class="regular-text" value="<?php echo esc_attr( $settings['cookie_policy_url'] ); ?>"></td></tr>
+				<tr><th><label for="cookie_expiry">Expiry (days)</label></th><td><input type="number" name="cookie_expiry" id="cookie_expiry" class="small-text" value="<?php echo esc_attr( $settings['cookie_expiry'] ); ?>"></td></tr>
 			</table>
 		
 			<?php submit_button( 'Save Security Settings' ); ?>

@@ -497,9 +497,9 @@ function pca_advanced_seo_page() {
 		
 			<h2>Sitemap & Indexation</h2>
 			<table class="form-table">
-				<tr><th><label for="seo_sitemap_url">Sitemap URL</label></th><td><input type="url" name="seo_sitemap_url" id="seo_sitemap_url" class="regular-text" value="<?php echo esc_attr( $settings['seo_sitemap_url'] ); " placeholder="https://example.com/sitemap.xml"></td></tr>
-				<tr><th><label for="gsc_api_key">GSC API Key</label></th><td><input type="password" name="gsc_api_key" class="regular-text" value="<?php echo esc_attr( $settings['gsc_api_key'] ); " autocomplete="off" placeholder="Google Search Console API key"></td></tr>
-				<tr><th><label for="gsc_site_url">GSC Site URL</label></th><td><input type="url" name="gsc_site_url" class="regular-text" value="<?php echo esc_attr( $settings['gsc_site_url'] ); " placeholder="https://example.com/"></td></tr>
+				<tr><th><label for="seo_sitemap_url">Sitemap URL</label></th><td><input type="url" name="seo_sitemap_url" id="seo_sitemap_url" class="regular-text" value="<?php echo esc_attr( $settings['seo_sitemap_url'] ); ?>" placeholder="https://example.com/sitemap.xml"></td></tr>
+				<tr><th><label for="gsc_api_key">GSC API Key</label></th><td><input type="password" name="gsc_api_key" class="regular-text" value="<?php echo esc_attr( $settings['gsc_api_key'] ); ?>" autocomplete="off" placeholder="Google Search Console API key"></td></tr>
+				<tr><th><label for="gsc_site_url">GSC Site URL</label></th><td><input type="url" name="gsc_site_url" class="regular-text" value="<?php echo esc_attr( $settings['gsc_site_url'] ); ?>" placeholder="https://example.com/"></td></tr>
 			</table>
 			<p><button type="button" class="button" id="pca-seo-ping-sitemaps">Ping Sitemaps Now</button></p>
 		
@@ -519,7 +519,7 @@ function pca_advanced_seo_page() {
 				<thead><tr><th>Keyword</th><th>Target URL</th><th>Actions</th></tr></thead>
 				<tbody>
 				<?php foreach ( $keywords as $kw => $url ) : ?>
-				<tr><td><?php echo esc_html( $kw ); ?></td><td><?php echo esc_url( $url ); ?></td><td><a href="#" class="pca-delete-keyword" data-keyword="<?php echo esc_attr( $kw ); ">Delete</a></td></tr>
+				<tr><td><?php echo esc_html( $kw ); ?></td><td><?php echo esc_url( $url ); ?></td><td><a href="#" class="pca-delete-keyword" data-keyword="<?php echo esc_attr( $kw ); ?>">Delete</a></td></tr>
 				<?php endforeach; ?>
 				</tbody>
 			</table>
@@ -542,7 +542,7 @@ function pca_advanced_seo_page() {
 				<thead><tr><th>Source</th><th>Target</th><th>Type</th><th>Created</th><th>Actions</th></tr></thead>
 				<tbody>
 				<?php foreach ( $redirects as $source => $r ) : ?>
-				<tr><td><?php echo esc_html( $source ); ?></td><td><?php echo esc_url( $r['target'] ); ?></td><td><?php echo $r['type']; ?></td><td><?php echo esc_html( $r['created'] ); ?></td><td><form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_seo_redirect_delete' ); ?><input type="hidden" name="pca_seo_delete_redirect" value="1"><input type="hidden" name="redirect_source" value="<?php echo esc_attr( $source ); ">
+				<tr><td><?php echo esc_html( $source ); ?></td><td><?php echo esc_url( $r['target'] ); ?></td><td><?php echo $r['type']; ?></td><td><?php echo esc_html( $r['created'] ); ?></td><td><form method="post" style="display:inline;"><?php wp_nonce_field( 'pca_seo_redirect_delete' ); ?><input type="hidden" name="pca_seo_delete_redirect" value="1"><input type="hidden" name="redirect_source" value="<?php echo esc_attr( $source ); ?>">
 				<?php submit_button( 'Delete', 'secondary', 'pca_seo_delete_redirect', false ); ?></form></td></tr>
 				<?php endforeach; ?>
 				</tbody>
